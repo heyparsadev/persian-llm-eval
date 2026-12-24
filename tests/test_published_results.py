@@ -1,7 +1,7 @@
 """The published numbers must be what the current scorer and dataset produce.
 
-A scoring or dataset change that moves any published score fails here until the
-results are rescored and the leaderboard is rebuilt:
+A change to the scorer, a question, or an answer key that moves any published score fails
+here until the results are rescored and the leaderboard is rebuilt:
 
     persian-eval rescore results/*.json --in-place
     bash scripts/build_leaderboard.sh
@@ -13,8 +13,10 @@ import unittest
 from collections import defaultdict
 from pathlib import Path
 
-from persian_eval.dataset import load_records
-from persian_eval.scoring import score_record
+from persian_eval.backends import prompt_hash
+from persian_eval.dataset import DATASET_VERSION, load_records
+from persian_eval.leaderboard import build_leaderboard
+from persian_eval.scoring import SCORING_VERSION, score_record
 
 ROOT = Path(__file__).resolve().parents[1]
 LEADERBOARDS = ("leaderboard", "spaces/leaderboard")
@@ -58,6 +60,18 @@ class PublishedResultsTests(unittest.TestCase):
                     drift.append(f"{run} {sample['id']}: stored {sample['score']}, now {score}")
         self.assertEqual(drift[:20], [], f"{len(drift)} stored score(s) are out of date")
 
+    def test_only_answers_to_the_current_wording_count(self):
+        wrong = []
+        for run, result in self.results.items():
+            versions = (result["scoring_version"], result["dataset_version"])
+            self.assertEqual(versions, (SCORING_VERSION, DATASET_VERSION), run)
+            for key, counted in (("samples", True), ("outdated_samples", False)):
+                for sample in result.get(key, []):
+                    record = self.records[sample["id"]]
+                    if (sample["prompt_hash"] == prompt_hash(record)) != counted:
+                        wrong.append(f"{run} {sample['id']} does not belong in {key}")
+        self.assertEqual(wrong[:20], [], f"{len(wrong)} answer(s) are in the wrong place")
+
     def test_track_and_overall_scores_match_the_samples(self):
         for run, result in self.results.items():
             by_track = defaultdict(list)
@@ -70,15 +84,18 @@ class PublishedResultsTests(unittest.TestCase):
                     self.assertAlmostEqual(mean, result["task_scores"][track]["score"])
                 self.assertAlmostEqual(sum(means.values()) / len(means), result["overall_score"])
 
-    def test_leaderboards_list_every_published_result(self):
+    def test_leaderboards_match_the_published_results(self):
+        paths = [ROOT / "results" / f"{run}.json" for run in sorted(self.runs)]
+        built = build_leaderboard(paths, bootstrap_iterations=1)
+        expected = {row["run"]: row for row in built["main"] + built["reference"]}
         for folder in LEADERBOARDS:
             rows = _board_rows(folder)
             with self.subTest(folder):
-                self.assertEqual(set(rows), set(self.results))
-                for run, result in self.results.items():
-                    self.assertAlmostEqual(
-                        rows[run]["overall_score"], result["overall_score"], places=5
-                    )
+                self.assertEqual(set(rows), set(expected))
+                for run, row in expected.items():
+                    for key, value in row.items():
+                        if key != "artifact" and not key.startswith("overall_score_ci"):
+                            self.assertEqual(rows[run][key], value, f"{run}: {key}")
 
 
 if __name__ == "__main__":

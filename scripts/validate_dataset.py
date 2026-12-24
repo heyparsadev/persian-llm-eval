@@ -20,7 +20,7 @@ from pathlib import Path
 # Allow `python scripts/validate_dataset.py …` without an editable install.
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from persian_eval.dataset import DatasetRecord, load_records  # noqa: E402
+from persian_eval.dataset import DatasetRecord, content_hash, load_records  # noqa: E402
 from persian_eval.normalize import normalize_persian, strip_punctuation, tokenize  # noqa: E402
 from persian_eval.scoring import score_record  # noqa: E402
 
@@ -112,6 +112,29 @@ ID_TRACK_ALIASES: dict[str, str] = {
 ARABIC_LETTER_RE = re.compile(r"[يكةؤإأ]")
 READING_LEAD = "متن را بخوان"
 
+# Rules an instruction prompt states, as they read after normalize_persian().
+NUMBER_WORDS = {
+    word: number
+    for number, word in enumerate(
+        "یک دو سه چهار پنج شش هفت هشت نه ده یازده دوازده".split(), start=1
+    )
+}
+_COUNT = rf"(\d+|{'|'.join(NUMBER_WORDS)})"
+_WORDS = r" ?(?:کلمه|واژه)"
+WORD_RANGE_RE = re.compile(rf"بین {_COUNT} (?:تا|و) {_COUNT}{_WORDS}")
+WORD_EXACT_RE = re.compile(rf"دقیقا {_COUNT}{_WORDS}")
+WORD_MAX_RE = re.compile(rf"(?:حداکثر|بیشتر از) {_COUNT}{_WORDS}")
+WORD_MIN_RE = re.compile(rf"(?:حداقل|دست کم) {_COUNT}{_WORDS}")
+_QUOTED = r"((?:«[^»]+»(?: یا | و |، )?)+)"
+FORBIDDEN_WORD_RES = (
+    re.compile(rf"نباید (?:شامل )?(?:کلمه|واژه)(?: ها)?(?: ?ی)? {_QUOTED}"),
+    re.compile(rf"(?:کلمه|واژه)(?: ها)?(?: ?ی)? {_QUOTED} ?استفاده نکن"),
+)
+OPENING_RE = re.compile(rf"با (?:کلمه |عبارت )?{_QUOTED} ?(?:شروع|آغاز)")
+ENDING_RE = re.compile(rf"با (?:کلمه |عبارت )?{_QUOTED} ?(?:تمام شود|پایان یابد)")
+# A minimum the question does not state may only keep out token answers such as «ممنون».
+MAX_UNSTATED_MINIMUM = 10
+
 
 class DatasetQualityError(ValueError):
     """Raised when a mechanical quality check fails."""
@@ -138,6 +161,10 @@ def main(argv: list[str] | None = None) -> int:
     errors.extend(check_choice_leakage(records))
     errors.extend(check_mcq_structure(records))
     errors.extend(check_instruction_structure(records))
+    errors.extend(check_word_limits(records))
+    errors.extend(check_stated_wording(records))
+    errors.extend(check_reading_scoring(records))
+    errors.extend(check_review_still_applies(records))
     errors.extend(check_json_structure(records))
     errors.extend(check_reference_responses(records))
     errors.extend(check_prompt_lengths(records))
@@ -346,6 +373,117 @@ def check_instruction_structure(records: Iterable[DatasetRecord]) -> list[str]:
     return errors
 
 
+def stated_word_limits(prompt: str) -> tuple[int | None, int | None]:
+    """The minimum and maximum number of words a prompt asks for."""
+
+    text = normalize_persian(prompt)
+
+    def number(match: re.Match[str], group: int = 1) -> int:
+        return NUMBER_WORDS.get(match[group]) or int(match[group])
+
+    if match := WORD_RANGE_RE.search(text):
+        return number(match), number(match, 2)
+    if match := WORD_EXACT_RE.search(text):
+        return number(match), number(match)
+    low, high = WORD_MIN_RE.search(text), WORD_MAX_RE.search(text)
+    return number(low) if low else None, number(high) if high else None
+
+
+def check_word_limits(records: Iterable[DatasetRecord]) -> list[str]:
+    """The key enforces the word limits that the question states, no more and no less."""
+
+    errors: list[str] = []
+    for record in records:
+        # `words_per_line` items state a number per line, not for the whole reply.
+        if record.metadata.get("scoring") != "instruction" or "words_per_line" in record.answer:
+            continue
+        stated_min, stated_max = stated_word_limits(record.prompt)
+        minimum, maximum = record.answer.get("min_words"), record.answer.get("max_words")
+        if maximum != stated_max:
+            errors.append(
+                f"{record.id}: max_words is {maximum}, but the question states {stated_max}"
+            )
+        if stated_min is not None and minimum != stated_min:
+            errors.append(
+                f"{record.id}: min_words is {minimum}, but the question states {stated_min}"
+            )
+        if stated_min is None and (minimum or 0) > MAX_UNSTATED_MINIMUM:
+            errors.append(f"{record.id}: min_words {minimum} is not stated in the question")
+    return errors
+
+
+def check_stated_wording(records: Iterable[DatasetRecord]) -> list[str]:
+    """Words, openings, and endings in the question and in the key are the same ones."""
+
+    errors: list[str] = []
+    for record in records:
+        if record.metadata.get("scoring") != "instruction":
+            continue
+        text, key = normalize_persian(record.prompt), record.answer
+        rules = [
+            ("forbids", FORBIDDEN_WORD_RES, ["forbidden"]),
+            ("asks for the opening", (OPENING_RE,), ["required_prefix", "starts_with"]),
+            (
+                "asks for the ending",
+                (ENDING_RE,),
+                ["required_suffix", "ends_with", "lines_end_with", "word_final"],
+            ),
+        ]
+        for verb, patterns, fields in rules:
+            enforced = {strip_punctuation(v) for f in fields for v in _flat(key.get(f))}
+            quoted = {
+                strip_punctuation(word)
+                for pattern in patterns
+                for match in pattern.finditer(text)
+                for word in re.findall(r"«([^»]+)»", match[1])
+            }
+            for word in sorted(quoted - enforced):
+                if not any(word.startswith(entry) or word in entry for entry in enforced if entry):
+                    errors.append(f"{record.id}: the question {verb} «{word}», the key does not")
+        # The corrected spelling is the answer of an editing item, so it is not in its prompt.
+        if record.track != "practical_editing":
+            squeezed = strip_punctuation(text).replace(" ", "")
+            for word in _flat(key.get("required_keywords")):
+                if strip_punctuation(word).replace(" ", "") not in squeezed:
+                    errors.append(f"{record.id}: the key requires «{word}», the question does not")
+    return errors
+
+
+def _flat(value: object) -> list[str]:
+    if isinstance(value, list):
+        return [str(item) for item in value]
+    return [str(value)] if value is not None else []
+
+
+def check_reading_scoring(records: Iterable[DatasetRecord]) -> list[str]:
+    """Reading answers are free text, so they are scored by key ideas with worked examples."""
+
+    errors: list[str] = []
+    for record in records:
+        scoring = record.metadata.get("scoring")
+        if record.track in {"reading", "hard_reading"} and scoring != "concepts":
+            errors.append(f"{record.id}: reading items use concepts scoring, not {scoring}")
+        if scoring == "concepts":
+            for name in ("reference_response", "wrong_response"):
+                if not record.metadata.get(name):
+                    errors.append(f"{record.id}: concepts items need metadata.{name}")
+    return errors
+
+
+def check_review_still_applies(records: Iterable[DatasetRecord]) -> list[str]:
+    """An accepted item still has the question, options, and key that were accepted."""
+
+    errors: list[str] = []
+    for record in records:
+        review = record.metadata.get("review") or {}
+        if review.get("status") == "accepted" and review.get("approved") != content_hash(record):
+            errors.append(
+                f"{record.id}: changed after it was accepted; set status to pending_review, or "
+                f"approve it again with review.approved = {content_hash(record)!r}"
+            )
+    return errors
+
+
 INSTRUCTION_KEYS = (
     "required_keywords",
     "forbidden",
@@ -389,20 +527,22 @@ def check_json_structure(records: Iterable[DatasetRecord]) -> list[str]:
 
 
 def check_reference_responses(records: Iterable[DatasetRecord]) -> list[str]:
-    """Items that ship a reference response must give it a perfect score.
+    """A reference response gets a perfect score, and a wrong response does not.
 
-    This proves instruction constraints are jointly satisfiable and that answer
-    keys parse the way the author intended.
+    This proves instruction constraints are jointly satisfiable, that answer keys parse the
+    way the author intended, and that a plausible mistake is told apart.
     """
 
     errors: list[str] = []
     for record in records:
         reference = record.metadata.get("reference_response")
-        if reference is None:
-            continue
-        score, details = score_record(record, str(reference))
-        if score != 1.0:
-            errors.append(f"{record.id}: reference_response scores {score:.3f}: {details}")
+        if reference is not None:
+            score, details = score_record(record, str(reference))
+            if score != 1.0:
+                errors.append(f"{record.id}: reference_response scores {score:.3f}: {details}")
+        wrong = record.metadata.get("wrong_response")
+        if wrong is not None and score_record(record, str(wrong))[0] == 1.0:
+            errors.append(f"{record.id}: wrong_response gets a perfect score")
     return errors
 
 

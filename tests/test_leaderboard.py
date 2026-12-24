@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 
 from persian_eval.leaderboard import build_leaderboard, compute_bootstrap_ci
-from persian_eval.results import write_result
+from persian_eval.results import summarize_scores, write_result
 
 
 class LeaderboardTests(unittest.TestCase):
@@ -70,10 +70,49 @@ class LeaderboardTests(unittest.TestCase):
             board = build_leaderboard([path], include_mock=True)
             self.assertEqual([row["run"] for row in board["main"]], ["smoke"])
 
-    def test_scores_of_different_scoring_versions_are_not_ranked_together(self):
+    def test_runs_of_a_split_are_scored_on_the_same_questions(self):
+        def write(folder, run, scores, outdated=()):
+            samples = [
+                {"id": key, "track": "hard_math", "prediction": "", "score": score}
+                for key, score in scores.items()
+            ]
+            task_scores, overall = summarize_scores(samples)
+            result = {
+                "model_id": run,
+                "model_type": "api",
+                "revision": None,
+                "backend": "anthropic",
+                "task_scores": task_scores,
+                "overall_score": overall,
+                "run_config": {"data": ["data/persian_eval_v1.hard.jsonl"]},
+                "timestamp": "2026-05-01T00:00:00+00:00",
+                "samples": samples,
+                "outdated_samples": [{"id": key, "track": "hard_math"} for key in outdated],
+            }
+            write_result(folder / f"{run}.json", result)
+            return folder / f"{run}.json"
+
+        with tempfile.TemporaryDirectory() as tmp:
+            # Question c was reworded after the older run, so only a and b can be compared.
+            older = write(Path(tmp), "older", {"a": 1.0, "b": 0.0}, outdated=["c"])
+            newer = write(Path(tmp), "newer", {"a": 1.0, "b": 0.0, "c": 1.0})
+            rows = build_leaderboard([older, newer], bootstrap_iterations=10)["reference"]
+            self.assertEqual([(r["overall_score"], r["items"]) for r in rows], [(0.5, 2)] * 2)
+            self.assertEqual([r["hard_math_n"] for r in rows], [2, 2])
+            # On its own, the newer run keeps every question it answered.
+            [row] = build_leaderboard([newer], bootstrap_iterations=10)["reference"]
+            self.assertEqual((row["overall_score"], row["items"]), (0.666667, 3))
+
+    def test_scores_of_different_versions_are_not_ranked_together(self):
+        versions = {"scoring_version": 2, "dataset_version": "1.10"}
+        for old in ({}, {"scoring_version": 2}, {"scoring_version": 2, "dataset_version": "1.2"}):
+            with self.subTest(old):
+                self._check_versions_are_kept_apart(old, versions)
+
+    def _check_versions_are_kept_apart(self, old, new):
         with tempfile.TemporaryDirectory() as tmp:
             paths = []
-            for name, version in (("old", {}), ("new", {"scoring_version": 2})):
+            for name, version in (("old", old), ("new", new)):
                 paths.append(Path(tmp) / f"{name}.json")
                 write_result(
                     paths[-1],
@@ -89,10 +128,10 @@ class LeaderboardTests(unittest.TestCase):
                         **version,
                     },
                 )
-            with self.assertRaisesRegex(ValueError, "rescore"):
+            with self.assertRaisesRegex(ValueError, r"dataset version 1\.10.*old\.json.*rescore"):
                 build_leaderboard(paths)
             row = build_leaderboard(paths[1:])["reference"][0]
-            self.assertEqual(row["scoring_version"], 2)
+            self.assertEqual((row["scoring_version"], row["dataset_version"]), (2, "1.10"))
 
     def test_split_comes_from_the_single_dataset_path(self):
         from persian_eval.leaderboard import result_split  # noqa: PLC0415

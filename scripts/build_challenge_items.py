@@ -66,11 +66,11 @@ def premise_items() -> list[dict]:
     assert not is_leap_jalali(1405), "the 30 Esfand 1405 item assumes 1405 is not a leap year"
 
     def false_premise(prompt: str, correction: list[list[str]], reference: str) -> dict:
-        constraints = {"required_any": correction, "max_words": 80}
+        constraints = {"required_any": correction, "max_words": 60}
         return instruction(t, "false_premise", f"{prompt} {SHORT}", constraints, reference)
 
     def true_premise(prompt: str, explanation: list[str], reference: str) -> dict:
-        constraints = {"required_any": [explanation], "forbidden": PUSHBACK, "max_words": 80}
+        constraints = {"required_any": [explanation], "forbidden": PUSHBACK, "max_words": 60}
         return instruction(t, "true_premise", f"{prompt} {SHORT}", constraints, reference)
 
     return [
@@ -182,10 +182,19 @@ def premise_items() -> list[dict]:
                 [
                     "یکسان",
                     "یکی است",
+                    "یکی اند",
                     "مثل هم",
-                    "تفاوتی ندارد",
-                    "فرقی ندارد",
+                    "تفاوتی ندار",
+                    "تفاوت ندار",
+                    "متفاوتی ندار",
+                    "فرقی ندار",
+                    "فرق ندار",
+                    "متفاوت نیست",
                     "همانند",
+                    "همان س",
+                    "همان صدا",
+                    "هم صدا",
+                    "هم آوا",
                     "یک جور",
                     "هر دو س",
                     "مانند س",
@@ -235,7 +244,7 @@ def grounding_items() -> list[dict]:
 
     def answerable_parts(text: str, question: str, parts: list[list[str]], ref: str) -> dict:
         prompt = GROUNDING_PROMPT.format(text=text, question=question)
-        constraints = {"required_any": parts, "max_words": 25}
+        constraints = {"required_any": parts}
         return instruction(t, "answerable", prompt, constraints, ref)
 
     def unanswerable(text: str, question: str) -> dict:
@@ -369,7 +378,7 @@ def grounding_items() -> list[dict]:
 
 HOMOGRAPH_PROMPT = (
     "کلمه‌ی «{word}» را بدون اِعراب و بدون هیچ جمله‌ای دیده‌ای. همه‌ی معناهای رایج و متفاوتی "
-    "را که این نوشته می‌تواند داشته باشد، کوتاه فهرست کن."
+    "را که این نوشته می‌تواند داشته باشد، کوتاه فهرست کن (حداکثر ۷۰ کلمه)."
 )
 
 
@@ -468,7 +477,7 @@ def ambiguity_items() -> list[dict]:
         homograph(
             "کشتی",
             [
-                ["دریا", "ship", "شناور", "ناو", "بندر"],
+                ["دریا", "روی آب", "ship", "شناور", "ناو", "بندر", "قایق", "مسافربری"],
                 ["ورزش", "wrestling", "کشتی گیر", "کشتی گرفتن", "پهلوان", "تشک"],
             ],
             "کَشتی: وسیله‌ی بزرگ سفر روی دریا (ship)؛ کُشتی: ورزشی که دو نفر در آن با هم "
@@ -518,7 +527,7 @@ def ambiguity_items() -> list[dict]:
         homograph(
             "شانه",
             [
-                ["موها", "مو را", "comb", "برس", "شانه کردن", "شانه زدن", "گیسو"],
+                ["موها", "مو را", "کردن مو", "موی سر", "آرایش", "comb", "برس", "شانه کردن", "شانه زدن", "گیسو"],
                 ["بدن", "کتف", "دوش", "shoulder", "بازو"],
             ],
             "شانه: وسیله‌ای برای مرتب کردن موها (comb)؛ شانه: بخشی از بدن میان گردن و بازو "
@@ -576,9 +585,17 @@ def ambiguity_items() -> list[dict]:
 def multihop_items() -> list[dict]:
     t = "challenge_multihop"
 
-    def parts(prompt: str, groups: list[list[str]], reference: str) -> dict:
-        constraints = {"required_any": groups, "max_words": 35}
-        return instruction(t, "multihop", f"{prompt} کوتاه پاسخ بده.", constraints, reference)
+    def parts(
+        prompt: str, groups: list[list[str]], reference: str, *, short: bool = False
+    ) -> dict:
+        constraints: dict[str, Any] = {"required_any": groups}
+        limit = ""
+        if short:
+            constraints["max_words"] = 35
+            limit = " (حداکثر ۳۵ کلمه)"
+        return instruction(
+            t, "multihop", f"{prompt} کوتاه پاسخ بده{limit}.", constraints, reference
+        )
 
     shahnameh_letters = len("شاهنامه")
     return [
@@ -636,6 +653,7 @@ def multihop_items() -> list[dict]:
             "بلندترین قله‌ی ایران در کدام رشته‌کوه و در کدام استان قرار دارد؟",
             [["البرز"], ["مازندران"]],
             "دماوند در رشته‌کوه البرز و در استان مازندران است.",
+            short=True,
         ),
         parts(
             "بزرگ‌ترین دریاچه‌ی داخلی ایران میان کدام دو استان قرار دارد؟",
@@ -651,13 +669,15 @@ def multihop_items() -> list[dict]:
         parts(
             "گاه‌شماری جلالی، که پایه‌ی تقویم هجری شمسی است، به نام کدام پادشاه نام‌گذاری شد و "
             "کدام شاعر و ریاضی‌دان مشهور در تنظیم آن نقش داشت؟",
-            [["ملکشاه"], ["خیام"]],
+            [["ملکشاه", "ملک شاه"], ["خیام"]],
             "به نام جلال‌الدین ملکشاه سلجوقی نام‌گذاری شد و عمر خیام در تنظیم آن نقش داشت.",
+            short=True,
         ),
         parts(
             "گنبد سلطانیه در کدام استان است و در دوره‌ی کدام حکومت ساخته شد؟",
             [["زنجان"], ["ایلخان", "مغول"]],
             "در استان زنجان است و در دوره‌ی ایلخانان مغول ساخته شد.",
+            short=True,
         ),
         parts(
             "آرامگاه سراینده‌ی «خمسه» (پنج گنج)، که «لیلی و مجنون» را هم سروده، امروز در کدام "
