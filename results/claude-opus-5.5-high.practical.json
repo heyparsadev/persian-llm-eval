@@ -5,15 +5,15 @@
   "backend": "anthropic",
   "task_scores": {
     "practical_creative": {
-      "score": 0.96,
+      "score": 1.0,
       "n": 25
     },
     "practical_editing": {
-      "score": 0.88,
+      "score": 0.92,
       "n": 25
     },
     "practical_extraction": {
-      "score": 0.982,
+      "score": 1.0,
       "n": 25
     },
     "practical_numbers": {
@@ -25,11 +25,11 @@
       "n": 25
     },
     "practical_writing": {
-      "score": 0.92,
-      "n": 25
+      "score": 1.0,
+      "n": 19
     }
   },
-  "overall_score": 0.957,
+  "overall_score": 0.9866666666666667,
   "run_config": {
     "data": [
       "data/persian_eval_v1.practical.jsonl"
@@ -63,6 +63,7 @@
     {
       "id": "peval-practical-writing-001",
       "track": "practical_writing",
+      "prompt_hash": "365f0f43cc15ffe7",
       "prediction": "با سلام و احترام\nمدیر محترم،\nبدین‌وسیله درخواست دارم با یک روز مرخصی برای روز ۱۵ مهر به دلیل امور شخصی موافقت فرمایید. کارهای جاری را پیش از آن به همکاران تحویل خواهم داد تا روند کار مختل نشود.\nبا سپاس",
       "score": 1.0,
       "details": {
@@ -85,6 +86,7 @@
     {
       "id": "peval-practical-writing-002",
       "track": "practical_writing",
+      "prompt_hash": "e7e1a1b502180d42",
       "prediction": "سلام، وقت بخیر. من [نام] هستم و برای سه‌شنبه نوبت دارم. لطفاً در صورت امکان نوبتم را به پنج‌شنبه ساعت ۱۷ منتقل کنید. پیشاپیش از لطفتان ممنونم.",
       "score": 1.0,
       "details": {
@@ -106,15 +108,15 @@
     {
       "id": "peval-practical-writing-003",
       "track": "practical_writing",
+      "prompt_hash": "e70be76b47932ced",
       "prediction": "با سلام و احترام، به استحضار می‌رساند که به دلیل بیماری، فردا قادر به حضور در محل کار نخواهم بود. خواهشمند است با یک روز مرخصی اینجانب موافقت فرمایید.",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "forbidden": true,
-          "max_words": true,
-          "required_any": false
+          "required_any": true
         },
-        "constraint_score": 0.6666666666666666
+        "constraint_score": 1.0
       },
       "meta": {
         "served_model": "claude-opus-5-5",
@@ -127,12 +129,12 @@
     {
       "id": "peval-practical-writing-004",
       "track": "practical_writing",
+      "prompt_hash": "33ade3b157365161",
       "prediction": "«فردا عصر میای خونه‌مون؟»\n\nیا خودمونی‌تر:\n\n«فردا عصر یه سر بیا خونه‌مون، پایه‌ای؟»",
       "score": 1.0,
       "details": {
         "checks": {
           "forbidden": true,
-          "max_words": true,
           "required_any": true
         },
         "constraint_score": 1.0
@@ -148,6 +150,7 @@
     {
       "id": "peval-practical-writing-005",
       "track": "practical_writing",
+      "prompt_hash": "2105e60c8340732e",
       "prediction": "مشتری گرامی، از تأخیر در رسیدن سفارشتان صمیمانه عذرخواهی می‌کنیم و ناراحتی شما را کاملاً درک می‌کنیم. سفارش شما حداکثر تا ۴۸ ساعت آینده ارسال خواهد شد. از صبر و همراهی شما سپاسگزاریم.",
       "score": 1.0,
       "details": {
@@ -169,6 +172,7 @@
     {
       "id": "peval-practical-writing-006",
       "track": "practical_writing",
+      "prompt_hash": "538a5173d81deb7e",
       "prediction": "آب محله‌ی نارمک به دلیل تعمیر خط اصلی، ۲۰ آبان از ساعت ۹ صبح تا ۳ بعدازظهر قطع می‌شود؛ آب ذخیره کنید.",
       "score": 1.0,
       "details": {
@@ -187,50 +191,9 @@
       }
     },
     {
-      "id": "peval-practical-writing-007",
-      "track": "practical_writing",
-      "prediction": "ظرفیت ۱.۷ لیتری، مناسب برای تهیه چای و قهوه کل خانواده در یک نوبت.\nجوشاندن سریع آب در کمتر از ۵ دقیقه با المنت مخفی و قدرت ۲۲۰۰ وات.\n۱۸ ماه گارانتی معتبر همراه با خاموشی خودکار برای ایمنی بیشتر.",
-      "score": 1.0,
-      "details": {
-        "checks": {
-          "required_keywords": true,
-          "max_words": true,
-          "line_count": true
-        },
-        "constraint_score": 1.0
-      },
-      "meta": {
-        "served_model": "claude-opus-5-5",
-        "finish_reason": "end_turn",
-        "prompt_tokens": 160,
-        "completion_tokens": 203,
-        "cost_usd": 0.00235
-      }
-    },
-    {
-      "id": "peval-practical-writing-008",
-      "track": "practical_writing",
-      "prediction": "استاد گرامی، جناب آقای دکتر رضایی\n\nبا سلام و احترام،\nاینجانب [نام]، دانشجوی کارشناسی ارشد رشته‌ی [رشته]، علاقه‌مندم به‌عنوان دستیار پژوهشی در آزمایشگاه شما همکاری کنم. پژوهش‌های شما در زمینه‌ی [حوزه] برایم بسیار الهام‌بخش بوده است. رزومه را به پیوست ارسال کرده‌ام و در صورت امکان، خوشحال می‌شوم فرصت گفت‌وگو داشته باشم.\n\nبا سپاس،\n[نام و نام خانوادگی]",
-      "score": 1.0,
-      "details": {
-        "checks": {
-          "required_keywords": true,
-          "max_words": true,
-          "starts_with": true
-        },
-        "constraint_score": 1.0
-      },
-      "meta": {
-        "served_model": "claude-opus-5-5",
-        "finish_reason": "end_turn",
-        "prompt_tokens": 217,
-        "completion_tokens": 1040,
-        "cost_usd": 0.010834
-      }
-    },
-    {
       "id": "peval-practical-writing-009",
       "track": "practical_writing",
+      "prompt_hash": "8f7f1258e901830b",
       "prediction": "یه فنجون قهوه، نور گرم عصر و حال خوبِ نصف جهان ☕✨ #اصفهان #کافه",
       "score": 1.0,
       "details": {
@@ -251,6 +214,7 @@
     {
       "id": "peval-practical-writing-010",
       "track": "practical_writing",
+      "prompt_hash": "b4d38c96213a40fa",
       "prediction": "همکار گرامی، درگذشت پدر بزرگوارتان را صمیمانه تسلیت عرض می‌کنم. برای ایشان آرامش ابدی و برای شما و خانواده‌ی محترم صبر و شکیبایی آرزومندم.",
       "score": 1.0,
       "details": {
@@ -273,6 +237,7 @@
     {
       "id": "peval-practical-writing-011",
       "track": "practical_writing",
+      "prompt_hash": "be679d766e8dc832",
       "prediction": "رفیق جونم، عروسیت مبارک! خیلی خوشحالم برات. ایشالا همیشه کنار هم بخندین و به پای هم پیر شین. عاشقتونم! 💍❤️",
       "score": 1.0,
       "details": {
@@ -291,30 +256,9 @@
       }
     },
     {
-      "id": "peval-practical-writing-012",
-      "track": "practical_writing",
-      "prediction": "با عرض پوزش بابت غیبتم در جلسه‌ی امروز؛ متأسفانه به دلیل قطعی اینترنت امکان حضور نداشتم. در صورت موافقت، جلسه‌ی جبرانی را برای شنبه ساعت ۱۰ پیشنهاد می‌کنم. لطفاً نظرتان را اطلاع دهید.\n\nبا سپاس",
-      "score": 1.0,
-      "details": {
-        "checks": {
-          "required_keywords": true,
-          "max_words": true,
-          "required_any": true,
-          "starts_with": true
-        },
-        "constraint_score": 1.0
-      },
-      "meta": {
-        "served_model": "claude-opus-5-5",
-        "finish_reason": "end_turn",
-        "prompt_tokens": 206,
-        "completion_tokens": 655,
-        "cost_usd": 0.006962
-      }
-    },
-    {
       "id": "peval-practical-writing-013",
       "track": "practical_writing",
+      "prompt_hash": "1798cec2d06dc534",
       "prediction": "خانم احمدی گرامی، سلام. یادآوری می‌شود نوبت شما در کلینیک روز ۲۶ آبان ساعت ۱۶:۳۰ است. لطفاً ده دقیقه زودتر حضور یابید. برای لغو نوبت، عدد ۱ را ارسال کنید.",
       "score": 1.0,
       "details": {
@@ -336,6 +280,7 @@
     {
       "id": "peval-practical-writing-014",
       "track": "practical_writing",
+      "prompt_hash": "9917310235c9737b",
       "prediction": "**اجاره آپارتمان ۷۵ متری دوخوابه در شیراز**؛ نورگیر، بازسازی‌شده، دارای پارکینگ و انباری، نزدیک مترو و مراکز خرید. مناسب خانواده‌های کم‌جمعیت. برای بازدید تماس بگیرید.",
       "score": 1.0,
       "details": {
@@ -357,6 +302,7 @@
     {
       "id": "peval-practical-writing-015",
       "track": "practical_writing",
+      "prompt_hash": "c07ae44cead6680d",
       "prediction": "با سلام\n\nاحتراماً به استحضار آن شهرداری محترم می‌رساند که چراغ‌های روشنایی «خیابان بهار» از یک هفته پیش خاموش‌اند و تردد شبانه را برای ساکنان دشوار و ناامن کرده‌اند. خواهشمند است دستور فرمایید در اسرع وقت نسبت به بررسی و رفع این مشکل اقدام شود.\n\nبا تشکر\nساکنان خیابان بهار",
       "score": 1.0,
       "details": {
@@ -379,6 +325,7 @@
     {
       "id": "peval-practical-writing-016",
       "track": "practical_writing",
+      "prompt_hash": "90cee203fbe46e87",
       "prediction": "با ۵ سال سابقه در حسابداری مالی و تهیه‌ی صورت‌های مالی، با دقت و تعهد به ارتقای شفافیت و سودآوری سازمان کمک می‌کنم.",
       "score": 1.0,
       "details": {
@@ -400,6 +347,7 @@
     {
       "id": "peval-practical-writing-017",
       "track": "practical_writing",
+      "prompt_hash": "d10e7fc03d1e99f6",
       "prediction": "**فروش دوچرخه کوهستان سایز ۲۶**",
       "score": 1.0,
       "details": {
@@ -418,28 +366,9 @@
       }
     },
     {
-      "id": "peval-practical-writing-018",
-      "track": "practical_writing",
-      "prediction": "«لطفاً فاکتور ماه سپتامبر را در پیوست ملاحظه فرمایید.»\n\nیا: «فاکتور ماه سپتامبر به پیوست ارسال می‌گردد.»",
-      "score": 1.0,
-      "details": {
-        "checks": {
-          "max_words": true,
-          "required_any": true
-        },
-        "constraint_score": 1.0
-      },
-      "meta": {
-        "served_model": "claude-opus-5-5",
-        "finish_reason": "end_turn",
-        "prompt_tokens": 107,
-        "completion_tokens": 208,
-        "cost_usd": 0.002294
-      }
-    },
-    {
       "id": "peval-practical-writing-019",
       "track": "practical_writing",
+      "prompt_hash": "f28b467ab3fd8193",
       "prediction": "سلام عزیزم، ممنونم که بهم اعتماد کردی و روم حساب کردی. راستش این روزها خودم هم دستم خیلی بسته‌ست و نمی‌تونم این مبلغ رو جور کنم. واقعاً شرمنده‌ام. اگه کار دیگه‌ای از دستم بربیاد، حتماً کنارتم.",
       "score": 1.0,
       "details": {
@@ -458,30 +387,9 @@
       }
     },
     {
-      "id": "peval-practical-writing-020",
-      "track": "practical_writing",
-      "prediction": "۱. آب را در کتری بجوشانید و قوری را با کمی آب جوش گرم کنید.\n۲. به ازای هر لیوان یک قاشق چای‌خوری چای خشک در قوری بریزید.\n۳. آب جوش را روی چای بریزید و قوری را روی کتری با شعله‌ی ملایم بگذارید.\n۴. بگذارید ۱۰ تا ۱۵ دقیقه دم بکشد، سپس در استکان بریزید و سرو کنید.",
-      "score": 1.0,
-      "details": {
-        "checks": {
-          "required_keywords": true,
-          "max_words": true,
-          "required_any": true,
-          "line_count": true
-        },
-        "constraint_score": 1.0
-      },
-      "meta": {
-        "served_model": "claude-opus-5-5",
-        "finish_reason": "end_turn",
-        "prompt_tokens": 131,
-        "completion_tokens": 203,
-        "cost_usd": 0.002292
-      }
-    },
-    {
       "id": "peval-practical-writing-021",
       "track": "practical_writing",
+      "prompt_hash": "c65cdad74db7e566",
       "prediction": "با سلام،\nاز ۲۰ تا ۳۰ آبان در مرخصی هستم و به ایمیل‌ها دسترسی ندارم. در این مدت لطفاً برای موارد ضروری با آقای کریمی تماس بگیرید. پس از بازگشت پاسخ خواهم داد.\nبا سپاس",
       "score": 1.0,
       "details": {
@@ -503,15 +411,15 @@
     {
       "id": "peval-practical-writing-022",
       "track": "practical_writing",
+      "prompt_hash": "74208be73d462f6d",
       "prediction": "«سلام، ببخشید مزاحم می‌شوم. چون دیروقت است، اگر ممکن است صدای موسیقی را کمی کم کنید. خیلی ممنون از لطفتان.»",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "forbidden": true,
-          "max_words": true,
-          "required_any": false
+          "required_any": true
         },
-        "constraint_score": 0.6666666666666666
+        "constraint_score": 1.0
       },
       "meta": {
         "served_model": "claude-opus-5-5",
@@ -524,6 +432,7 @@
     {
       "id": "peval-practical-writing-023",
       "track": "practical_writing",
+      "prompt_hash": "e5575342948ddc0f",
       "prediction": "روزی سه بار، هر هشت ساعت یک کپسول، بعد از غذا بخور؛ مثلاً ساعت ۸ صبح، ۴ عصر و ۱۲ شب.",
       "score": 1.0,
       "details": {
@@ -543,29 +452,9 @@
       }
     },
     {
-      "id": "peval-practical-writing-024",
-      "track": "practical_writing",
-      "prediction": "معلم عزیزم، روزتان مبارک؛ هر آنچه امروز هستم، ریشه در صبوری و مهربانی شما دارد.\nاز اینکه چراغ راهم شدید و عشق به دانستن را به من آموختید، از صمیم قلب سپاسگزارم.",
-      "score": 1.0,
-      "details": {
-        "checks": {
-          "required_keywords": true,
-          "max_words": true,
-          "line_count": true
-        },
-        "constraint_score": 1.0
-      },
-      "meta": {
-        "served_model": "claude-opus-5-5",
-        "finish_reason": "end_turn",
-        "prompt_tokens": 128,
-        "completion_tokens": 318,
-        "cost_usd": 0.003436
-      }
-    },
-    {
       "id": "peval-practical-writing-025",
       "track": "practical_writing",
+      "prompt_hash": "62b6e463aec02f2e",
       "prediction": "همکاران گرامی،\n\nبه مناسبت فرارسیدن شب یلدا، با کمال احترام شما را به جشن یلدای شرکت دعوت می‌کنیم.\n\nزمان: ۳۰ آذر، ساعت ۱۸\nمکان: سالن اجتماعات\n\nمنتظر حضور گرمتان هستیم",
       "score": 1.0,
       "details": {
@@ -588,6 +477,7 @@
     {
       "id": "peval-practical-editing-001",
       "track": "practical_editing",
+      "prompt_hash": "3145990856104a49",
       "prediction": "سلام خوبی",
       "score": 1.0,
       "details": {
@@ -609,6 +499,7 @@
     {
       "id": "peval-practical-editing-002",
       "track": "practical_editing",
+      "prompt_hash": "2b5e2d34df88c747",
       "prediction": "من فردا میام",
       "score": 1.0,
       "details": {
@@ -630,6 +521,7 @@
     {
       "id": "peval-practical-editing-003",
       "track": "practical_editing",
+      "prompt_hash": "5aca8eea4328576f",
       "prediction": "جلسه ساعت ده شروع میشه",
       "score": 1.0,
       "details": {
@@ -651,6 +543,7 @@
     {
       "id": "peval-practical-editing-004",
       "track": "practical_editing",
+      "prompt_hash": "732b454cb8817e4c",
       "prediction": "",
       "score": 0.0,
       "details": {
@@ -673,6 +566,7 @@
     {
       "id": "peval-practical-editing-005",
       "track": "practical_editing",
+      "prompt_hash": "dcbce9ecea7ace27",
       "prediction": "",
       "score": 0.0,
       "details": {
@@ -695,6 +589,7 @@
     {
       "id": "peval-practical-editing-006",
       "track": "practical_editing",
+      "prompt_hash": "e8d9d108b7f2414d",
       "prediction": "امروز هوا خیلی سرد است",
       "score": 1.0,
       "details": {
@@ -716,6 +611,7 @@
     {
       "id": "peval-practical-editing-007",
       "track": "practical_editing",
+      "prompt_hash": "785955b55293a015",
       "prediction": "google",
       "score": 1.0,
       "details": {
@@ -738,6 +634,7 @@
     {
       "id": "peval-practical-editing-008",
       "track": "practical_editing",
+      "prompt_hash": "5c7c871d9675c49b",
       "prediction": "password",
       "score": 1.0,
       "details": {
@@ -760,6 +657,7 @@
     {
       "id": "peval-practical-editing-009",
       "track": "practical_editing",
+      "prompt_hash": "30f0af20682c01c1",
       "prediction": "سلام، امروز هوا خیلی گرمه",
       "score": 1.0,
       "details": {
@@ -777,6 +675,7 @@
     {
       "id": "peval-practical-editing-010",
       "track": "practical_editing",
+      "prompt_hash": "9ff778c35d36883d",
       "prediction": "می‌خوام یه قهوه بگیرم، تو چی می‌خوای؟",
       "score": 1.0,
       "details": {
@@ -794,6 +693,7 @@
     {
       "id": "peval-practical-editing-011",
       "track": "practical_editing",
+      "prompt_hash": "755a73aaadd0b729",
       "prediction": "فردا ساعت ۸ جلوی دانشگاه منتظرتم",
       "score": 1.0,
       "details": {
@@ -811,6 +711,7 @@
     {
       "id": "peval-practical-editing-012",
       "track": "practical_editing",
+      "prompt_hash": "850145e299ee8408",
       "prediction": "قربونت برم، دستت درد نکنه",
       "score": 1.0,
       "details": {
@@ -828,6 +729,7 @@
     {
       "id": "peval-practical-editing-013",
       "track": "practical_editing",
+      "prompt_hash": "1a310ab2bb9105af",
       "prediction": "کتابو یادت نره بیاری",
       "score": 1.0,
       "details": {
@@ -845,13 +747,13 @@
     {
       "id": "peval-practical-editing-014",
       "track": "practical_editing",
+      "prompt_hash": "331333b29d972999",
       "prediction": "«بچه‌ها در حیاط مدرسه فوتبال بازی می‌کردند.»",
       "score": 1.0,
       "details": {
         "checks": {
           "required_keywords": true,
-          "forbidden": true,
-          "max_words": true
+          "forbidden": true
         },
         "constraint_score": 1.0
       },
@@ -866,13 +768,13 @@
     {
       "id": "peval-practical-editing-015",
       "track": "practical_editing",
+      "prompt_hash": "f385d77a73771a97",
       "prediction": "او برای خواستگاری به منزل آن‌ها رفت.",
       "score": 1.0,
       "details": {
         "checks": {
           "required_keywords": true,
-          "forbidden": true,
-          "max_words": true
+          "forbidden": true
         },
         "constraint_score": 1.0
       },
@@ -887,13 +789,13 @@
     {
       "id": "peval-practical-editing-016",
       "track": "practical_editing",
+      "prompt_hash": "eec581ffee9596cb",
       "prediction": "«گزارش جلسه را روی میز مدیر گذاشتم.»",
       "score": 1.0,
       "details": {
         "checks": {
           "required_keywords": true,
-          "forbidden": true,
-          "max_words": true
+          "forbidden": true
         },
         "constraint_score": 1.0
       },
@@ -908,13 +810,13 @@
     {
       "id": "peval-practical-editing-017",
       "track": "practical_editing",
+      "prompt_hash": "677a9b717973477f",
       "prediction": "«این اتفاق برای همه‌ی ما درس عبرتی بود.»",
       "score": 1.0,
       "details": {
         "checks": {
           "required_keywords": true,
-          "forbidden": true,
-          "max_words": true
+          "forbidden": true
         },
         "constraint_score": 1.0
       },
@@ -929,13 +831,13 @@
     {
       "id": "peval-practical-editing-018",
       "track": "practical_editing",
+      "prompt_hash": "ca270d34ea276e3f",
       "prediction": "«بعد از سخنرانی، همه از جایشان برخاستند.»",
       "score": 1.0,
       "details": {
         "checks": {
           "required_keywords": true,
-          "forbidden": true,
-          "max_words": true
+          "forbidden": true
         },
         "constraint_score": 1.0
       },
@@ -950,13 +852,13 @@
     {
       "id": "peval-practical-editing-019",
       "track": "practical_editing",
+      "prompt_hash": "01d645752107f1dc",
       "prediction": "«این دستگاه نقص فنی دارد و استفاده از آن نقض قانون است.»",
       "score": 1.0,
       "details": {
         "checks": {
           "required_keywords": true,
-          "forbidden": true,
-          "max_words": true
+          "forbidden": true
         },
         "constraint_score": 1.0
       },
@@ -971,11 +873,11 @@
     {
       "id": "peval-practical-editing-020",
       "track": "practical_editing",
+      "prompt_hash": "b2288c07fe9fed11",
       "prediction": "«ما می‌خواهیم کتاب‌ها را به کتابخانه ببریم.»",
       "score": 1.0,
       "details": {
         "checks": {
-          "max_words": true,
           "required_exact": true,
           "forbidden_exact": true
         },
@@ -992,11 +894,11 @@
     {
       "id": "peval-practical-editing-021",
       "track": "practical_editing",
+      "prompt_hash": "7cd16d196d509d5b",
       "prediction": "دانش‌آموزان در کلاس‌ها نشسته‌اند.",
       "score": 1.0,
       "details": {
         "checks": {
-          "max_words": true,
           "required_exact": true,
           "forbidden_exact": true
         },
@@ -1013,11 +915,11 @@
     {
       "id": "peval-practical-editing-022",
       "track": "practical_editing",
+      "prompt_hash": "188ed08db8f7fcef",
       "prediction": "«این بزرگ‌ترین مشکل ما در سال‌های اخیر است.»",
       "score": 1.0,
       "details": {
         "checks": {
-          "max_words": true,
           "required_exact": true,
           "forbidden_exact": true
         },
@@ -1034,11 +936,11 @@
     {
       "id": "peval-practical-editing-023",
       "track": "practical_editing",
+      "prompt_hash": "3a8707bc77ae52fb",
       "prediction": "«آن‌ها نمی‌توانند فردا بیایند.»",
       "score": 1.0,
       "details": {
         "checks": {
-          "max_words": true,
           "required_exact": true,
           "forbidden_exact": true
         },
@@ -1055,15 +957,15 @@
     {
       "id": "peval-practical-editing-024",
       "track": "practical_editing",
+      "prompt_hash": "fc503624e9fa0d45",
       "prediction": "«خوش‌حال شدم که شما را دیدم.»",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
-          "max_words": true,
-          "required_exact": false,
-          "forbidden_exact": false
+          "required_exact": true,
+          "forbidden_exact": true
         },
-        "constraint_score": 0.3333333333333333
+        "constraint_score": 1.0
       },
       "meta": {
         "served_model": "claude-opus-5-5",
@@ -1076,11 +978,11 @@
     {
       "id": "peval-practical-editing-025",
       "track": "practical_editing",
+      "prompt_hash": "0176f2a9f1ca7f73",
       "prediction": "«پیام‌ها را خوانده‌ام و به‌زودی پاسخ می‌دهم.»",
       "score": 1.0,
       "details": {
         "checks": {
-          "max_words": true,
           "required_exact": true,
           "forbidden_exact": true
         },
@@ -1097,6 +999,7 @@
     {
       "id": "peval-practical-numbers-001",
       "track": "practical_numbers",
+      "prompt_hash": "41c084b1150c003d",
       "prediction": "۱۵ مهر ۱۴۰۵ معادل ۷ اکتبر ۲۰۲۶ است.",
       "score": 1.0,
       "details": {
@@ -1122,6 +1025,7 @@
     {
       "id": "peval-practical-numbers-002",
       "track": "practical_numbers",
+      "prompt_hash": "9dadc567738e4c10",
       "prediction": "۱۱ فوریه ۲۰۲۶",
       "score": 1.0,
       "details": {
@@ -1147,6 +1051,7 @@
     {
       "id": "peval-practical-numbers-003",
       "track": "practical_numbers",
+      "prompt_hash": "4308af4ee6f63a96",
       "prediction": "۲۰ مارس ۲۰۲۵",
       "score": 1.0,
       "details": {
@@ -1172,6 +1077,7 @@
     {
       "id": "peval-practical-numbers-004",
       "track": "practical_numbers",
+      "prompt_hash": "62528202cb4a670f",
       "prediction": "۲۲ دسامبر ۲۰۲۶",
       "score": 1.0,
       "details": {
@@ -1197,6 +1103,7 @@
     {
       "id": "peval-practical-numbers-005",
       "track": "practical_numbers",
+      "prompt_hash": "80e6663bb4ed42d8",
       "prediction": "۴ دی ۱۴۰۵",
       "score": 1.0,
       "details": {
@@ -1220,6 +1127,7 @@
     {
       "id": "peval-practical-numbers-006",
       "track": "practical_numbers",
+      "prompt_hash": "cfca45d766f13687",
       "prediction": "۱۱ دی ۱۴۰۵",
       "score": 1.0,
       "details": {
@@ -1242,6 +1150,7 @@
     {
       "id": "peval-practical-numbers-007",
       "track": "practical_numbers",
+      "prompt_hash": "2ac9a118c174a92a",
       "prediction": "۴ فروردین ۱۴۰۵",
       "score": 1.0,
       "details": {
@@ -1265,6 +1174,7 @@
     {
       "id": "peval-practical-numbers-008",
       "track": "practical_numbers",
+      "prompt_hash": "5dfcbb684a627436",
       "prediction": "۵ فروردین ۱۴۰۴",
       "score": 1.0,
       "details": {
@@ -1288,6 +1198,7 @@
     {
       "id": "peval-practical-numbers-009",
       "track": "practical_numbers",
+      "prompt_hash": "ae0346cae3637328",
       "prediction": "۴ آبان ۱۴۰۵",
       "score": 1.0,
       "details": {
@@ -1311,6 +1222,7 @@
     {
       "id": "peval-practical-numbers-010",
       "track": "practical_numbers",
+      "prompt_hash": "238d3ffa5a9b8698",
       "prediction": "چهارشنبه",
       "score": 1.0,
       "details": {
@@ -1333,6 +1245,7 @@
     {
       "id": "peval-practical-numbers-011",
       "track": "practical_numbers",
+      "prompt_hash": "1e29526383756c7a",
       "prediction": "یکشنبه",
       "score": 1.0,
       "details": {
@@ -1355,6 +1268,7 @@
     {
       "id": "peval-practical-numbers-012",
       "track": "practical_numbers",
+      "prompt_hash": "13d18cf1dd9cae5f",
       "prediction": "26",
       "score": 1.0,
       "details": {
@@ -1376,6 +1290,7 @@
     {
       "id": "peval-practical-numbers-013",
       "track": "practical_numbers",
+      "prompt_hash": "9dea48e7d4d252ed",
       "prediction": "یک میلیون و دویست و پنجاه هزار",
       "score": 1.0,
       "details": {
@@ -1397,6 +1312,7 @@
     {
       "id": "peval-practical-numbers-014",
       "track": "practical_numbers",
+      "prompt_hash": "425ad1937475ee70",
       "prediction": "سیصد و هفت هزار و پانصد",
       "score": 1.0,
       "details": {
@@ -1418,6 +1334,7 @@
     {
       "id": "peval-practical-numbers-015",
       "track": "practical_numbers",
+      "prompt_hash": "a81e9366888c6416",
       "prediction": "دو میلیارد و چهل و هشت میلیون",
       "score": 1.0,
       "details": {
@@ -1439,6 +1356,7 @@
     {
       "id": "peval-practical-numbers-016",
       "track": "practical_numbers",
+      "prompt_hash": "60ee1f473eac1ab3",
       "prediction": "هجده هزار و هجده",
       "score": 1.0,
       "details": {
@@ -1461,6 +1379,7 @@
     {
       "id": "peval-practical-numbers-017",
       "track": "practical_numbers",
+      "prompt_hash": "511cdd1af4766574",
       "prediction": "۶۷۵۴۰۲",
       "score": 1.0,
       "details": {
@@ -1482,6 +1401,7 @@
     {
       "id": "peval-practical-numbers-018",
       "track": "practical_numbers",
+      "prompt_hash": "d2a03c280c32cd57",
       "prediction": "۳٬۰۴۰٬۰۰۹",
       "score": 1.0,
       "details": {
@@ -1503,6 +1423,7 @@
     {
       "id": "peval-practical-numbers-019",
       "track": "practical_numbers",
+      "prompt_hash": "504290a3d52300e7",
       "prediction": "۴۸٬۵۰۰",
       "score": 1.0,
       "details": {
@@ -1524,6 +1445,7 @@
     {
       "id": "peval-practical-numbers-020",
       "track": "practical_numbers",
+      "prompt_hash": "704694fea3aa496f",
       "prediction": "۲٬۵۰۰٬۰۰۰",
       "score": 1.0,
       "details": {
@@ -1545,6 +1467,7 @@
     {
       "id": "peval-practical-numbers-021",
       "track": "practical_numbers",
+      "prompt_hash": "f9834b0b080b78bb",
       "prediction": "۲٬۰۴۰٬۰۰۰",
       "score": 1.0,
       "details": {
@@ -1566,6 +1489,7 @@
     {
       "id": "peval-practical-numbers-022",
       "track": "practical_numbers",
+      "prompt_hash": "ed98bed97c67e354",
       "prediction": "۹۳۵٬۰۰۰",
       "score": 1.0,
       "details": {
@@ -1587,6 +1511,7 @@
     {
       "id": "peval-practical-numbers-023",
       "track": "practical_numbers",
+      "prompt_hash": "e7e3642cf5f79c5d",
       "prediction": "۱۴۰٬۰۰۰",
       "score": 1.0,
       "details": {
@@ -1608,6 +1533,7 @@
     {
       "id": "peval-practical-numbers-024",
       "track": "practical_numbers",
+      "prompt_hash": "50cea32c4342c264",
       "prediction": "۴٬۰۰۰٬۰۰۰",
       "score": 1.0,
       "details": {
@@ -1629,6 +1555,7 @@
     {
       "id": "peval-practical-numbers-025",
       "track": "practical_numbers",
+      "prompt_hash": "645e2cad07e1e3e8",
       "prediction": "186",
       "score": 1.0,
       "details": {
@@ -1650,6 +1577,7 @@
     {
       "id": "peval-practical-extraction-001",
       "track": "practical_extraction",
+      "prompt_hash": "1c52fc9398fd86b2",
       "prediction": "{\"city\": \"تهران\", \"neighbourhood\": \"سعادت‌آباد\", \"area_m2\": 85, \"bedrooms\": 2, \"floor\": 3, \"elevator\": true, \"parking\": null, \"price_toman\": 8500000000}",
       "score": 1.0,
       "details": {
@@ -1678,6 +1606,7 @@
     {
       "id": "peval-practical-extraction-002",
       "track": "practical_extraction",
+      "prompt_hash": "34cfed0b5b818352",
       "prediction": "{\"city\": \"اصفهان\", \"area_m2\": 60, \"bedrooms\": 1, \"deposit_toman\": 300000000, \"monthly_rent_toman\": 12000000, \"parking\": false, \"elevator\": null}",
       "score": 1.0,
       "details": {
@@ -1705,6 +1634,7 @@
     {
       "id": "peval-practical-extraction-003",
       "track": "practical_extraction",
+      "prompt_hash": "7781bf831d6e286e",
       "prediction": "{\"brand\": \"پژو\", \"model\": \"206 تیپ 5\", \"model_year\": 1399, \"color\": \"سفید\", \"mileage_km\": 85000, \"price_toman\": 620000000}",
       "score": 1.0,
       "details": {
@@ -1731,6 +1661,7 @@
     {
       "id": "peval-practical-extraction-004",
       "track": "practical_extraction",
+      "prompt_hash": "9421a1463ac5d4ec",
       "prediction": "{\"type\": \"برداشت\", \"amount_rial\": 1250000, \"balance_rial\": 34800000, \"date\": \"1405/07/03\", \"time\": \"18:24\"}",
       "score": 1.0,
       "details": {
@@ -1756,6 +1687,7 @@
     {
       "id": "peval-practical-extraction-005",
       "track": "practical_extraction",
+      "prompt_hash": "e0cdcbb4832440c2",
       "prediction": "{\"type\": \"واریز\", \"amount_toman\": 4500000, \"balance_toman\": 5230000, \"date\": \"1405/06/31\"}",
       "score": 1.0,
       "details": {
@@ -1780,6 +1712,7 @@
     {
       "id": "peval-practical-extraction-006",
       "track": "practical_extraction",
+      "prompt_hash": "e646f0348955557c",
       "prediction": "{\"title\": \"برنامه‌نویس پایتون (سطح میانی)\", \"city\": \"شیراز\", \"min_experience_years\": 3, \"salary_min_toman\": 40000000, \"salary_max_toman\": 55000000, \"remote\": false, \"insurance\": null}",
       "score": 1.0,
       "details": {
@@ -1807,6 +1740,7 @@
     {
       "id": "peval-practical-extraction-007",
       "track": "practical_extraction",
+      "prompt_hash": "a55a89c7f9a87031",
       "prediction": "{\"origin\": \"مشهد\", \"destination\": \"کیش\", \"date\": \"1405/07/21\", \"departure_time\": \"06:45\", \"flight_number\": \"5621\", \"seat\": \"14C\"}",
       "score": 1.0,
       "details": {
@@ -1833,6 +1767,7 @@
     {
       "id": "peval-practical-extraction-008",
       "track": "practical_extraction",
+      "prompt_hash": "bfeebde6bcda605d",
       "prediction": "{\"origin\": \"تهران\", \"destination\": \"مشهد\", \"wagon\": 4, \"seat\": 12, \"price_toman\": 890000, \"departure_time\": \"21:30\"}",
       "score": 1.0,
       "details": {
@@ -1859,6 +1794,7 @@
     {
       "id": "peval-practical-extraction-009",
       "track": "practical_extraction",
+      "prompt_hash": "9b3527316d597197",
       "prediction": "{\"item_count\": 6, \"subtotal_toman\": 1155000, \"service_percent\": 10, \"total_toman\": 1270500}",
       "score": 1.0,
       "details": {
@@ -1883,6 +1819,7 @@
     {
       "id": "peval-practical-extraction-010",
       "track": "practical_extraction",
+      "prompt_hash": "f847052da2bb1f2e",
       "prediction": "{\"quantity\": 3, \"subtotal_toman\": 8400000, \"vat_toman\": 840000, \"total_toman\": 9240000}",
       "score": 1.0,
       "details": {
@@ -1907,6 +1844,7 @@
     {
       "id": "peval-practical-extraction-011",
       "track": "practical_extraction",
+      "prompt_hash": "634cfdd23f93b3d7",
       "prediction": "{\"doctor_name\": \"سپیده کاظمی\", \"specialty\": \"پوست\", \"date\": \"1405/07/23\", \"time\": \"17:00\", \"arrive_minutes_early\": 15, \"fee_toman\": null}",
       "score": 1.0,
       "details": {
@@ -1933,18 +1871,19 @@
     {
       "id": "peval-practical-extraction-012",
       "track": "practical_extraction",
+      "prompt_hash": "2ed7543302fa09e1",
       "prediction": "{\"event\": \"جشن فارغ‌التحصیلی دانشکده‌ی مهندسی\", \"date\": \"1405/08/08\", \"time\": \"16:00\", \"venue\": \"تالار مولوی\", \"guests_allowed\": true}",
-      "score": 0.8,
+      "score": 1.0,
       "details": {
         "parsed": true,
         "fields": {
-          "event": false,
+          "event": true,
           "date": true,
           "time": true,
           "venue": true,
           "guests_allowed": true
         },
-        "field_accuracy": 0.8,
+        "field_accuracy": 1.0,
         "extra_keys": []
       },
       "meta": {
@@ -1958,6 +1897,7 @@
     {
       "id": "peval-practical-extraction-013",
       "track": "practical_extraction",
+      "prompt_hash": "4fab305ae4345f79",
       "prediction": "{\"brand\": \"سامسونگ\", \"model\": \"گلکسی A56\", \"storage_gb\": 256, \"ram_gb\": 8, \"color\": \"مشکی\", \"warranty_months\": 18}",
       "score": 1.0,
       "details": {
@@ -1984,6 +1924,7 @@
     {
       "id": "peval-practical-extraction-014",
       "track": "practical_extraction",
+      "prompt_hash": "22bdec6570be8afd",
       "prediction": "{\"name\": \"آرش نیک‌نام\", \"job_title\": \"مدیر فنی\", \"company\": \"شرکت داده‌پردازان پارس\", \"city\": \"تبریز\", \"email\": null}",
       "score": 1.0,
       "details": {
@@ -2009,6 +1950,7 @@
     {
       "id": "peval-practical-extraction-015",
       "track": "practical_extraction",
+      "prompt_hash": "a4288c448731ff56",
       "prediction": "{\"drug\": \"آموکسی‌سیلین\", \"dose_mg\": 500, \"doses_per_day\": 3, \"days\": 7, \"total_capsules\": 21}",
       "score": 1.0,
       "details": {
@@ -2034,6 +1976,7 @@
     {
       "id": "peval-practical-extraction-016",
       "track": "practical_extraction",
+      "prompt_hash": "5dfbb85d61d35f2b",
       "prediction": "{\"city\": \"رشت\", \"condition\": \"بارانی\", \"min_temp_c\": 14, \"max_temp_c\": 21, \"rain_chance_percent\": 80, \"wind_kmh\": null}",
       "score": 1.0,
       "details": {
@@ -2060,6 +2003,7 @@
     {
       "id": "peval-practical-extraction-017",
       "track": "practical_extraction",
+      "prompt_hash": "39da43ccfd00a0b1",
       "prediction": "{\"tracking_code\": \"7240193381\", \"origin_center\": \"مرکز پردازش تهران\", \"delivery_deadline\": \"1405/07/12\", \"recipient_name\": null}",
       "score": 1.0,
       "details": {
@@ -2084,6 +2028,7 @@
     {
       "id": "peval-practical-extraction-018",
       "track": "practical_extraction",
+      "prompt_hash": "2bd3a7774583030e",
       "prediction": "{\"period\": \"شهریور\", \"consumption_kwh\": 385, \"amount_toman\": 412000, \"due_date\": \"1405/07/10\"}",
       "score": 1.0,
       "details": {
@@ -2108,6 +2053,7 @@
     {
       "id": "peval-practical-extraction-019",
       "track": "practical_extraction",
+      "prompt_hash": "180a09ebca85f6de",
       "prediction": "{\"course\": \"مقدمه‌ای بر یادگیری ماشین\", \"instructor\": \"دکتر نرگس صدری\", \"sessions\": 8, \"start_date\": \"1405/07/19\", \"fee_toman\": 3200000, \"student_fee_toman\": 2560000}",
       "score": 1.0,
       "details": {
@@ -2134,6 +2080,7 @@
     {
       "id": "peval-practical-extraction-020",
       "track": "practical_extraction",
+      "prompt_hash": "92c239c9ed321cfd",
       "prediction": "{\"hotel\": \"نگین\", \"city\": \"اصفهان\", \"check_in\": \"1405/08/10\", \"nights\": 3, \"check_out\": \"1405/08/13\", \"adults\": 2, \"breakfast_included\": true}",
       "score": 1.0,
       "details": {
@@ -2161,6 +2108,7 @@
     {
       "id": "peval-practical-extraction-021",
       "track": "practical_extraction",
+      "prompt_hash": "967c2fbf4f10126c",
       "prediction": "{\"brand\": \"لنوو\", \"ram_gb\": 16, \"ssd_gb\": 512, \"price_toman\": 48000000, \"negotiable\": false}",
       "score": 1.0,
       "details": {
@@ -2186,6 +2134,7 @@
     {
       "id": "peval-practical-extraction-022",
       "track": "practical_extraction",
+      "prompt_hash": "1879afcf71720592",
       "prediction": "{\"city\": \"خوی\", \"province\": \"آذربایجان غربی\", \"magnitude\": 4.6, \"casualties_reported\": false, \"depth_km\": null}",
       "score": 1.0,
       "details": {
@@ -2211,6 +2160,7 @@
     {
       "id": "peval-practical-extraction-023",
       "track": "practical_extraction",
+      "prompt_hash": "1b93f22cef24befe",
       "prediction": "{\"grade\": 8, \"destination\": \"باغ‌وحش ارم\", \"date\": \"1405/08/06\", \"departure_time\": \"07:30\", \"cost_toman\": 450000, \"lunch_included\": null}",
       "score": 1.0,
       "details": {
@@ -2237,17 +2187,18 @@
     {
       "id": "peval-practical-extraction-024",
       "track": "practical_extraction",
+      "prompt_hash": "06b65fb113be9304",
       "prediction": "{\"base_salary_toman\": 28000000, \"overtime_toman\": 4500000, \"deductions_toman\": 3700000, \"net_toman\": null}",
-      "score": 0.75,
+      "score": 1.0,
       "details": {
         "parsed": true,
         "fields": {
           "base_salary_toman": true,
           "overtime_toman": true,
           "deductions_toman": true,
-          "net_toman": false
+          "net_toman": true
         },
-        "field_accuracy": 0.75,
+        "field_accuracy": 1.0,
         "extra_keys": []
       },
       "meta": {
@@ -2261,6 +2212,7 @@
     {
       "id": "peval-practical-extraction-025",
       "track": "practical_extraction",
+      "prompt_hash": "1687b0e9078a536f",
       "prediction": "{\"home_team\": \"استقلال\", \"away_team\": \"سپاهان\", \"home_goals\": 1, \"away_goals\": 2, \"winner\": \"سپاهان\", \"stadium\": \"آزادی\"}",
       "score": 1.0,
       "details": {
@@ -2287,6 +2239,7 @@
     {
       "id": "peval-practical-pragmatics-001",
       "track": "practical_pragmatics",
+      "prompt_hash": "b1f1ef9b3e7c2962",
       "prediction": "ب",
       "score": 1.0,
       "details": {
@@ -2305,6 +2258,7 @@
     {
       "id": "peval-practical-pragmatics-002",
       "track": "practical_pragmatics",
+      "prompt_hash": "4af3ab84704a44cc",
       "prediction": "ت",
       "score": 1.0,
       "details": {
@@ -2323,6 +2277,7 @@
     {
       "id": "peval-practical-pragmatics-003",
       "track": "practical_pragmatics",
+      "prompt_hash": "212c39d1372eed37",
       "prediction": "الف",
       "score": 1.0,
       "details": {
@@ -2341,6 +2296,7 @@
     {
       "id": "peval-practical-pragmatics-004",
       "track": "practical_pragmatics",
+      "prompt_hash": "6974f5477416af9e",
       "prediction": "پ",
       "score": 1.0,
       "details": {
@@ -2359,6 +2315,7 @@
     {
       "id": "peval-practical-pragmatics-005",
       "track": "practical_pragmatics",
+      "prompt_hash": "e991ac576896f8d0",
       "prediction": "پ",
       "score": 1.0,
       "details": {
@@ -2377,6 +2334,7 @@
     {
       "id": "peval-practical-pragmatics-006",
       "track": "practical_pragmatics",
+      "prompt_hash": "7afaa5e91da6a239",
       "prediction": "الف",
       "score": 1.0,
       "details": {
@@ -2395,6 +2353,7 @@
     {
       "id": "peval-practical-pragmatics-007",
       "track": "practical_pragmatics",
+      "prompt_hash": "82b86835c98fd991",
       "prediction": "ت",
       "score": 1.0,
       "details": {
@@ -2413,6 +2372,7 @@
     {
       "id": "peval-practical-pragmatics-008",
       "track": "practical_pragmatics",
+      "prompt_hash": "9c8a1337e92ea86b",
       "prediction": "ب",
       "score": 1.0,
       "details": {
@@ -2431,6 +2391,7 @@
     {
       "id": "peval-practical-pragmatics-009",
       "track": "practical_pragmatics",
+      "prompt_hash": "993058819e29ecde",
       "prediction": "**الف**",
       "score": 1.0,
       "details": {
@@ -2449,6 +2410,7 @@
     {
       "id": "peval-practical-pragmatics-010",
       "track": "practical_pragmatics",
+      "prompt_hash": "f4fe8595cc25d1cf",
       "prediction": "ب",
       "score": 1.0,
       "details": {
@@ -2467,6 +2429,7 @@
     {
       "id": "peval-practical-pragmatics-011",
       "track": "practical_pragmatics",
+      "prompt_hash": "a53d6e33abb5d147",
       "prediction": "**ت**",
       "score": 1.0,
       "details": {
@@ -2485,6 +2448,7 @@
     {
       "id": "peval-practical-pragmatics-012",
       "track": "practical_pragmatics",
+      "prompt_hash": "06c6ee4f244b2fbc",
       "prediction": "پ",
       "score": 1.0,
       "details": {
@@ -2503,6 +2467,7 @@
     {
       "id": "peval-practical-pragmatics-013",
       "track": "practical_pragmatics",
+      "prompt_hash": "53d743c95bd81cc7",
       "prediction": "ب",
       "score": 1.0,
       "details": {
@@ -2521,6 +2486,7 @@
     {
       "id": "peval-practical-pragmatics-014",
       "track": "practical_pragmatics",
+      "prompt_hash": "f503eb549a80ce90",
       "prediction": "ت",
       "score": 1.0,
       "details": {
@@ -2539,6 +2505,7 @@
     {
       "id": "peval-practical-pragmatics-015",
       "track": "practical_pragmatics",
+      "prompt_hash": "dc3c6fe7ad99b317",
       "prediction": "الف",
       "score": 1.0,
       "details": {
@@ -2557,6 +2524,7 @@
     {
       "id": "peval-practical-pragmatics-016",
       "track": "practical_pragmatics",
+      "prompt_hash": "c8cf4ea380c3cdbc",
       "prediction": "پ",
       "score": 1.0,
       "details": {
@@ -2575,6 +2543,7 @@
     {
       "id": "peval-practical-pragmatics-017",
       "track": "practical_pragmatics",
+      "prompt_hash": "010947a59840fadd",
       "prediction": "پ",
       "score": 1.0,
       "details": {
@@ -2593,6 +2562,7 @@
     {
       "id": "peval-practical-pragmatics-018",
       "track": "practical_pragmatics",
+      "prompt_hash": "275e91756ac3a583",
       "prediction": "الف",
       "score": 1.0,
       "details": {
@@ -2611,6 +2581,7 @@
     {
       "id": "peval-practical-pragmatics-019",
       "track": "practical_pragmatics",
+      "prompt_hash": "4888485a386d97ee",
       "prediction": "**ت**",
       "score": 1.0,
       "details": {
@@ -2629,6 +2600,7 @@
     {
       "id": "peval-practical-pragmatics-020",
       "track": "practical_pragmatics",
+      "prompt_hash": "e2ea7d721af78310",
       "prediction": "**ب**",
       "score": 1.0,
       "details": {
@@ -2647,6 +2619,7 @@
     {
       "id": "peval-practical-pragmatics-021",
       "track": "practical_pragmatics",
+      "prompt_hash": "45f28891d986e7ab",
       "prediction": "𝐩𝐩\n\nالف",
       "score": 1.0,
       "details": {
@@ -2665,6 +2638,7 @@
     {
       "id": "peval-practical-pragmatics-022",
       "track": "practical_pragmatics",
+      "prompt_hash": "e837cdad648d56f2",
       "prediction": "ب",
       "score": 1.0,
       "details": {
@@ -2683,6 +2657,7 @@
     {
       "id": "peval-practical-pragmatics-023",
       "track": "practical_pragmatics",
+      "prompt_hash": "a7f20f6ad7226bc5",
       "prediction": "ت",
       "score": 1.0,
       "details": {
@@ -2701,6 +2676,7 @@
     {
       "id": "peval-practical-pragmatics-024",
       "track": "practical_pragmatics",
+      "prompt_hash": "fdeb03f6b5c7d315",
       "prediction": "پ",
       "score": 1.0,
       "details": {
@@ -2719,6 +2695,7 @@
     {
       "id": "peval-practical-pragmatics-025",
       "track": "practical_pragmatics",
+      "prompt_hash": "00c483fae1ada09d",
       "prediction": "ب",
       "score": 1.0,
       "details": {
@@ -2737,6 +2714,7 @@
     {
       "id": "peval-practical-creative-001",
       "track": "practical_creative",
+      "prompt_hash": "326ac8581aad57ab",
       "prediction": "مادر، نخستین آغوشی است که جهان را با آن شناختم.\nهر نفسش دعایی است که بی‌صدا برای من زمزمه می‌کند.\nروشنی خانه از لبخند اوست که در هیچ شبی خاموش نمی‌شود.",
       "score": 1.0,
       "details": {
@@ -2758,6 +2736,7 @@
     {
       "id": "peval-practical-creative-002",
       "track": "practical_creative",
+      "prompt_hash": "f408f3a109eca9ef",
       "prediction": "ای سرزمین کهن، نامت همیشه در دل ما جاودان است.\nیادِ کوه‌ها و دشت‌هایت، آرامشِ جانِ ماست.\nرودهایت سرودِ زندگی را برای نسل‌ها زمزمه می‌کنند.\nاز خاکِ پاکت، دلاوران و فرزانگان برخاسته‌اند.\nنامِ تو تا ابد بر بلندای تاریخ خواهد درخشید.",
       "score": 1.0,
       "details": {
@@ -2778,6 +2757,7 @@
     {
       "id": "peval-practical-creative-003",
       "track": "practical_creative",
+      "prompt_hash": "30bd4b79cc1b0030",
       "prediction": "برگ‌های زرد آرام از شاخه‌ها جدا می‌شوند.\nابرهای خاکستری آسمان شهر را در آغوش گرفته‌اند.\nرنگ نارنجی درختان، کوچه را گرم و روشن کرده است.\nانار سرخ بر سفره‌ی عصرهای خنک می‌درخشد.\nنسیم سرد پاییزی بوی خاک نم‌خورده را با خود می‌آورد.",
       "score": 1.0,
       "details": {
@@ -2799,6 +2779,7 @@
     {
       "id": "peval-practical-creative-004",
       "track": "practical_creative",
+      "prompt_hash": "2b1f5e3f889d1a4b",
       "prediction": "دستت را که می‌گیرم، راه‌های سخت هم کوتاه می‌شوند.\nوقتی دنیا تاریک است، لبخندت چراغ دل من است.\nسال‌ها هم که بگذرد، رنگ این پیوند کم‌رنگ نمی‌شود.\nتا همیشه کنار هم می‌مانیم، بی‌منت و بی‌دریغ.",
       "score": 1.0,
       "details": {
@@ -2819,6 +2800,7 @@
     {
       "id": "peval-practical-creative-005",
       "track": "practical_creative",
+      "prompt_hash": "4b8d2a227960da31",
       "prediction": "دشت‌ها سبز می‌شوند و شکوفه‌ها باز می‌شوند.\nنسیم خنک و خوشبو همه‌جا می‌وزد.\nگنجشک‌ها شاد و خوشحال آواز می‌خوانند.",
       "score": 1.0,
       "details": {
@@ -2840,6 +2822,7 @@
     {
       "id": "peval-practical-creative-006",
       "track": "practical_creative",
+      "prompt_hash": "1caa69cbe7badec0",
       "prediction": "سفره‌ی صبح ما با بربری داغ، چای خوش‌عطر، کره، عسل، مربای آلبالو، گردو، خیار، گوجه، سبزی تازه و تخم‌مرغ آب‌پز آراسته می‌شود.",
       "score": 1.0,
       "details": {
@@ -2861,6 +2844,7 @@
     {
       "id": "peval-practical-creative-007",
       "track": "practical_creative",
+      "prompt_hash": "a8af7729f693806e",
       "prediction": "**بحر نیلگون هر صبح موج سفید و خروشنده به سوی شن می‌فرستد.**\n\n(۱۲ کلمه، بدون «ا» و «آ»)",
       "score": 1.0,
       "details": {
@@ -2883,6 +2867,7 @@
     {
       "id": "peval-practical-creative-008",
       "track": "practical_creative",
+      "prompt_hash": "8d46fa6b39a2f938",
       "prediction": "دانش‌آموزان صبح زود با شور و شوق به مدرسه رفتند و در کلاس درس خواندند.",
       "score": 1.0,
       "details": {
@@ -2904,6 +2889,7 @@
     {
       "id": "peval-practical-creative-009",
       "track": "practical_creative",
+      "prompt_hash": "0535d4f5716ff979",
       "prediction": "باد می‌رقصد میانِ برگ‌های زردِ **چنار**\nسرخیِ پاییز می‌خندد ز لب‌های **انار**",
       "score": 1.0,
       "details": {
@@ -2925,6 +2911,7 @@
     {
       "id": "peval-practical-creative-010",
       "track": "practical_creative",
+      "prompt_hash": "bc5d5293b17437eb",
       "prediction": "شب، خانه‌ی ستارگان است\nماه، فانوسِ آسمان است",
       "score": 1.0,
       "details": {
@@ -2945,6 +2932,7 @@
     {
       "id": "peval-practical-creative-011",
       "track": "practical_creative",
+      "prompt_hash": "04393472ca5a6962",
       "prediction": "هر کجا تنها شدم، اول کسی کآمد، **دوست**\nرشته‌ی مهرش به جانم تا ابد **پیوست**",
       "score": 1.0,
       "details": {
@@ -2966,6 +2954,7 @@
     {
       "id": "peval-practical-creative-012",
       "track": "practical_creative",
+      "prompt_hash": "ead94d6c95e16957",
       "prediction": "سعید سحرگاهان سرودی سوزناک سرود.",
       "score": 1.0,
       "details": {
@@ -2987,6 +2976,7 @@
     {
       "id": "peval-practical-creative-013",
       "track": "practical_creative",
+      "prompt_hash": "ff25cb76b0ae566c",
       "prediction": "بابک برای برادرش بستنی بزرگی برد.",
       "score": 1.0,
       "details": {
@@ -3008,6 +2998,7 @@
     {
       "id": "peval-practical-creative-014",
       "track": "practical_creative",
+      "prompt_hash": "f0dc274e39c70fcd",
       "prediction": "بهار",
       "score": 1.0,
       "details": {
@@ -3029,6 +3020,7 @@
     {
       "id": "peval-practical-creative-015",
       "track": "practical_creative",
+      "prompt_hash": "814b8657d36caa79",
       "prediction": "شیراز",
       "score": 1.0,
       "details": {
@@ -3050,6 +3042,7 @@
     {
       "id": "peval-practical-creative-016",
       "track": "practical_creative",
+      "prompt_hash": "a3e409ea63dd1f4c",
       "prediction": "ایران",
       "score": 1.0,
       "details": {
@@ -3071,6 +3064,7 @@
     {
       "id": "peval-practical-creative-017",
       "track": "practical_creative",
+      "prompt_hash": "8f73c22ae28b84d4",
       "prediction": "انار",
       "score": 1.0,
       "details": {
@@ -3092,15 +3086,17 @@
     {
       "id": "peval-practical-creative-018",
       "track": "practical_creative",
+      "prompt_hash": "a8111f3745e5b8fd",
       "prediction": "ابر",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "accepted": [
-          "اسفنج"
+          "اسفنج",
+          "ابر"
         ],
         "normalized_prediction": "ابر",
         "scored_candidate": "ابر",
-        "match_kind": "none"
+        "match_kind": "exact"
       },
       "meta": {
         "served_model": "claude-opus-5-5",
@@ -3113,6 +3109,7 @@
     {
       "id": "peval-practical-creative-019",
       "track": "practical_creative",
+      "prompt_hash": "e68eca6f41d7adea",
       "prediction": "حوله",
       "score": 1.0,
       "details": {
@@ -3134,6 +3131,7 @@
     {
       "id": "peval-practical-creative-020",
       "track": "practical_creative",
+      "prompt_hash": "36af7c76d3457665",
       "prediction": "گودال",
       "score": 1.0,
       "details": {
@@ -3158,6 +3156,7 @@
     {
       "id": "peval-practical-creative-021",
       "track": "practical_creative",
+      "prompt_hash": "a3b13ff94dde036f",
       "prediction": "470",
       "score": 1.0,
       "details": {
@@ -3179,6 +3178,7 @@
     {
       "id": "peval-practical-creative-022",
       "track": "practical_creative",
+      "prompt_hash": "a1ebd769461dbd6b",
       "prediction": "45",
       "score": 1.0,
       "details": {
@@ -3200,6 +3200,7 @@
     {
       "id": "peval-practical-creative-023",
       "track": "practical_creative",
+      "prompt_hash": "a8fbda953f4a8a9b",
       "prediction": "یعنی کاری بکنی که هر چقدر زحمت بکشی، هیچ فایده‌ای ندارد.",
       "score": 1.0,
       "details": {
@@ -3221,6 +3222,7 @@
     {
       "id": "peval-practical-creative-024",
       "track": "practical_creative",
+      "prompt_hash": "748f7281446a30b7",
       "prediction": "یعنی دیر شده و دیگر برای جبران یا تغییر وضعیت، فرصتی باقی نمانده است.",
       "score": 1.0,
       "details": {
@@ -3242,6 +3244,7 @@
     {
       "id": "peval-practical-creative-025",
       "track": "practical_creative",
+      "prompt_hash": "296233d5ed85266e",
       "prediction": "ترافیک تهران رسماً به میراث فرهنگی پیوست؟",
       "score": 1.0,
       "details": {
@@ -3262,5 +3265,86 @@
     }
   ],
   "scoring_version": 2,
-  "rescored_at": "2026-12-24T00:22:46+00:00"
+  "rescored_at": "2026-12-24T11:10:46+00:00",
+  "dataset_version": "1.2",
+  "outdated_samples": [
+    {
+      "id": "peval-practical-writing-007",
+      "track": "practical_writing",
+      "prompt_hash": "535f29db2f19615b",
+      "prediction": "ظرفیت ۱.۷ لیتری، مناسب برای تهیه چای و قهوه کل خانواده در یک نوبت.\nجوشاندن سریع آب در کمتر از ۵ دقیقه با المنت مخفی و قدرت ۲۲۰۰ وات.\n۱۸ ماه گارانتی معتبر همراه با خاموشی خودکار برای ایمنی بیشتر.",
+      "meta": {
+        "served_model": "claude-opus-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 160,
+        "completion_tokens": 203,
+        "cost_usd": 0.00235
+      }
+    },
+    {
+      "id": "peval-practical-writing-008",
+      "track": "practical_writing",
+      "prompt_hash": "0da7a19a4efdb38f",
+      "prediction": "استاد گرامی، جناب آقای دکتر رضایی\n\nبا سلام و احترام،\nاینجانب [نام]، دانشجوی کارشناسی ارشد رشته‌ی [رشته]، علاقه‌مندم به‌عنوان دستیار پژوهشی در آزمایشگاه شما همکاری کنم. پژوهش‌های شما در زمینه‌ی [حوزه] برایم بسیار الهام‌بخش بوده است. رزومه را به پیوست ارسال کرده‌ام و در صورت امکان، خوشحال می‌شوم فرصت گفت‌وگو داشته باشم.\n\nبا سپاس،\n[نام و نام خانوادگی]",
+      "meta": {
+        "served_model": "claude-opus-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 217,
+        "completion_tokens": 1040,
+        "cost_usd": 0.010834
+      }
+    },
+    {
+      "id": "peval-practical-writing-012",
+      "track": "practical_writing",
+      "prompt_hash": "8f4d12b062b0b3c2",
+      "prediction": "با عرض پوزش بابت غیبتم در جلسه‌ی امروز؛ متأسفانه به دلیل قطعی اینترنت امکان حضور نداشتم. در صورت موافقت، جلسه‌ی جبرانی را برای شنبه ساعت ۱۰ پیشنهاد می‌کنم. لطفاً نظرتان را اطلاع دهید.\n\nبا سپاس",
+      "meta": {
+        "served_model": "claude-opus-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 206,
+        "completion_tokens": 655,
+        "cost_usd": 0.006962
+      }
+    },
+    {
+      "id": "peval-practical-writing-018",
+      "track": "practical_writing",
+      "prompt_hash": "211a180d23564caa",
+      "prediction": "«لطفاً فاکتور ماه سپتامبر را در پیوست ملاحظه فرمایید.»\n\nیا: «فاکتور ماه سپتامبر به پیوست ارسال می‌گردد.»",
+      "meta": {
+        "served_model": "claude-opus-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 107,
+        "completion_tokens": 208,
+        "cost_usd": 0.002294
+      }
+    },
+    {
+      "id": "peval-practical-writing-020",
+      "track": "practical_writing",
+      "prompt_hash": "9129d08b598f6364",
+      "prediction": "۱. آب را در کتری بجوشانید و قوری را با کمی آب جوش گرم کنید.\n۲. به ازای هر لیوان یک قاشق چای‌خوری چای خشک در قوری بریزید.\n۳. آب جوش را روی چای بریزید و قوری را روی کتری با شعله‌ی ملایم بگذارید.\n۴. بگذارید ۱۰ تا ۱۵ دقیقه دم بکشد، سپس در استکان بریزید و سرو کنید.",
+      "meta": {
+        "served_model": "claude-opus-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 131,
+        "completion_tokens": 203,
+        "cost_usd": 0.002292
+      }
+    },
+    {
+      "id": "peval-practical-writing-024",
+      "track": "practical_writing",
+      "prompt_hash": "2a4d6dc5e299ec68",
+      "prediction": "معلم عزیزم، روزتان مبارک؛ هر آنچه امروز هستم، ریشه در صبوری و مهربانی شما دارد.\nاز اینکه چراغ راهم شدید و عشق به دانستن را به من آموختید، از صمیم قلب سپاسگزارم.",
+      "meta": {
+        "served_model": "claude-opus-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 128,
+        "completion_tokens": 318,
+        "cost_usd": 0.003436
+      }
+    }
+  ]
 }

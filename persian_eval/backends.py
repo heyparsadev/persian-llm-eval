@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import http.client
 import json
 import os
@@ -71,7 +72,7 @@ def format_prompt(record: DatasetRecord) -> str:
             f"{label}) {choice}" for label, choice in zip(labels, record.choices, strict=False)
         )
         return f"{record.prompt}\n\nگزینه ها:\n{rendered_choices}\n\nفقط برچسب گزینه درست را بنویس."
-    if scoring in {"exact", "f1"}:
+    if scoring in {"exact", "f1", "concepts"}:
         return (
             f"{record.prompt}\n\n"
             "فقط پاسخ نهایی را در یک خط بنویس. "
@@ -80,6 +81,16 @@ def format_prompt(record: DatasetRecord) -> str:
     if scoring == "json":
         return f"{record.prompt}\n\nفقط یک شیء JSON معتبر بنویس؛ بدون توضیح و بدون مارک‌داون."
     return record.prompt
+
+
+def prompt_hash(record: DatasetRecord) -> str:
+    """Identifies the exact text a model is sent for ``record``.
+
+    It is stored with every answer, because an answer only counts while its question still
+    reads the same.
+    """
+
+    return hashlib.sha256(format_prompt(record).encode("utf-8")).hexdigest()[:16]
 
 
 @dataclass

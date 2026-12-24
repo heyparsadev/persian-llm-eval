@@ -46,6 +46,8 @@ def score_record(record: DatasetRecord, prediction: str) -> tuple[float, dict[st
         return score_exact(record, prediction)
     if scoring == "f1":
         return score_f1(record, prediction)
+    if scoring == "concepts":
+        return score_concepts(record, prediction)
     if scoring == "instruction":
         return score_instruction(record, prediction)
     if scoring == "json":
@@ -230,6 +232,49 @@ def score_f1(record: DatasetRecord, prediction: str) -> tuple[float, dict[str, A
     return best, {"best_answer": best_answer, "scored_candidate": best_candidate}
 
 
+def score_concepts(record: DatasetRecord, prediction: str) -> tuple[float, dict[str, Any]]:
+    """Share of the answer's key ideas that the reply expresses.
+
+    ``answer`` lists the ideas a right answer contains, each as a list of wordings of which
+    any will do. How the rest of the reply is phrased does not matter.
+    """
+
+    # Punctuation becomes a space here, so that «قوی/ضعیف» stays two words.
+    text = re.sub(r"\W+", " ", normalize_persian(strip_reasoning(prediction)))
+    found = [any(_mentions(text, wording) for wording in idea) for idea in record.answer]
+    return sum(found) / len(found), {"ideas": found}
+
+
+# Plural, person, tense, and comparison endings that Persian writes onto a word, as in «مشتریان»,
+# «رفتند», «بزرگتر», and everyday «کاغذا». An ending after a ZWNJ is already a word of its own when
+# a reply has been normalized.
+WORD_ENDINGS = (
+    "ی|ای|یی|ه|ا|ن|د|م|ت|ش|و|اش|ام|ان|یان|ات|ین|ند|اند|یم|ید|گی|گان|انه|تر|تری|ترین|ها|های|هایی|"
+    "مان|تان|شان|شون"
+)
+
+
+def _mentions(text: str, wording: str) -> bool:
+    """Whether a wording occurs in a normalized text, whatever its spacing and endings.
+
+    «ریسک کم» is found in «ریسک‌کمتری», but «کوچ» is not found in «کوچک». A wording of one or
+    two letters must stand alone, and one that ends in a lone letter is open: «موجود ن» covers
+    موجود نبود, نیست, and نداشت.
+    """
+
+    words = re.sub(r"\W+", " ", normalize_persian(wording)).split()
+    letters = "".join(words)
+    if letters[-1:].isdigit():
+        ending = r"(?!\d)"
+    elif len(words) > 1 and len(words[-1]) == 1:
+        ending = ""
+    elif len(letters) <= 2:
+        ending = r"\b"
+    else:
+        ending = rf"(?:{WORD_ENDINGS}){{0,2}}\b"
+    return re.search(r"\b" + r"\s*".join(map(re.escape, letters)) + ending, text) is not None
+
+
 def _best_window_f1(prediction_tokens: list[str], answer_tokens: list[str]) -> float:
     """Best F1 across all sliding windows of size |answer_tokens| in the prediction."""
 
@@ -370,7 +415,7 @@ def _extended_instruction_checks(constraints: dict[str, Any], prediction: str) -
     (ZWNJ kept significant, so «می‌خواهم» differs from «می خواهم»; a
     ``required_exact`` entry may be a list of spellings), ``starts_with``/
     ``ends_with`` (like ``required_prefix``/``required_suffix`` but ignoring
-    punctuation).
+    punctuation; ``starts_with`` may list alternatives).
 
     Lines: ``line_count``, ``line_initials`` (acrostic), ``lines_end_with``
     (rhyme/radif), ``distinct_line_endings``, ``words_per_line``.
@@ -404,8 +449,9 @@ def _content_checks(constraints: dict[str, Any], prediction: str) -> dict[str, b
             normalize_persian(char) not in normalized_prediction for char in forbidden_chars
         )
     if "starts_with" in constraints:
-        checks["starts_with"] = loose_prediction.startswith(
-            strip_punctuation(constraints["starts_with"])
+        checks["starts_with"] = any(
+            loose_prediction.startswith(strip_punctuation(option))
+            for option in _options(constraints["starts_with"])
         )
     if "ends_with" in constraints:
         checks["ends_with"] = loose_prediction.endswith(strip_punctuation(constraints["ends_with"]))

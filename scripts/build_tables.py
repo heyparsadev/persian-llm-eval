@@ -2,7 +2,9 @@
 """Fill the result tables in the docs from results/*.json.
 
 A table sits between `<!-- table:NAME -->` and `<!-- /table -->`. Edit the text
-around it by hand, never the numbers inside it.
+around it by hand, never the numbers inside it. The number after a column name is
+how many questions the column counts: runs of a split are compared on the questions
+that all of them answered in the current wording.
 
     python scripts/build_tables.py           # rewrite the tables
     python scripts/build_tables.py --check   # fail if one is out of date (CI)
@@ -19,6 +21,10 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from persian_eval.leaderboard import comparable_results  # noqa: E402
+
 DOCS = ["README.md", "README_FA.md", "docs/BENCHMARK_REPORT.md"]
 TABLE_RE = re.compile(r"(<!-- table:([\w.-]+) -->\n).*?(<!-- /table -->)", re.DOTALL)
 SPLITS = ["practical", "challenge", "hard", "public_eval"]
@@ -28,13 +34,22 @@ Results = dict[str, dict[str, dict[str, Any]]]  # run -> split -> result file
 
 
 def load_results() -> Results:
-    results: Results = {}
+    published = {}
     for path in sorted((ROOT / "results").glob("*.json")):
         result = json.loads(path.read_text(encoding="utf-8"))
         run, _, split = path.stem.rpartition(".")
         if result["backend"] != "mock" and run:
-            results.setdefault(run, {})[split] = result
+            published[run, split] = result
+    results: Results = {}
+    for (run, split), result in zip(published, comparable_results(list(published.values()))):
+        results.setdefault(run, {})[split] = result
     return results
+
+
+def counted(result: dict[str, Any], track: str | None = None) -> int:
+    """How many questions a result, or one of its tracks, is scored on."""
+
+    return sum(scores["n"] for name, scores in result["task_scores"].items() if track in {None, name})
 
 
 def label(run: str) -> str:
@@ -70,8 +85,7 @@ def render(header: list[str], align: list[str], rows: list[list[Any]]) -> str:
 def claude_55(results: Results, *, tokens: bool = False) -> tuple[list[str], list[list[Any]]]:
     """Every Claude 5.5 setting over the four splits, with cost and optional output tokens."""
 
-    header = ["Setting", *SPLITS, "mean", "cost (USD)"] + (["output tokens / item"] if tokens else [])
-    rows = []
+    header, rows = [], []
     for model in ("opus", "sonnet"):
         for effort in ("no-thinking", "low", "medium", "high", "max"):
             splits = results.get(f"claude-{model}-5.5-{effort}", {})
@@ -85,6 +99,8 @@ def claude_55(results: Results, *, tokens: bool = False) -> tuple[list[str], lis
                 per_item = sum(u["completion_tokens"] for u in usage) / sum(u["calls"] for u in usage)
                 row.append(f"{per_item:.0f}")
             rows.append(row)
+            header = ["Setting", *(f"{split} ({counted(splits[split])})" for split in SPLITS), "mean"]
+            header += ["cost (USD)"] + (["output tokens / item"] if tokens else [])
     return header, rows
 
 
@@ -99,8 +115,10 @@ def table_claude_55_tokens(results: Results) -> str:
 
 
 def table_claude_55_fa(results: Results) -> str:
-    header = ["تنظیم", "کاربردی", "چالشی", "سخت", "عمومی", "میانگین", "هزینه (دلار)"]
-    _, rows = claude_55(results)
+    english, rows = claude_55(results)
+    counts = [name.partition(" ")[2] for name in english[1:5]]
+    names = [f"{name} {n}" for name, n in zip(["کاربردی", "چالشی", "سخت", "عمومی"], counts)]
+    header = ["تنظیم", *names, "میانگین", "هزینه (دلار)"]
     table = render(header, ["---"] + [":---:"] * 5 + ["---:"], [["", *row[1:]] for row in rows])
     lines = table.translate(PERSIAN_DIGITS).splitlines()
     for index, row in enumerate(rows, start=2):  # Model names keep their Latin digits.
@@ -110,16 +128,19 @@ def table_claude_55_fa(results: Results) -> str:
 
 
 def table_all_models(results: Results) -> str:
-    """Runs that cover both older splits, ranked by the mean of the two."""
+    """Runs that cover both older splits, ranked by the mean of the two; equal scores share a rank."""
 
-    rows = []
+    rows, header = [], []
     for run, splits in results.items():
         if "public_eval" in splits and "hard" in splits:
-            public, hard = (splits[split]["overall_score"] for split in ("public_eval", "hard"))
+            both = [splits["public_eval"], splits["hard"]]
+            public, hard = (result["overall_score"] for result in both)
             rows.append([label(run), public, hard, (public + hard) / 2])
-    rows.sort(key=lambda row: -row[3])
-    ranked = [[rank, *row] for rank, row in enumerate(rows, start=1)]
-    header = ["Rank", "Run", "public_eval", "hard", "combined"]
+            names = (f"{name} ({counted(result)})" for name, result in zip(("public_eval", "hard"), both))
+            header = ["Rank", "Run", *names, "combined"]
+    rows.sort(key=lambda row: (-round(row[3], 3), row[0]))
+    shown = [round(row[3], 3) for row in rows]
+    ranked = [[shown.index(score) + 1, *row] for score, row in zip(shown, rows)]
     return render(header, [":---:", "---", ":---:", ":---:", ":---:"], ranked)
 
 
@@ -132,7 +153,8 @@ def tracks_table(split: str) -> Callable[[Results], str]:
             [label(run), *(float(result["task_scores"][t]["score"]) for t in tracks), result["overall_score"]]
             for run, result in runs
         ]
-        header = ["Run", *(track.removeprefix(f"{split}_") for track in tracks), "overall"]
+        names = (f"{track.removeprefix(f'{split}_')} ({counted(runs[0][1], track)})" for track in tracks)
+        header = ["Run", *names, "overall"]
         return render(header, ["---"] + [":---:"] * (len(tracks) + 1), rows)
 
     return table

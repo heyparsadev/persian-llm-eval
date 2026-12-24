@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+import re
+from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -14,6 +16,23 @@ class ResultError(ValueError):
 
 def utc_now() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def summarize_scores(
+    samples: list[dict[str, Any]],
+) -> tuple[dict[str, dict[str, Any]], float]:
+    """Mean score per track, and their unweighted mean as the overall score."""
+
+    by_track: dict[str, list[float]] = defaultdict(list)
+    for sample in samples:
+        by_track[sample["track"]].append(sample["score"])
+    task_scores = {
+        track: {"score": sum(scores) / len(scores), "n": len(scores)}
+        for track, scores in sorted(by_track.items())
+    }
+    if not task_scores:
+        return {}, 0.0
+    return task_scores, sum(item["score"] for item in task_scores.values()) / len(task_scores)
 
 
 def validate_result(data: dict[str, Any]) -> None:
@@ -42,7 +61,7 @@ def validate_result(data: dict[str, Any]) -> None:
         raise ResultError("overall_score must be numeric")
     if not isinstance(data["run_config"], dict):
         raise ResultError("run_config must be an object")
-    _validate_scoring_version(data)
+    _validate_versions(data)
     for track, score_data in data["task_scores"].items():
         if not isinstance(score_data, dict):
             raise ResultError(f"task_scores.{track} must be an object")
@@ -54,11 +73,13 @@ def validate_result(data: dict[str, Any]) -> None:
             raise ResultError(f"task_scores.{track}.n must be a non-negative integer")
 
 
-def _validate_scoring_version(data: dict[str, Any]) -> None:
-    # Optional: results written before the field existed were scored with version 1.
+def _validate_versions(data: dict[str, Any]) -> None:
+    # Both are optional: results written before the fields existed used versions 1 and 1.1.
     version = data.get("scoring_version", 1)
     if not isinstance(version, int) or isinstance(version, bool) or version < 1:
         raise ResultError("scoring_version must be a positive integer")
+    if not re.fullmatch(r"\d+(\.\d+)*", str(data.get("dataset_version", "1.1"))):
+        raise ResultError("dataset_version must look like 1.2")
 
 
 def load_result(path: str | Path) -> dict[str, Any]:

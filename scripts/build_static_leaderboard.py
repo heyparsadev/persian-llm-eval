@@ -28,12 +28,13 @@ def render_table(rows: list[dict[str, object]]) -> str:
     track_keys = sorted({
         key for row in rows for key in row if key.endswith("_score") and key != "overall_score"
     })
-    headers = ["Run", "Type", "Overall"] + [key.replace("_score", "") for key in track_keys]
+    headers = ["Run", "Type", "Items", "Overall"] + [key.replace("_score", "") for key in track_keys]
     body = []
     for row in rows:
         cells = [
             html.escape(str(row.get("run") or row.get("model_id", ""))),
             html.escape(str(row.get("model_type", ""))),
+            html.escape(str(row.get("items", ""))),
             fmt_score(row.get("overall_score")),
         ]
         cells.extend(fmt_score(row.get(key)) for key in track_keys)
@@ -75,8 +76,13 @@ def main(argv: list[str] | None = None) -> int:
     main_rows = data.get("main", [])
     reference_rows = data.get("reference", [])
     generated_at = html.escape(str(data.get("generated_at", "unknown")))
-    versions = {row.get("scoring_version") for row in main_rows + reference_rows}
-    scoring = f" · scoring v{versions.pop()}" if len(versions) == 1 else ""
+    # Every row carries the same versions; the build refuses to mix them.
+    first = next(iter(main_rows + reference_rows), {})
+    versions = "".join(
+        f" · {name} v{html.escape(str(first[key]))}"
+        for name, key in (("dataset", "dataset_version"), ("scoring", "scoring_version"))
+        if key in first
+    )
     document = f"""<!doctype html>
 <html lang="fa" dir="rtl">
 <head>
@@ -145,7 +151,8 @@ def main(argv: list[str] | None = None) -> int:
   <main>
     <h1>Persian LLM Eval</h1>
     <p>Leaderboard محلی برای دمو و بررسی سریع. امتیازها به درصد نمایش داده شده‌اند.</p>
-    <p class="meta">Generated at: {generated_at}{scoring}</p>
+    <p>اجراهای هر split روی سوال‌های یکسان مقایسه می‌شوند: سوالی که متنش بعد از بعضی اجراها عوض شده، برای هیچ‌کدام حساب نمی‌شود. ستون Items تعداد سوال‌های شمرده‌شده است.</p>
+    <p class="meta">Generated at: {generated_at}{versions}</p>
     <h2>مدل‌های open-weight</h2>
     {render_table(main_rows)}
     <h2>API reference baselines</h2>

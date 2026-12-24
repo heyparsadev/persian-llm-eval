@@ -28,6 +28,7 @@ block:
       "author": "alias-or-handle",
       "reviewers": ["alias-or-handle"],
       "status": "pending_review",
+      "approved": "content hash, set on acceptance",
       "rubric": {
         "clarity": 5,
         "ambiguity": 1,
@@ -45,7 +46,10 @@ block:
 
 `status` is one of `pending_review`, `accepted`, `revise`, `rejected`. The
 automated validator does not require `metadata.review` (existing v1 items pre-date
-it), but new items added in v1.1+ should always carry it.
+it), but new items added in v1.1+ should always carry it. An approval covers one
+exact question, option list, and key: `approved` stores their hash, and CI fails
+when an accepted item changes. Set such an item back to `pending_review`, or
+approve it again with the hash that the validator prints.
 
 ## 2. Per-track guidance
 
@@ -74,8 +78,19 @@ it), but new items added in v1.1+ should always carry it.
 - Passage of 2–5 sentences embedded in the prompt with the lead-in
   "متن را بخوان و پاسخ کوتاه بده:".
 - Question must be answerable from the passage alone.
-- Use `f1` scoring; populate `answer` with 2–4 paraphrases of the same
-  short answer.
+- Use `concepts` scoring. `answer` is a list of the one to three ideas that a
+  right answer contains, each with the wordings that express it:
+  `[["ریسک", "خطر"], ["زیرساخت", "بلندمدت"]]`. The score is the share of ideas
+  found, so ask only for ideas the question leaves open.
+- A wording matches whole words, whatever their spacing and Persian endings:
+  «ریسک کم» covers «ریسک‌کمتری», but «کوچ» is not found in «کوچک». A wording that
+  ends in a lone letter is open: «موجود ن» covers موجود نبود, نیست, and نداشت.
+- Avoid words that any reply may contain, such as «علت», «زمان», or «کند» (it is
+  in every «می‌کند»). List synonyms, everyday forms, and numbers as digits and
+  words.
+- Give direction its own idea when a wrong answer could reverse it (کاهش, نصف).
+- Add `metadata.reference_response` (must score 1.0) and
+  `metadata.wrong_response`, a mistake a careless reader would make (must not).
 - Passages must be original; do not paste public Wikipedia or news text.
 
 ### `instruction` — constraint-controlled writing
@@ -85,10 +100,9 @@ it), but new items added in v1.1+ should always carry it.
   `required_prefix`, `required_suffix`.
 - **State every limit you enforce.** `max_words` is the number written in the
   prompt, no more and no less, and an item whose prompt gives no number has no
-  word limit. A ZWNJ compound such as «می‌روم» counts as one word. Older items
-  still break this rule (problems 3 and 4 in
-  [`docs/BENCHMARK_REPORT.md`](docs/BENCHMARK_REPORT.md#known-problems)); do not
-  copy their limits.
+  word limit. The same goes for words to avoid, openings, and endings. A ZWNJ
+  compound such as «می‌روم» counts as one word. Only a `min_words` of 10 or less
+  may stay unstated, to keep out token answers such as «ممنون».
 - Keep at least 2 and at most 5 active constraints per item, otherwise
   the item becomes either trivial or impossible.
 - Prefer constraints that test format and structure (prefix, length,
@@ -233,9 +247,13 @@ mechanical quality rules that do not require human judgment:
 - For `mcq`: 3–5 choices, choices unique after normalization, exactly
   one matches the canonical answer.
 - For `instruction`: at least one active constraint, no unknown constraint
-  keys, and `min_words` ≤ `max_words` when both present.
+  keys, and `min_words` ≤ `max_words` when both present. Word limits, forbidden
+  words, openings, and endings are the ones the prompt states.
+- Reading items use `concepts` scoring with a reference and a wrong response.
+- An accepted item still has the content that was accepted.
 - For `json`: every gold field is a scalar or a list of scalars.
-- Any `metadata.reference_response` scores 1.0 under the item's scorer.
+- Any `metadata.reference_response` scores 1.0 under the item's scorer, and any
+  `metadata.wrong_response` does not.
 - Correct-answer position skew per track stays under 50%.
 - Minimum prompt length per track (so reading passages are not stubs).
 

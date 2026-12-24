@@ -11,7 +11,7 @@ from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
-from .results import load_result, utc_now
+from .results import load_result, summarize_scores, utc_now
 
 # Bootstrap defaults. Iterations are intentionally modest so leaderboard
 # generation stays sub-second for typical run counts.
@@ -28,16 +28,20 @@ def build_leaderboard(
     bootstrap_seed: int = DEFAULT_BOOTSTRAP_SEED,
     include_mock: bool = False,
 ) -> dict[str, Any]:
-    """Rank result files, which must all carry scores of the same scoring version.
+    """Rank result files, which must all carry scores of the same versions.
 
-    Smoke tests of the mock backend are left out unless asked for.
+    Runs of one split are scored on the same questions (see ``comparable_results``). Smoke
+    tests of the mock backend are left out unless asked for.
     """
 
+    loaded = {str(path): load_result(path) for path in result_paths}
+    listed = {
+        path: result
+        for path, result in loaded.items()
+        if include_mock or result["backend"] != "mock"
+    }
     rows: list[dict[str, Any]] = []
-    for path in result_paths:
-        result = load_result(path)
-        if result["backend"] == "mock" and not include_mock:
-            continue
+    for path, result in zip(listed, comparable_results(list(listed.values())), strict=True):
         row = {
             "run": Path(path).stem,
             "split": result_split(result),
@@ -46,9 +50,11 @@ def build_leaderboard(
             "backend": result["backend"],
             "revision": result["revision"],
             "overall_score": round(float(result["overall_score"]), 6),
+            "items": sum(int(track["n"]) for track in result["task_scores"].values()),
             "scoring_version": result.get("scoring_version", 1),
+            "dataset_version": result.get("dataset_version", "1.1"),
             "timestamp": result["timestamp"],
-            "artifact": str(path),
+            "artifact": path,
         }
         for track, score_data in result["task_scores"].items():
             row[f"{track}_score"] = round(float(score_data["score"]), 6)
@@ -70,7 +76,7 @@ def build_leaderboard(
             row["overall_score_ci_iterations"] = ci["iterations"]
         rows.append(row)
 
-    _require_one_scoring_version(rows)
+    _require_same_versions(rows)
     rows.sort(key=lambda item: item["overall_score"], reverse=True)
     main = [
         row for row in rows if row["model_type"] != "api" and row["backend"] != "openai-compatible"
@@ -81,12 +87,41 @@ def build_leaderboard(
     return {"generated_at": utc_now(), "main": main, "reference": reference}
 
 
-def _require_one_scoring_version(rows: list[dict[str, Any]]) -> None:
-    newest = max((row["scoring_version"] for row in rows), default=1)
-    outdated = [row["artifact"] for row in rows if row["scoring_version"] != newest]
-    if outdated:
+def comparable_results(results: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """The same results, with the runs of each split scored on the same questions.
+
+    A question that was reworded after some of the runs is left out for every run of that
+    split: the older answers do not count any more, so nothing is left to compare the newer
+    ones with. Results saved without samples keep the scores they have.
+    """
+
+    reworded: dict[str | None, set[str]] = defaultdict(set)
+    for result in results:
+        answers = result.get("outdated_samples") or []
+        reworded[result_split(result)].update(sample["id"] for sample in answers)
+    comparable = []
+    for result in results:
+        left_out = reworded[result_split(result)]
+        samples = [s for s in result.get("samples") or [] if s.get("id") not in left_out]
+        if left_out and samples:
+            task_scores, overall = summarize_scores(samples)
+            scores = {"samples": samples, "task_scores": task_scores, "overall_score": overall}
+            comparable.append({**result, **scores})
+        else:
+            comparable.append(result)
+    return comparable
+
+
+def _require_same_versions(rows: list[dict[str, Any]]) -> None:
+    def versions(row: dict[str, Any]) -> tuple[int, list[int]]:
+        return row["scoring_version"], [int(part) for part in row["dataset_version"].split(".")]
+
+    newest = max(rows, key=versions, default=None)
+    outdated = [row["artifact"] for row in rows if newest and versions(row) != versions(newest)]
+    if newest and outdated:
         raise ValueError(
-            f"{len(outdated)} result(s) have scores older than scoring version {newest} and "
+            f"{len(outdated)} result(s) have scores older than scoring version "
+            f"{newest['scoring_version']} and dataset version {newest['dataset_version']}, and "
             f"cannot be ranked with the rest (first: {outdated[0]}); update them with "
             "`persian-eval rescore <files> --in-place`"
         )

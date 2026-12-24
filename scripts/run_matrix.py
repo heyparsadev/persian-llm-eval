@@ -68,7 +68,7 @@ REASONING_TOKENS = {
     "max": 16000,
 }
 # Visible answer length in characters for items without a reference response.
-ANSWER_CHARS = {"mcq": 40, "exact": 40, "f1": 80, "instruction": 300, "json": 250}
+ANSWER_CHARS = {"mcq": 40, "exact": 40, "f1": 80, "concepts": 80, "instruction": 300, "json": 250}
 VERBOSITY = 1.5  # real answers run longer than the minimal reference
 MESSAGE_OVERHEAD_TOKENS = 15  # chat-format tokens per request
 

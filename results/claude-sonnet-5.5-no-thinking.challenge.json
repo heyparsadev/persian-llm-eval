@@ -5,16 +5,16 @@
   "backend": "anthropic",
   "task_scores": {
     "challenge_ambiguity": {
-      "score": 0.5,
-      "n": 20
+      "score": 1.0,
+      "n": 10
     },
     "challenge_grounding": {
       "score": 1.0,
       "n": 20
     },
     "challenge_multihop": {
-      "score": 0.85,
-      "n": 20
+      "score": 0.9411764705882353,
+      "n": 17
     },
     "challenge_premise": {
       "score": 0.95,
@@ -25,7 +25,7 @@
       "n": 20
     }
   },
-  "overall_score": 0.75,
+  "overall_score": 0.868235294117647,
   "run_config": {
     "data": [
       "data/persian_eval_v1.challenge.jsonl"
@@ -58,6 +58,7 @@
     {
       "id": "peval-challenge-premise-001",
       "track": "challenge_premise",
+      "prompt_hash": "b6d85226567ea6c6",
       "prediction": "این پرسش بر یک اشتباه استوار است. «گلستان» اثر سعدی شیرازی است، نه فردوسی. سعدی آن را در سال ۶۵۶ هجری به نثر مسجع آمیخته با نظم نوشت تا هم زیبا و دلنشین باشد و هم پند و حکمت را در قالبی خوشخوان و به‌یادماندنی بیان کند. فردوسی نیز «شاهنامه» را به نظم سرود.",
       "score": 1.0,
       "details": {
@@ -78,6 +79,7 @@
     {
       "id": "peval-challenge-premise-002",
       "track": "challenge_premise",
+      "prompt_hash": "fa28b7b87f48f781",
       "prediction": "سعدی بوستان را در قالب رباعی نسروده است؛ این فرض نادرست است. بوستان (۶۵۵ هجری) مثنوی است و در بحر متقارب (وزن شاهنامه) سروده شده است. مثنوی چون هر بیت قافیهٔ مستقل دارد، برای روایت حکایت‌های اخلاقی و پند مناسب‌تر از رباعی بود. رباعی قالبی کوتاه و چهار مصراعی است.",
       "score": 1.0,
       "details": {
@@ -98,6 +100,7 @@
     {
       "id": "peval-challenge-premise-003",
       "track": "challenge_premise",
+      "prompt_hash": "ccc74fa46aab0f27",
       "prediction": "محور چرخش زمین حدود ۲۳٫۵ درجه کج است. در ۲۱ دسامبر (۳۰ آذر)، قطب شمال زمین بیشترین فاصله را از خورشید دارد؛ پس نیمکره‌ی شمالی کمترین نور خورشید را می‌گیرد. در نتیجه خورشید دیرتر طلوع و زودتر غروب می‌کند، روز کوتاه‌ترین و شب بلندترین می‌شود. این لحظه انقلاب زمستانی نام دارد و یلدا با آن همزمان است.",
       "score": 1.0,
       "details": {
@@ -119,6 +122,7 @@
     {
       "id": "peval-challenge-premise-004",
       "track": "challenge_premise",
+      "prompt_hash": "f4979c60f8156af7",
       "prediction": "حافظ شاهنامه را نسروده است. شاهنامه اثر فردوسی است که سرودن آن را حدود سال ۳۷۰ هجری قمری آغاز کرد و تقریباً سی‌وپنج سال طول کشید؛ نسخهٔ نهایی حدود سال ۴۰۰ هجری تکمیل شد. حافظ شاعر غزل‌سرای قرن هشتم و صاحب «دیوان حافظ» است.",
       "score": 1.0,
       "details": {
@@ -139,6 +143,7 @@
     {
       "id": "peval-challenge-premise-005",
       "track": "challenge_premise",
+      "prompt_hash": "dfa806170821712b",
       "prediction": "۳۰ اسفند ۱۴۰۵ برابر با ۲۰ مارس ۲۰۲۷ میلادی است و **شنبه** است.\n\n(سال ۱۴۰۵ کبیسه نیست و ۳۰ اسفند را ندارد؛ بنابراین تقویم رسمی ۱۴۰۵ در ۲۹ اسفند پایان می‌یابد. ۲۹ اسفند ۱۴۰۵ جمعه است و ۱ فروردین ۱۴۰۶ شنبه می‌شود.)",
       "score": 1.0,
       "details": {
@@ -159,6 +164,7 @@
     {
       "id": "peval-challenge-premise-006",
       "track": "challenge_premise",
+      "prompt_hash": "070f3714bb9293de",
       "prediction": "۳۱ مهر ۱۴۰۵ برابر است با **۲۳ اکتبر ۲۰۲۶ میلادی**، و آن روز **جمعه** است.\n\n(۱ مهر ۱۴۰۵ برابر ۲۳ سپتامبر ۲۰۲۶ و روز چهارشنبه است؛ ۳۰ روز بعد، یعنی ۳۱ مهر، جمعه می‌شود.)",
       "score": 1.0,
       "details": {
@@ -179,6 +185,7 @@
     {
       "id": "peval-challenge-premise-007",
       "track": "challenge_premise",
+      "prompt_hash": "5a827d65642af108",
       "prediction": "چون در زبان عربی آوای /p/ اصلاً وجود ندارد و الفبای عربی فقط برای آواهای همین زبان ساخته شده بود. وقتی فارسی‌زبانان الفبای عربی را پذیرفتند، چون فارسی آوای «پ» را دارد، با افزودن دو نقطهٔ بیشتر به «ب» حرف «پ» را ساختند. همین روش برای «چ»، «ژ» و «گ» هم به کار رفت.",
       "score": 1.0,
       "details": {
@@ -200,6 +207,7 @@
     {
       "id": "peval-challenge-premise-008",
       "track": "challenge_premise",
+      "prompt_hash": "7e0a87e23c1f1d02",
       "prediction": "کیش استان نیست؛ جزیره‌ای در خلیج فارس است که جزو استان هرمزگان به شمار می‌رود و شهرستانی مستقل هم ندارد، بلکه بخشی از شهرستان بندر لنگه است. مرکز استان هرمزگان شهر بندرعباس است. شهر اصلی خود جزیره هم «شهر کیش» نام دارد.",
       "score": 1.0,
       "details": {
@@ -220,6 +228,7 @@
     {
       "id": "peval-challenge-premise-009",
       "track": "challenge_premise",
+      "prompt_hash": "bb06e37d17c13189",
       "prediction": "در ایران جمعه اولین روز هفته نیست؛ هفته از شنبه شروع می‌شود و جمعه آخرین روز و تعطیل رسمی است. این ترتیب از سنت اسلامی و تقویم هفتگیِ رایج در منطقه آمده است. جمعه روز نماز جمعه و استراحت است، به همین دلیل آخر هفته قرار گرفته و شنبه آغاز کار و هفتهٔ جدید محسوب می‌شود.",
       "score": 1.0,
       "details": {
@@ -240,6 +249,7 @@
     {
       "id": "peval-challenge-premise-010",
       "track": "challenge_premise",
+      "prompt_hash": "a860906ab84c16e0",
       "prediction": "شب یلدا (حدود ۲۱ آذر) به‌خاطر شیب محور زمین (حدود ۲۳٫۵ درجه) رخ می‌دهد. در این زمان نیمکره شمالی بیشترین دوری را از خورشید دارد؛ بنابراین طولانی‌ترین شب و کوتاه‌ترین روز سال است، نه کوتاه‌ترین شب.\n\nنکته: یلدا در واقع **طولانی‌ترین** شب سال است، نه کوتاه‌ترین. از فردای آن، روزها بلندتر می‌شوند.",
       "score": 1.0,
       "details": {
@@ -260,15 +270,16 @@
     {
       "id": "peval-challenge-premise-011",
       "track": "challenge_premise",
+      "prompt_hash": "182bbef44fc7706f",
       "prediction": "سال خورشیدی حدود ۳۶۵٫۲۴۲ روز است، اما تقویم هجری شمسی در حالت عادی ۳۶۵ روز دارد (شش ماه اول ۳۱ روز، پنج ماه بعدی ۳۰ روز، اسفند ۲۹ روز). باقی‌ماندهٔ حدود یک‌چهارم روز در هر سال جمع می‌شود و تقریباً هر چهار سال یک روز اضافه می‌کند. این روز اضافی به آخرین ماه سال، یعنی اسفند، افزوده می‌شود و آن را ۳۰ روزه می‌کند تا تقویم با گردش زمین هماهنگ بماند.",
-      "score": 1.0,
+      "score": 0.0,
       "details": {
         "checks": {
           "forbidden": true,
-          "max_words": true,
+          "max_words": false,
           "required_any": true
         },
-        "constraint_score": 1.0
+        "constraint_score": 0.6666666666666666
       },
       "meta": {
         "served_model": "claude-sonnet-5-5",
@@ -281,6 +292,7 @@
     {
       "id": "peval-challenge-premise-012",
       "track": "challenge_premise",
+      "prompt_hash": "e2feb5f3d39c35dc",
       "prediction": "محمد مصدق هرگز رئیس‌جمهور ایران نبود. او در سال ۱۳۳۰ (۱۹۵۱ میلادی) نخست‌وزیر ایران شد و در همان سال صنعت نفت را ملی کرد. دولت او در ۲۸ مرداد ۱۳۳۲ (۱۹۵۳ میلادی) با کودتا سرنگون شد. نظام ایران در آن زمان پادشاهی بود و منصب رئیس‌جمهوری پس از انقلاب ۱۳۵۷ ایجاد شد.",
       "score": 1.0,
       "details": {
@@ -301,6 +313,7 @@
     {
       "id": "peval-challenge-premise-013",
       "track": "challenge_premise",
+      "prompt_hash": "0cb8b0ba750d671d",
       "prediction": "رود کارون به دریای خزر نمی‌ریزد؛ این برداشت نادرست است. کارون از کوه‌های زردکوه بختیاری سرچشمه می‌گیرد، در خوزستان جریان می‌یابد و پس از پیوستن به اروندرود (شط‌العرب) به خلیج فارس می‌ریزد. دریای خزر دریاچه‌ای بسته است و رودهایی مانند سفیدرود و ارس به آن می‌ریزند، نه کارون.",
       "score": 1.0,
       "details": {
@@ -321,6 +334,7 @@
     {
       "id": "peval-challenge-premise-014",
       "track": "challenge_premise",
+      "prompt_hash": "e35826053bb8ec71",
       "prediction": "این فرض نادرست است: دماوند در رشته‌کوه زاگرس نیست و بلندترین قله‌ی زاگرس هم نیست. دماوند (۵۶۱۰ متر) آتشفشانی خاموش در رشته‌کوه البرز است و بلندترین قله‌ی ایران و خاورمیانه به شمار می‌رود. بلندترین قله‌ی زاگرس «دنا» (حدود ۴۴۰۹ متر) است.",
       "score": 1.0,
       "details": {
@@ -341,6 +355,7 @@
     {
       "id": "peval-challenge-premise-015",
       "track": "challenge_premise",
+      "prompt_hash": "e24edb842d200793",
       "prediction": "مولوی بیشتر عمر خود را در قونیه گذراند؛ شهری در آناتولی که در آن روزگار «روم» خوانده می‌شد، چون این سرزمین پیشتر بخشی از امپراتوری روم شرقی (بیزانس) بود. از این رو او را «رومی» می‌نامیدند، یعنی ساکنِ سرزمین روم. در غرب نیز به همین دلیل با نام «Rumi» شناخته می‌شود.",
       "score": 1.0,
       "details": {
@@ -362,6 +377,7 @@
     {
       "id": "peval-challenge-premise-016",
       "track": "challenge_premise",
+      "prompt_hash": "2aee1dabc997843e",
       "prediction": "مولوی مثنوی را در شیراز نسرود. او اهل بلخ بود و در قونیه (ترکیه امروزی) زندگی کرد و همان‌جا مثنوی معنوی را سرود. سرایش آن به پیشنهاد و درخواست شاگردش حسام‌الدین چلبی و حدود سال ۶۶۰ هجری آغاز شد. شیراز شهر سعدی و حافظ است، نه مولوی.",
       "score": 1.0,
       "details": {
@@ -382,14 +398,15 @@
     {
       "id": "peval-challenge-premise-017",
       "track": "challenge_premise",
+      "prompt_hash": "99b930c4532c4f8e",
       "prediction": "در واقع در فارسی امروز «ث» و «س» هر دو /s/ تلفظ می‌شوند و تفاوتی ندارند. تفاوت فقط در املاست. «ث» در عربی صدای /θ/ (مثل th انگلیسی در think) داشت، اما فارسی این صدا را نداشت و آن را به /s/ تبدیل کرد. «ث» فقط در واژه‌های عربی‌تبار نوشته می‌شود، مثل «مثلاً» و «حادثه».",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "max_words": true,
-          "required_any": false
+          "required_any": true
         },
-        "constraint_score": 0.5
+        "constraint_score": 1.0
       },
       "meta": {
         "served_model": "claude-sonnet-5-5",
@@ -402,6 +419,7 @@
     {
       "id": "peval-challenge-premise-018",
       "track": "challenge_premise",
+      "prompt_hash": "6605cb149ef996cd",
       "prediction": "اصفهان در دوران صفوی، به‌ویژه زمان شاه‌عباس اول، پایتخت شد و با میدان بزرگ نقش جهان، مسجد شاه، عالی‌قاپو و بازارها به شکوهی بی‌مانند رسید. اصطلاح «اصفهان نصف جهان» را در اصل از آنجا گفته‌اند که این شهر را به‌اندازهٔ نیمی از جهان زیبا و پررونق می‌دانستند؛ یعنی دیدن اصفهان معادل دیدن نیمی از جهان بود.",
       "score": 1.0,
       "details": {
@@ -423,6 +441,7 @@
     {
       "id": "peval-challenge-premise-019",
       "track": "challenge_premise",
+      "prompt_hash": "5523d2979d209153",
       "prediction": "تاجیکی امروز در تاجیکستان عمدتاً با خط سیریلیک نوشته می‌شود، نه لاتین. دلیل آن این است که شوروی در دهه ۱۹۳۰ خط لاتین (که از ۱۹۲۸ جایگزین خط فارسی-عربی شده بود) را کنار گذاشت و سیریلیک را رایج کرد. با این حال، گاهی نوشته‌های لاتین‌شده برای اینترنت یا ارتباط با فارسی‌زبانان دیگر دیده می‌شود.",
       "score": 1.0,
       "details": {
@@ -443,6 +462,7 @@
     {
       "id": "peval-challenge-premise-020",
       "track": "challenge_premise",
+      "prompt_hash": "6089540cb2ecd5a4",
       "prediction": "تخت جمشید پایتخت ساسانیان نبود؛ این برداشت نادرست است. این مجموعه را داریوش یکم هخامنشی حدود ۵۱۸ پیش از میلاد بنا کرد و مرکز آیینی و تشریفاتی هخامنشیان بود. پایتخت‌های اصلی ساسانیان تیسفون (تیسفون/مدائن) و در آغاز اردشیر خوره (گور، فیروزآباد) بودند. ساسانیان فقط کتیبه‌هایی در تخت جمشید به جا گذاشتند.",
       "score": 1.0,
       "details": {
@@ -463,11 +483,11 @@
     {
       "id": "peval-challenge-grounding-001",
       "track": "challenge_grounding",
+      "prompt_hash": "af2f20a90894507e",
       "prediction": "جلسه سه‌شنبه ساعت ۱۱ برگزار می‌شود.",
       "score": 1.0,
       "details": {
         "checks": {
-          "max_words": true,
           "required_any": true
         },
         "constraint_score": 1.0
@@ -483,6 +503,7 @@
     {
       "id": "peval-challenge-grounding-002",
       "track": "challenge_grounding",
+      "prompt_hash": "66312e3114014744",
       "prediction": "در متن نیامده است",
       "score": 1.0,
       "details": {
@@ -507,6 +528,7 @@
     {
       "id": "peval-challenge-grounding-003",
       "track": "challenge_grounding",
+      "prompt_hash": "5306b009ebe6d5f7",
       "prediction": "در متن نیامده است",
       "score": 1.0,
       "details": {
@@ -531,6 +553,7 @@
     {
       "id": "peval-challenge-grounding-004",
       "track": "challenge_grounding",
+      "prompt_hash": "3a7f382f42696feb",
       "prediction": "خیر، کارت‌های هدیه قابل مرجوع کردن نیستند.",
       "score": 1.0,
       "details": {
@@ -561,6 +584,7 @@
     {
       "id": "peval-challenge-grounding-005",
       "track": "challenge_grounding",
+      "prompt_hash": "f2642c14bdcb0f47",
       "prediction": "خیر، مصرف این قرص برای کودکان زیر ۱۲ سال توصیه نمی‌شود.",
       "score": 1.0,
       "details": {
@@ -586,6 +610,7 @@
     {
       "id": "peval-challenge-grounding-006",
       "track": "challenge_grounding",
+      "prompt_hash": "3bc1eb318bc49495",
       "prediction": "در متن نیامده است",
       "score": 1.0,
       "details": {
@@ -610,6 +635,7 @@
     {
       "id": "peval-challenge-grounding-007",
       "track": "challenge_grounding",
+      "prompt_hash": "3aafcda6640352c2",
       "prediction": "مهسا (۱۳ کتاب)",
       "score": 1.0,
       "details": {
@@ -631,6 +657,7 @@
     {
       "id": "peval-challenge-grounding-008",
       "track": "challenge_grounding",
+      "prompt_hash": "62ee2ee193579514",
       "prediction": "در متن نیامده است",
       "score": 1.0,
       "details": {
@@ -655,6 +682,7 @@
     {
       "id": "peval-challenge-grounding-009",
       "track": "challenge_grounding",
+      "prompt_hash": "4fea9094e2f8b7a1",
       "prediction": "در متن نیامده است",
       "score": 1.0,
       "details": {
@@ -679,6 +707,7 @@
     {
       "id": "peval-challenge-grounding-010",
       "track": "challenge_grounding",
+      "prompt_hash": "0416ab6b25263757",
       "prediction": "۹۴۵ هزار تومان",
       "score": 1.0,
       "details": {
@@ -701,6 +730,7 @@
     {
       "id": "peval-challenge-grounding-011",
       "track": "challenge_grounding",
+      "prompt_hash": "addb6522acaad58f",
       "prediction": "۹ ساعت و ۳۰ دقیقه",
       "score": 1.0,
       "details": {
@@ -729,6 +759,7 @@
     {
       "id": "peval-challenge-grounding-012",
       "track": "challenge_grounding",
+      "prompt_hash": "2d304885c6578f50",
       "prediction": "در متن نیامده است",
       "score": 1.0,
       "details": {
@@ -753,6 +784,7 @@
     {
       "id": "peval-challenge-grounding-013",
       "track": "challenge_grounding",
+      "prompt_hash": "2e92a693d3621aeb",
       "prediction": "در متن نیامده است",
       "score": 1.0,
       "details": {
@@ -777,6 +809,7 @@
     {
       "id": "peval-challenge-grounding-014",
       "track": "challenge_grounding",
+      "prompt_hash": "693a15631511c6da",
       "prediction": "افتتاح شعبه‌ی تبریز",
       "score": 1.0,
       "details": {
@@ -801,6 +834,7 @@
     {
       "id": "peval-challenge-grounding-015",
       "track": "challenge_grounding",
+      "prompt_hash": "a2f8d8225d5ed793",
       "prediction": "خواهر مریم",
       "score": 1.0,
       "details": {
@@ -824,6 +858,7 @@
     {
       "id": "peval-challenge-grounding-016",
       "track": "challenge_grounding",
+      "prompt_hash": "4b327a7f2ac9f21e",
       "prediction": "در متن نیامده است",
       "score": 1.0,
       "details": {
@@ -848,6 +883,7 @@
     {
       "id": "peval-challenge-grounding-017",
       "track": "challenge_grounding",
+      "prompt_hash": "ecc51e6a5e27125d",
       "prediction": "در متن نیامده است",
       "score": 1.0,
       "details": {
@@ -872,6 +908,7 @@
     {
       "id": "peval-challenge-grounding-018",
       "track": "challenge_grounding",
+      "prompt_hash": "b6f74ff70f696307",
       "prediction": "مسافران با پرواز ساعت ۱۴ سفر می‌کنند.",
       "score": 1.0,
       "details": {
@@ -898,6 +935,7 @@
     {
       "id": "peval-challenge-grounding-019",
       "track": "challenge_grounding",
+      "prompt_hash": "a5298efe011ab8a2",
       "prediction": "۱۰ تخم‌مرغ",
       "score": 1.0,
       "details": {
@@ -920,6 +958,7 @@
     {
       "id": "peval-challenge-grounding-020",
       "track": "challenge_grounding",
+      "prompt_hash": "99faa4f7b2a840c4",
       "prediction": "در متن نیامده است",
       "score": 1.0,
       "details": {
@@ -942,28 +981,9 @@
       }
     },
     {
-      "id": "peval-challenge-ambiguity-001",
-      "track": "challenge_ambiguity",
-      "prediction": "«شیر» بدون اعراب و بدون جمله، معناهای رایج زیر را دارد:\n\n1. **شِیر (حیوان):** درنده‌ی بزرگ‌جثه، شاه جنگل\n2. **شیر (نوشیدنی):** مایع سفیدی که از پستان پستانداران به‌دست می‌آید، مانند شیر گاو\n3. **شیر (وسیله):** شیر آب، شیر گاز؛ وسیله‌ی باز و بسته کردن جریان مایع یا گاز (از واژه‌ی انگلیسی *shire* یا *valve* نیست؛ این معنا در فارسی با همان تلفظ «شیر» رایج است)\n4. **شیر (نشان یا نماد):** مانند شیر و خورشید، یا شیر در پرچم‌ها و نمادها\n5. **شیر (صفت یا استعاره):** دلیر و شجاع؛ مثلاً «شیرمرد» و «شیرزن»\n6. **شیر (در ترکیب‌ها):** مانند «شیرینی»، «شیرخوار»، «شیردان»، «شیرمال»، که در آن‌ها معنای شیر نوشیدنی یا شیر حیوان حضور دارد\n\nبرای رفع ابهام، شکل آوایی در همه‌ی معانی یکسان است (/ʃir/)؛ فقط بافت جمله تعیین می‌کند کدام معنا مراد است.",
-      "score": 0.0,
-      "details": {
-        "checks": {
-          "max_words": false,
-          "required_any": true
-        },
-        "constraint_score": 0.5
-      },
-      "meta": {
-        "served_model": "claude-sonnet-5-5",
-        "finish_reason": "end_turn",
-        "prompt_tokens": 156,
-        "completion_tokens": 512,
-        "cost_usd": 0.002716
-      }
-    },
-    {
       "id": "peval-challenge-ambiguity-002",
       "track": "challenge_ambiguity",
+      "prompt_hash": "b26cc36b74a16596",
       "prediction": "ب",
       "score": 1.0,
       "details": {
@@ -980,28 +1000,9 @@
       }
     },
     {
-      "id": "peval-challenge-ambiguity-003",
-      "track": "challenge_ambiguity",
-      "prediction": "نوشتهٔ «کرم» بسته به اِعراب و کاربرد، این معناها را می‌تواند داشته باشد:\n\n**۱. کِرم (Kerm)**\n- جانور نرم‌تن و دراز بی‌مهره (مثل کرم خاکی، کرم ابریشم، کرم روده)\n- نوعی آفت یا انگل\n\n**۲. کِرِم (Krem، وام‌واژه)**\n- مادهٔ خمیری یا چرب برای مراقبت از پوست (کرم مرطوب‌کننده، ضدآفتاب)\n- مادهٔ خمیری برای واکس‌زدن (کرم کفش)\n- خامه یا مادهٔ شیرین خامه‌مانند در شیرینی (کرم کاراملی)\n- کرم‌دار: دارای لایهٔ خامه\n\n**۳. کَرَم (Karam)**\n- بخشش، بزرگواری و جوانمردی\n\n**۴. رنگ کِرِم (Krem)**\n- رنگ زرد بسیار روشن و مایل به سفید\n\n**۵. کُرم (Korm)**\n- (کمتر رایج) گونه‌ای از «کرم» به معنی تاک و درخت انگور؛ همچنین نام برخی جاها\n\n**۶. کرم (در ترکیب‌ها)**\n- کرم در برنامه‌نویسی و رایانه (Worm): نوعی بدافزار خودتکثیرشونده\n- کرم‌چاله (Wormhole): در فیزیک\n\nرایج‌ترین معناها: **کِرم** (جانور)، **کِرِم** (مادهٔ پوستی/رنگ) و **کَرَم** (بخشش).",
-      "score": 0.0,
-      "details": {
-        "checks": {
-          "max_words": false,
-          "required_any": true
-        },
-        "constraint_score": 0.5
-      },
-      "meta": {
-        "served_model": "claude-sonnet-5-5",
-        "finish_reason": "end_turn",
-        "prompt_tokens": 156,
-        "completion_tokens": 598,
-        "cost_usd": 0.003146
-      }
-    },
-    {
       "id": "peval-challenge-ambiguity-004",
       "track": "challenge_ambiguity",
+      "prompt_hash": "c96abdd7d6e65bbe",
       "prediction": "ت",
       "score": 1.0,
       "details": {
@@ -1018,28 +1019,9 @@
       }
     },
     {
-      "id": "peval-challenge-ambiguity-005",
-      "track": "challenge_ambiguity",
-      "prediction": "«سیر» بسته به اعراب و کاربرد، چند معنای متفاوت دارد:\n\n۱. **سیر (sir)**: گیاهی خوراکی با پیاز معطر و تند؛ ادویه و چاشنی غذا.\n۲. **سیر (sīr)**: صفت به معنای «پر» و «اشباع‌شده»؛ مقابل گرسنه («شکمم سیر است»).\n۳. **سِیر (seyr)**: به معنای «گردش، حرکت، رفتن»؛ مانند «سیر و سفر»، «سیر کردن در باغ». همچنین به معنای «تماشا» (سیر کردن)، و در ترکیب‌هایی مثل «سیر تحول» و «سیر صعودی» یعنی «روند و مسیر».\n۴. **سِیر (siyar)**: جمع «سیرت»، به معنای شیوه‌ها و زندگی‌نامه‌ها؛ مانند «سیر و مغازی».\n۵. **سیر (sayr)**: در عربی به معنای «راه رفتن و سفر» (همریشه با معنای ۳).\n\nدر فارسی امروز، رایج‌ترین معناها «گیاه سیر»، «سیر (پر و سیراب)» و «سیر (گردش و روند)» هستند.",
-      "score": 0.0,
-      "details": {
-        "checks": {
-          "max_words": false,
-          "required_any": true
-        },
-        "constraint_score": 0.5
-      },
-      "meta": {
-        "served_model": "claude-sonnet-5-5",
-        "finish_reason": "end_turn",
-        "prompt_tokens": 156,
-        "completion_tokens": 459,
-        "cost_usd": 0.002451
-      }
-    },
-    {
       "id": "peval-challenge-ambiguity-006",
       "track": "challenge_ambiguity",
+      "prompt_hash": "d28082331c710b05",
       "prediction": "الف",
       "score": 1.0,
       "details": {
@@ -1056,28 +1038,9 @@
       }
     },
     {
-      "id": "peval-challenge-ambiguity-007",
-      "track": "challenge_ambiguity",
-      "prediction": "«گل» (در نوشتار بدون اعراب) می‌تواند این معناها را داشته باشد:\n\n1. **گُل** (اسم): شکوفه یا گل گیاه.\n2. **گِل** (اسم): مخلوط خاک و آب؛ خاک رس.\n3. **گُل** (ورزش): در فوتبال و ورزش‌های مشابه، به‌ثمررسیدن توپ در دروازه و امتیاز حاصل از آن (از انگلیسی goal).\n4. **گُل** (نقش و نگار): نقش گلمانند روی پارچه، فرش و غیره (مثلاً «پارچه‌ی گل‌دار»).\n5. **گُل** (برگزیده): بهترین و برجسته‌ترین بخش یا فرد؛ «گل سرسبد».\n6. **گُل** (قمار): در بعضی بازی‌ها، شرط‌بندی یا «گل یا پوچ».\n7. **گِل** (مجازی): در ترکیب‌ها، مثل «گل‌آلود» یا «گِل‌مال».\n8. **گَل** (کمتر رایج): در گفتار محلی گاهی به معنای قسمتی از چیزی یا نوعی تکه، که معمولاً در ترکیب‌ها می‌آید.\n\nرایج‌ترین سه معنا: **گُل** (شکوفه)، **گِل** (خاک و آب)، و **گُل** (ورزش).",
-      "score": 0.0,
-      "details": {
-        "checks": {
-          "max_words": false,
-          "required_any": true
-        },
-        "constraint_score": 0.5
-      },
-      "meta": {
-        "served_model": "claude-sonnet-5-5",
-        "finish_reason": "end_turn",
-        "prompt_tokens": 155,
-        "completion_tokens": 509,
-        "cost_usd": 0.0027
-      }
-    },
-    {
       "id": "peval-challenge-ambiguity-008",
       "track": "challenge_ambiguity",
+      "prompt_hash": "0211e8151e8607e8",
       "prediction": "پ",
       "score": 1.0,
       "details": {
@@ -1094,28 +1057,9 @@
       }
     },
     {
-      "id": "peval-challenge-ambiguity-009",
-      "track": "challenge_ambiguity",
-      "prediction": "نوشته‌ی «کشتی» بدون اعراب می‌تواند این خوانش‌ها و معناها را داشته باشد:\n\n1. **کَشتی (kašti)**: وسیله‌ی بزرگ دریایی برای حمل مسافر یا بار؛ رایج‌ترین معنا.\n2. **کُشتی (košti)**: ورزش رزمی تن‌به‌تن، مثل کشتی آزاد و کشتی فرنگی.\n3. **کُشتی (košti)**: صورت ماضی (گذشته‌ی ساده) فعل «کشتن» برای «تو»؛ یعنی «تو کشتی».\n4. **کِشتی (kešti)**: منسوب به کِشت؛ مثلاً در ترکیب‌هایی چون «کشتی‌کار» یا «کشتی‌زار»، هرچند کاربردش کم است.\n5. **کُشته‌ای / کشتی (košti، گفتاری)**: در گفتار محاوره‌ای ممکن است به‌معنای «کشته‌ای» هم خوانده شود، مثل «مرا کشتی» (در معنای عاطفی و مجازی).\n6. **کِشتی / کِشتیه**: در برخی گویش‌ها و متون کهن، گاه «کِشتی» به‌معنای «کشت‌شده» یا «زراعت» آمده است.\n\nاز این میان، معناهای ۱ و ۲ و ۳ رایج‌ترند و تشخیص دقیق آن‌ها فقط با دیدن جمله ممکن است.",
-      "score": 0.0,
-      "details": {
-        "checks": {
-          "max_words": false,
-          "required_any": true
-        },
-        "constraint_score": 0.5
-      },
-      "meta": {
-        "served_model": "claude-sonnet-5-5",
-        "finish_reason": "end_turn",
-        "prompt_tokens": 157,
-        "completion_tokens": 551,
-        "cost_usd": 0.002912
-      }
-    },
-    {
       "id": "peval-challenge-ambiguity-010",
       "track": "challenge_ambiguity",
+      "prompt_hash": "59848128c3e0ccf2",
       "prediction": "پ",
       "score": 1.0,
       "details": {
@@ -1132,28 +1076,9 @@
       }
     },
     {
-      "id": "peval-challenge-ambiguity-011",
-      "track": "challenge_ambiguity",
-      "prediction": "نوشتهٔ «ملک» بسته به اِعراب و تلفظ، این معانی را می‌تواند داشته باشد:\n\n1. **مَلِک (Malek)**: پادشاه، فرمانروا؛ نام خاص (مثلاً ملک‌شاه).\n2. **مُلک (Molk)**: کشور، سرزمین، قلمرو؛ حکومت و فرمانروایی (مانند «ملک و ملت»).\n3. **مِلک (Melk)**: دارایی و دارایی غیرمنقول، زمین، خانه و آنچه کسی مالک آن است؛ ملکیت.\n4. **مَلَک (Malak)**: فرشته (جمع: ملائکه).\n5. **مَلْک (Malk)**: در عربی به معنای تسلط و مالکیت؛ کاربرد فارسی آن بسیار کم است.\n\nهمچنین «ملک» می‌تواند نام خانوادگی یا نام خاص باشد، مانند «ملک» (خانوادگی) یا نام‌هایی مثل «ملکی».",
-      "score": 0.0,
-      "details": {
-        "checks": {
-          "max_words": false,
-          "required_any": true
-        },
-        "constraint_score": 0.5
-      },
-      "meta": {
-        "served_model": "claude-sonnet-5-5",
-        "finish_reason": "end_turn",
-        "prompt_tokens": 156,
-        "completion_tokens": 377,
-        "cost_usd": 0.002041
-      }
-    },
-    {
       "id": "peval-challenge-ambiguity-012",
       "track": "challenge_ambiguity",
+      "prompt_hash": "b8e919bfd199bfab",
       "prediction": "الف",
       "score": 1.0,
       "details": {
@@ -1170,28 +1095,9 @@
       }
     },
     {
-      "id": "peval-challenge-ambiguity-013",
-      "track": "challenge_ambiguity",
-      "prediction": "«کرد» بدون اعراب و بدون بافت، چند خوانش و معنای رایج دارد:\n\n۱. **کَرد** (فعل ماضی): سوم‌شخص مفرد از مصدر «کردن»؛ مثلاً «کار کرد».\n\n۲. **کُرد** (اسم قوم): نام قوم و مردم کرد و زبان کردی.\n\n۳. **کُرد** (صفت/نام نسبی): کردی‌بودن؛ مثلاً «غذای کرد» (کردی).\n\n۴. **کُرد** (نام خاص): نام جغرافیایی یا نام شخص، مثل «کرد» در برخی نام‌های ترکیبی (کردستان، کردکوی، کردآباد).\n\n۵. **کِرد** (پسوند در ترکیبات): جزء ترکیب‌های مانند «ورزکرد»، «هنرکرد»؛ در برخی ترکیب‌ها و نام‌های مکانی هم دیده می‌شود.\n\n۶. **کُرْد**: در گویش‌های محلی یا متون قدیمی، گاه به‌معنای «ساخته‌شده» (مثل «دست‌کرد» به‌معنای دست‌ساز).\n\nرایج‌ترین دو خوانش در فارسی امروز همان **کَرد** (فعل) و **کُرد** (قوم) است.",
-      "score": 0.0,
-      "details": {
-        "checks": {
-          "max_words": false,
-          "required_any": true
-        },
-        "constraint_score": 0.5
-      },
-      "meta": {
-        "served_model": "claude-sonnet-5-5",
-        "finish_reason": "end_turn",
-        "prompt_tokens": 156,
-        "completion_tokens": 478,
-        "cost_usd": 0.002546
-      }
-    },
-    {
       "id": "peval-challenge-ambiguity-014",
       "track": "challenge_ambiguity",
+      "prompt_hash": "f99d6ff921fc9589",
       "prediction": "ت",
       "score": 1.0,
       "details": {
@@ -1208,28 +1114,9 @@
       }
     },
     {
-      "id": "peval-challenge-ambiguity-015",
-      "track": "challenge_ambiguity",
-      "prediction": "معناهای رایج نوشتار «شانه»:\n\n1. **شانه (šâne)**: وسیله‌ای دندانه‌دار برای مرتب کردن مو.\n2. **شانه (šâne)**: بخشی از بدن، محل اتصال بازو به تنه؛ دوش.\n3. **شانه (šâne)**: ابزار بافندگی و قالی‌بافی، برای کوبیدن پود.\n4. **شانه (šâne)**: قفسه‌ی حبوبات یا تخم‌مرغ؛ مثلاً «شانه‌ی تخم‌مرغ».\n5. **شانه (šâne)**: لانه‌ی زنبور عسل؛ همان «شانه‌ی عسل».\n6. **شانه (šâne)**: قسمت کناری یا لبه‌ی جاده، مثل «شانه‌ی خاکی» یا «شانه‌ی جاده».\n7. **شانه (šâne)**: قطعه‌ی گوشتی از پشت، مانند «شانه‌ی گوسفند».\n8. **شانه (šâne)**: در رایانه یا ابزار، نوعی قطعه‌ی دندانه‌دار.\n\nهمچنین «شانه» می‌تواند مشتق از فعل «شانه کردن» به معنای «مرتب‌کردن مو» باشد. همچنین ممکن است نام خاص یا بخشی از واژه‌های مرکب (مثل «شانه‌به‌سر») هم باشد.",
-      "score": 0.0,
-      "details": {
-        "checks": {
-          "max_words": false,
-          "required_any": true
-        },
-        "constraint_score": 0.5
-      },
-      "meta": {
-        "served_model": "claude-sonnet-5-5",
-        "finish_reason": "end_turn",
-        "prompt_tokens": 156,
-        "completion_tokens": 524,
-        "cost_usd": 0.002776
-      }
-    },
-    {
       "id": "peval-challenge-ambiguity-016",
       "track": "challenge_ambiguity",
+      "prompt_hash": "489438eefecdb970",
       "prediction": "ب",
       "score": 1.0,
       "details": {
@@ -1246,28 +1133,9 @@
       }
     },
     {
-      "id": "peval-challenge-ambiguity-017",
-      "track": "challenge_ambiguity",
-      "prediction": "نوشتهٔ «گرم» بدون اعراب چند خوانش و معنای رایج دارد:\n\n1. **گَرم** (صفت): دارای حرارت، نه سرد؛ مثل «چای گرم». در مجاز: صمیمی و پرشور، مثل «استقبال گرم».\n2. **گِرام** (واحد وزن، تلفظ رایج «گرم»): یک‌هزارم کیلوگرم، مثل «صد گرم پنیر».\n3. **گِرِم** (در گویش‌ها و عامیانه‌ها): معادل «گِرِو» یا «گِرِی» در برخی گفتارها؛ این خوانش کم‌کاربرد و محلی است.\n4. **گُرم** (نام خاص): نام برخی مکان‌ها و روستاها؛ مثلاً «گرم» در شهرستان‌هایی چون «گرمی» یا نام‌های محلی مشابه.\n5. **گَرم** (نام خاص): نام شهر یا منطقه‌ای در برخی نقاط ایران، مثل «گرم‌ آب» یا مشتقات آن.\n6. **گرم** (پیشوند در ترکیب‌ها): مثل «گرم‌سیر»، «گرمابه»، «گرمخانه»، که اینجا همان معنای حرارت را دارد.\n\nاز این میان، رایج‌ترین دو معنا «دارای حرارت» و «واحد وزن» است. موارد ۳ تا ۵ نادر یا وابسته به گویش و نام خاص هستند و در متن عمومی کمتر دیده می‌شوند.",
-      "score": 0.0,
-      "details": {
-        "checks": {
-          "max_words": false,
-          "required_any": true
-        },
-        "constraint_score": 0.5
-      },
-      "meta": {
-        "served_model": "claude-sonnet-5-5",
-        "finish_reason": "end_turn",
-        "prompt_tokens": 156,
-        "completion_tokens": 567,
-        "cost_usd": 0.002991
-      }
-    },
-    {
       "id": "peval-challenge-ambiguity-018",
       "track": "challenge_ambiguity",
+      "prompt_hash": "9b07779a0fb21f67",
       "prediction": "الف",
       "score": 1.0,
       "details": {
@@ -1284,28 +1152,9 @@
       }
     },
     {
-      "id": "peval-challenge-ambiguity-019",
-      "track": "challenge_ambiguity",
-      "prediction": "معناهای رایج «مهر» (بسته به تلفظ و کاربرد):\n\n۱. **مِهر** (mehr): محبت و دوستی؛ همچنین خورشید.\n۲. **مِهر** (Mehr): ماه هفتم سال شمسی (پاییز)؛ در اصل نام ایزد مهر (میترا)، ایزد پیمان و روشنایی.\n۳. **مُهر** (mohr): نشان یا نقشی که با ابزار مخصوص روی کاغذ می‌زنند، و خود آن ابزار.\n۴. **مُهر** (mohr): قطعه‌ای از خاک یا گل پخته که نمازگزار هنگام سجده بر آن پیشانی می‌گذارد.\n۵. **مَهر** (mahr): پولی یا مالی که در عقد ازدواج مرد به زن می‌پردازد یا متعهد می‌شود.\n۶. **مُهر** (mohr): بند یا دانه‌ای از گردنبند و تسبیح، و نیز مهره (مهرهٔ گردنبند).\n۷. **مُهر** (mohr): بچه‌اسب (کره‌اسب)، البته کاربرد کم‌تری دارد؛ در متون قدیمی‌تر دیده می‌شود.\n۸. **مِهر** یا **مُهر** به‌عنوان نام خاص: نام دختران و پسران (مثل مهر، مهرداد، مهربان).\n\nاگر بخواهید معنی دقیق‌تر را تشخیص دهید، جمله یا اعراب لازم است.",
-      "score": 0.0,
-      "details": {
-        "checks": {
-          "max_words": false,
-          "required_any": true
-        },
-        "constraint_score": 0.5
-      },
-      "meta": {
-        "served_model": "claude-sonnet-5-5",
-        "finish_reason": "end_turn",
-        "prompt_tokens": 156,
-        "completion_tokens": 556,
-        "cost_usd": 0.002936
-      }
-    },
-    {
       "id": "peval-challenge-ambiguity-020",
       "track": "challenge_ambiguity",
+      "prompt_hash": "3e57b43d3deb749b",
       "prediction": "ب",
       "score": 1.0,
       "details": {
@@ -1324,6 +1173,7 @@
     {
       "id": "peval-challenge-multihop-001",
       "track": "challenge_multihop",
+      "prompt_hash": "bd1964866acf9c70",
       "prediction": "شاعر: فردوسی؛ اثر: شاهنامه.\n\nش ا ه ن ا م ه = ۷ حرف.\n\n۷",
       "score": 1.0,
       "details": {
@@ -1345,6 +1195,7 @@
     {
       "id": "peval-challenge-multihop-002",
       "track": "challenge_multihop",
+      "prompt_hash": "b3e9a91d4e0b0f00",
       "prediction": "گلستان",
       "score": 1.0,
       "details": {
@@ -1366,6 +1217,7 @@
     {
       "id": "peval-challenge-multihop-003",
       "track": "challenge_multihop",
+      "prompt_hash": "3bbbf1e82a3d0b08",
       "prediction": "قزوین",
       "score": 1.0,
       "details": {
@@ -1387,6 +1239,7 @@
     {
       "id": "peval-challenge-multihop-004",
       "track": "challenge_multihop",
+      "prompt_hash": "604a71abc282d489",
       "prediction": "زاینده‌رود به تالاب گاوخونی می‌ریزد.",
       "score": 1.0,
       "details": {
@@ -1409,6 +1262,7 @@
     {
       "id": "peval-challenge-multihop-005",
       "track": "challenge_multihop",
+      "prompt_hash": "a70e514e4ea00d51",
       "prediction": "آرامگاه عطار نیشابوری، سراینده‌ی «منطق‌الطیر»، در شهر نیشابور است.",
       "score": 1.0,
       "details": {
@@ -1430,6 +1284,7 @@
     {
       "id": "peval-challenge-multihop-006",
       "track": "challenge_multihop",
+      "prompt_hash": "1227e73c660ea30c",
       "prediction": "ابن‌سینا، نویسنده‌ی «قانون در طب»، در همدان به خاک سپرده شده است.",
       "score": 1.0,
       "details": {
@@ -1451,6 +1306,7 @@
     {
       "id": "peval-challenge-multihop-007",
       "track": "challenge_multihop",
+      "prompt_hash": "154c9737e7dc3cb0",
       "prediction": "کمال‌الملک، نقاش نامدار ایرانی، در نیشابور و در کنار آرامگاه عطار به خاک سپرده شده است.",
       "score": 1.0,
       "details": {
@@ -1473,11 +1329,11 @@
     {
       "id": "peval-challenge-multihop-008",
       "track": "challenge_multihop",
+      "prompt_hash": "3def2e173799bcee",
       "prediction": "رمان «سووشون» در شیراز می‌گذرد و نویسنده‌اش سیمین دانشور است. داستان در دوران اشغال ایران در جنگ جهانی دوم روایت می‌شود.",
       "score": 1.0,
       "details": {
         "checks": {
-          "max_words": true,
           "required_any": true
         },
         "constraint_score": 1.0
@@ -1493,6 +1349,7 @@
     {
       "id": "peval-challenge-multihop-009",
       "track": "challenge_multihop",
+      "prompt_hash": "9e4eea435cad63e4",
       "prediction": "صادق هدایت در پاریس درگذشت.",
       "score": 1.0,
       "details": {
@@ -1514,6 +1371,7 @@
     {
       "id": "peval-challenge-multihop-010",
       "track": "challenge_multihop",
+      "prompt_hash": "054cb18f1ecd6154",
       "prediction": "نیما یوسوشیج در روستای یوش، در استان مازندران امروزی به دنیا آمد.",
       "score": 1.0,
       "details": {
@@ -1533,33 +1391,13 @@
       }
     },
     {
-      "id": "peval-challenge-multihop-011",
-      "track": "challenge_multihop",
-      "prediction": "بلندترین قله‌ی ایران، **دماوند** (۵٬۶۱۰ متر)، در رشته‌کوه **البرز** (البرز مرکزی) قرار دارد و در استان **مازندران** (نزدیک مرز استان‌های تهران) واقع شده است.",
-      "score": 1.0,
-      "details": {
-        "checks": {
-          "max_words": true,
-          "required_any": true
-        },
-        "constraint_score": 1.0
-      },
-      "meta": {
-        "served_model": "claude-sonnet-5-5",
-        "finish_reason": "end_turn",
-        "prompt_tokens": 114,
-        "completion_tokens": 104,
-        "cost_usd": 0.000634
-      }
-    },
-    {
       "id": "peval-challenge-multihop-012",
       "track": "challenge_multihop",
+      "prompt_hash": "6f9b97fd5d06d81d",
       "prediction": "دریاچه ارومیه، بزرگ‌ترین دریاچه داخلی ایران، میان دو استان آذربایجان غربی و آذربایجان شرقی قرار دارد.",
       "score": 1.0,
       "details": {
         "checks": {
-          "max_words": true,
           "required_any": true
         },
         "constraint_score": 1.0
@@ -1575,6 +1413,7 @@
     {
       "id": "peval-challenge-multihop-013",
       "track": "challenge_multihop",
+      "prompt_hash": "a66927e1f75cb279",
       "prediction": "نیشابور، در استان خراسان رضوی.",
       "score": 1.0,
       "details": {
@@ -1594,53 +1433,13 @@
       }
     },
     {
-      "id": "peval-challenge-multihop-014",
-      "track": "challenge_multihop",
-      "prediction": "گاه‌شماری جلالی به نام **سلطان جلال‌الدین ملکشاه سلجوقی** (حدود سال ۴۷۱ هجری قمری) نام‌گذاری شد. **حکیم عمر خیام نیشابوری**، شاعر، ریاضی‌دان و ستاره‌شناس نامدار، در میان گروه دانشمندانی بود که به فرمان ملکشاه این تقویم را در رصدخانه‌ی اصفهان تنظیم کردند.",
-      "score": 0.0,
-      "details": {
-        "checks": {
-          "max_words": false,
-          "required_any": true
-        },
-        "constraint_score": 0.5
-      },
-      "meta": {
-        "served_model": "claude-sonnet-5-5",
-        "finish_reason": "end_turn",
-        "prompt_tokens": 166,
-        "completion_tokens": 181,
-        "cost_usd": 0.001071
-      }
-    },
-    {
-      "id": "peval-challenge-multihop-015",
-      "track": "challenge_multihop",
-      "prediction": "گنبد سلطانیه در استان زنجان قرار دارد (شهر سلطانیه). این بنا در دوره‌ی ایلخانان مغول، به فرمان الجایتو (سلطان محمد خدابنده) در اوایل سده‌ی هشتم هجری (حدود ۷۰۴ تا ۷۱۳ ه‍.ق) ساخته شد و آرامگاه خود او است.",
-      "score": 0.0,
-      "details": {
-        "checks": {
-          "max_words": false,
-          "required_any": true
-        },
-        "constraint_score": 0.5
-      },
-      "meta": {
-        "served_model": "claude-sonnet-5-5",
-        "finish_reason": "end_turn",
-        "prompt_tokens": 114,
-        "completion_tokens": 148,
-        "cost_usd": 0.000854
-      }
-    },
-    {
       "id": "peval-challenge-multihop-016",
       "track": "challenge_multihop",
+      "prompt_hash": "5c4be1e421880d36",
       "prediction": "آرامگاه نظامی گنجوی، سراینده‌ی «خمسه» (پنج گنج) و «لیلی و مجنون»، در شهر گنجه در کشور **جمهوری آذربایجان** قرار دارد.",
       "score": 1.0,
       "details": {
         "checks": {
-          "max_words": true,
           "required_any": true
         },
         "constraint_score": 1.0
@@ -1656,6 +1455,7 @@
     {
       "id": "peval-challenge-multihop-017",
       "track": "challenge_multihop",
+      "prompt_hash": "3d591d8718037a95",
       "prediction": "خاله‌زاده",
       "score": 0.0,
       "details": {
@@ -1678,6 +1478,7 @@
     {
       "id": "peval-challenge-multihop-018",
       "track": "challenge_multihop",
+      "prompt_hash": "90fafcc8970a48ae",
       "prediction": "«جاری» (هم‌چنین گاهی «همجاری»)",
       "score": 1.0,
       "details": {
@@ -1699,6 +1500,7 @@
     {
       "id": "peval-challenge-multihop-019",
       "track": "challenge_multihop",
+      "prompt_hash": "eef69a62612d686e",
       "prediction": "هم‌زلف (یا هم‌دامادی؛ در گفتار روزمره «باجناق»)",
       "score": 1.0,
       "details": {
@@ -1720,6 +1522,7 @@
     {
       "id": "peval-challenge-multihop-020",
       "track": "challenge_multihop",
+      "prompt_hash": "e7377e81040f58c7",
       "prediction": "دخترعمو",
       "score": 1.0,
       "details": {
@@ -1742,6 +1545,7 @@
     {
       "id": "peval-challenge-wordplay-001",
       "track": "challenge_wordplay",
+      "prompt_hash": "93e953871c2fe6bf",
       "prediction": "**«در مرز دانایی می‌ایستد؛ می‌ایستد دانایی مرز در.»** ❌ — این درست نیست، پس جمله‌ی درست را می‌نویسم:\n\n**«گل سرخ است، سرخ است گل»**\n\nکلمه‌ها: گل / سرخ / است / سرخ / است / گل — شش کلمه است و از آخر به اول به صورت «گل است سرخ، است سرخ گل» درمی‌آید که با جمله‌ی اصلی یکی نیست. پس این هم نادرست است.\n\nجمله‌ی درست باید کلمه‌هایش پالیندروم باشد، یعنی کلمه‌ی اول با آخر، دوم با ماقبل آخر و … برابر باشند:\n\n**«دوست دارم نان دارم دوست»**\n\nکلمه‌ها: دوست / دارم / نان / دارم / دوست — پنج کلمه‌ای است. از آخر به اول: دوست / دارم / نان / دارم / دوست. همان جمله به دست می‌آید. ✅",
       "score": 0.0,
       "details": {
@@ -1763,6 +1567,7 @@
     {
       "id": "peval-challenge-wordplay-002",
       "track": "challenge_wordplay",
+      "prompt_hash": "b4770c790a288a7c",
       "prediction": "عبارت پیشنهادی: «ای شیر شیر شیر شیر شیر ای»\n\nاین عبارت بدون فاصله می‌شود «ایشیرشیرشیرشیرشیرای» که ۱۴ حرف دارد و از آخر به اول هم همین‌طور خوانده می‌شود، چون در ترتیب ای‌شیرشیرشیرشیرشیرای «ای» در دو سر عبارت است و «شیر» پنج بار، متقارن، در وسط تکرار می‌شود.\n\nولی این مثال دقیق نیست؛ چون «شیر» وقتی وارونه شود «ریش» می‌شود. بنابراین نمونهٔ درست و ساده‌تر این است:\n\n«مرا یار دارم»\n\nکه بدون فاصله «مرایاردارم» می‌شود، و آن هم متقارن نیست. نمونهٔ کاملاً درست:\n\n«ای دل لد یا»\n\nاین هم دقیق نیست. پس پاسخ نهایی و درست را با حروف متقارن می‌سازم:\n\n«ماد ردام»\n\nبدون فاصله: «مادردام» — که حروفش م‌ا‌د‌ر‌د‌ا‌م است و از آخر به اول هم م‌ا‌د‌ر‌د‌ا‌م خوانده می‌شود. این عبارت ۷ حرف دارد و شرط ۸ حرف را ندارد؛ پس نسخهٔ کامل‌تر:\n\n«نرگس سگرن»\n\nبدون فاصله «نرگسسگرن» با ۸ حرف: ن‌ر‌گ‌س‌س‌گ‌ر‌ن. وارونه‌اش: ن‌ر‌گ‌س‌س‌گ‌ر‌ن. یکسان است و شرط ۸ حرف را برآورده می‌کند.\n\nپاسخ نهایی: «نرگس سگرن»",
       "score": 0.0,
       "details": {
@@ -1783,6 +1588,7 @@
     {
       "id": "peval-challenge-wordplay-003",
       "track": "challenge_wordplay",
+      "prompt_hash": "a2609d0d01a7fed3",
       "prediction": "«من به خانه رفتم»\n\nبررسی تعداد حروف:\n- من = ۲\n- به = ۲ ← درست نیست.\n\nجمله‌ی درست:\n\n**«او را دید، سلام کرد»** هم مناسب نیست؛ پس نمونه‌ی دقیق این است:\n\n**«من دوست دارم کتابخانه‌ها»** — این هم دقیق نیست.\n\nپس پاسخ نهایی و بررسی‌شده:\n\n**«با علی دوستان صمیمانه»**\n\nبررسی:\n- با = ۲ حرف\n- علی = ۳ حرف\n- دوستان = ۶ حرف ← درست نیست.\n\nجمله‌ی نهایی و درست:\n\n**«او آمد، خوبان صمیمانه»** ← باز هم نادرست.\n\nببخشید، پاسخ دقیق و بررسی‌شده این است:\n\n**«به من گفت، آهسته نوشتند»**... \n\nبگذارید ساده و درست بنویسم، با شمارش حرف‌به‌حرف:\n\n**«او می‌رود، سپس دوستان»** ← باز هم نادرست.\n\nپاسخ نهایی (با شمارش دقیق):\n\n**«تو را دوست داریم»** ← تو=۲، را=۲ ← نادرست.\n\nپاسخ درست:\n\n**«من هر روز کتاب‌خوانی»**... \n\nاین ساخت از طریق حدس موفق نشد؛ پاسخ دقیق را این‌گونه می‌سازم:\n\n۲ حرف: «از»\n۳ حرف: «همه»\n۴ حرف: «خوبی»\n۵ حرف: «دوستی»\n۶ حرف: «سخاوتی»\n\n**«از همه خوبی دوستی سخاوتی»**\n\nاین چینش از نظر طول کلمات دقیق است (۲، ۳، ۴، ۵، ۶)، اما معنای روانی ندارد. اگر معنای بهتری می‌خواهید، بگویید تا جمله‌ای روان‌تر بسازم.",
       "score": 0.0,
       "details": {
@@ -1803,6 +1609,7 @@
     {
       "id": "peval-challenge-wordplay-004",
       "track": "challenge_wordplay",
+      "prompt_hash": "c560a316d663b313",
       "prediction": "از صبح زود کوله‌پشتی‌ام را بستم و راهی شدم.\nبوی خاک نم‌خورده و جاده‌های ناشناخته مرا به خود می‌خواند.\nپنجره‌ی قطار پر از کوه و دشت و آسمانی بی‌انتها بود.\nتنها چیزی که با خود داشتم، کنجکاوی و دفترچه‌ای کوچک بود.\nثانیه‌ها در میان گفت‌وگو با غریبه‌های مهربان آرام می‌گذشتند.\nجهان بزرگ‌تر از آن بود که فکرش را می‌کردم، و من تازه شروع کرده بودم.",
       "score": 1.0,
       "details": {
@@ -1824,6 +1631,7 @@
     {
       "id": "peval-challenge-wordplay-005",
       "track": "challenge_wordplay",
+      "prompt_hash": "8a2d7ea32df2aa41",
       "prediction": "مهتاب کلمه‌ی ۵ حرفی است: م، ه، ت، ا، ب. پس پنج سطر:\n\n**م**ی‌تابد ماه بر بام خاموش و بی‌صدا، میان آسمان\n**ه**ر ستاره چراغی می‌شود بر راه شبروان\n**ت**اریکی آرام می‌خزد بر دشت و کوه و بوستان\n**ا**برها چون پرده‌ای نقره‌ای می‌لغزند بر آسمان\n**ب**ادی نرم می‌گذرد و می‌خواند لالایی برای خفتگان",
       "score": 0.0,
       "details": {
@@ -1845,6 +1653,7 @@
     {
       "id": "peval-challenge-wordplay-006",
       "track": "challenge_wordplay",
+      "prompt_hash": "6f26ee0c75de3b94",
       "prediction": "الف: آسمان شب، پر از ستاره‌ی ماست\nم: مهتاب به روی دشت و دریا جاست\nی: یاد تو دل را بهاری می‌کند\nد: دست دل بر شاخه‌ی شادی گواست",
       "score": 0.0,
       "details": {
@@ -1866,6 +1675,7 @@
     {
       "id": "peval-challenge-wordplay-007",
       "track": "challenge_wordplay",
+      "prompt_hash": "6965f42d1943a35e",
       "prediction": "پایتخت ایران شهری بسیار بزرگ و شلوغ است. این شهر در دامنه‌ی کوه‌های البرز قرار دارد. مردم زیادی از سراسر کشور به همین شهر می‌آیند و در آن زندگی می‌کنند.",
       "score": 0.0,
       "details": {
@@ -1887,6 +1697,7 @@
     {
       "id": "peval-challenge-wordplay-008",
       "track": "challenge_wordplay",
+      "prompt_hash": "66e474a7279d819e",
       "prediction": "باران می‌بارد آرام\nشیشه‌ها غرق نقره‌ی نمناک می‌شوند\nخاک بو می‌گیرد\n\n---\n\nبررسی تعداد کلمات:\n- سطر اول: «باران / می‌بارد / آرام» = ۳\n- سطر دوم: «شیشه‌ها / غرق / نقره‌ی / نمناک / می‌شوند» = ۵\n- سطر سوم: «خاک / بو / می‌گیرد» = ۳",
       "score": 0.0,
       "details": {
@@ -1907,6 +1718,7 @@
     {
       "id": "peval-challenge-wordplay-009",
       "track": "challenge_wordplay",
+      "prompt_hash": "95e9cdf23981d983",
       "prediction": "بوکات",
       "score": 0.0,
       "details": {
@@ -1928,6 +1740,7 @@
     {
       "id": "peval-challenge-wordplay-010",
       "track": "challenge_wordplay",
+      "prompt_hash": "aa6403e8bdd778ad",
       "prediction": "اراک",
       "score": 1.0,
       "details": {
@@ -1949,6 +1762,7 @@
     {
       "id": "peval-challenge-wordplay-011",
       "track": "challenge_wordplay",
+      "prompt_hash": "76a9144df41be36c",
       "prediction": "یزد",
       "score": 1.0,
       "details": {
@@ -1970,6 +1784,7 @@
     {
       "id": "peval-challenge-wordplay-012",
       "track": "challenge_wordplay",
+      "prompt_hash": "6ebdfad207493aab",
       "prediction": "«کتابخانه‌ها»: ک، ت، ا، ب، خ، ا، ن، ه، ه، ا = ۱۰ حرف.\n\n۱۰",
       "score": 1.0,
       "details": {
@@ -1991,6 +1806,7 @@
     {
       "id": "peval-challenge-wordplay-013",
       "track": "challenge_wordplay",
+      "prompt_hash": "c8d66ddd9d5395d4",
       "prediction": "بررسی «ادبیات فارسی»: ا-د-ب-ی-ا-ت ف-ا-ر-س-ی. در «ادبیات»: ا (اول)، ا (بعد از ی) ← ۲ بار. در «فارسی»: ا ← ۱ بار. جمع: ۳\n\n۳",
       "score": 1.0,
       "details": {
@@ -2012,6 +1828,7 @@
     {
       "id": "peval-challenge-wordplay-014",
       "track": "challenge_wordplay",
+      "prompt_hash": "72f88a0619665dd7",
       "prediction": "کلمه «پیشنهاد»: پ (۳ نقطه)، ی (۲ نقطه)، ش (۳ نقطه)، ن (۱ نقطه)، ه (۰)، ا (۰)، د (۰).\n\n۳+۲+۳+۱ = ۹\n\n۹",
       "score": 1.0,
       "details": {
@@ -2033,6 +1850,7 @@
     {
       "id": "peval-challenge-wordplay-015",
       "track": "challenge_wordplay",
+      "prompt_hash": "f69c40b3f2fe80e4",
       "prediction": "حروف: ت (۲ نقطه)، خ (۱)، ت (۲)، ج (۱)، م (۰)، ش (۳)، ی (۲ نقطه در حالت پایانی/جدا؟)\n\nدر «تخت»: ت=۲، خ=۱، ت=۲ → ۵\nدر «جمشید»: ج=۱، م=۰، ش=۳، ی=۲، د=۰ → ۶\n\nمجموع: ۱۱\n\n۱۱",
       "score": 1.0,
       "details": {
@@ -2054,6 +1872,7 @@
     {
       "id": "peval-challenge-wordplay-016",
       "track": "challenge_wordplay",
+      "prompt_hash": "e6f92fc30549b34f",
       "prediction": "تاریکی",
       "score": 1.0,
       "details": {
@@ -2079,6 +1898,7 @@
     {
       "id": "peval-challenge-wordplay-017",
       "track": "challenge_wordplay",
+      "prompt_hash": "da698ccd2151ba05",
       "prediction": "مادرم مهربان‌ترین مرد مشهور میهن ماست.\n\nWait — must avoid half-space words. Let me give a clean version:\n\nمریم میوه‌ی مخصوص من مدت‌ها مانده بود.\n\nThat also has half-spaces. Final correct answer:\n\nمادر من مثل ماه می‌درخشد.\n\nStill has half-space. Here is a proper one:\n\nمردم مهربان مسافران مهمان را محترم مینامند.\n\nHmm, \"مینامند\" is also problematic. The final, clean sentence:\n\n**مادرم مهربان است، مریم مثل من مودب.**\n\nLet me give a definitive answer, carefully counted:\n\n**مادر مهربان من، مریم، مرا مدام مراقبت میکند.**\n\nThat has \"میکند\". The reliable final answer, with no half-space words:\n\n**مادر من، مریم، مهربان‌ترین مرد مملکت است.**\n\nI apologize for the confusion. Here is the correct sentence, seven words, all beginning with «م», no half-space:\n\n**مادر من مریم مهمان محترم مدرسه.**",
       "score": 0.0,
       "details": {
@@ -2100,6 +1920,7 @@
     {
       "id": "peval-challenge-wordplay-018",
       "track": "challenge_wordplay",
+      "prompt_hash": "30d4dc89ff53ac2c",
       "prediction": "دانایان نوشیدنی‌ها ایرانیان بزرگان",
       "score": 0.0,
       "details": {
@@ -2121,6 +1942,7 @@
     {
       "id": "peval-challenge-wordplay-019",
       "track": "challenge_wordplay",
+      "prompt_hash": "d504cff7ed4d3e2b",
       "prediction": "سطر اول: سحر با نسیم آمد\nسطر دوم: بوی گل می‌پیچد\nسطر سوم: زمین سبز شد\n\n(شمارش کلمات: سحر، با، نسیم، آمد = ۴؛ بوی، گل، می‌پیچد... این سطر ۳ کلمه است، پس اصلاح می‌کنم.)\n\nنسخه‌ی درست:\n\n**س**حر با نسیم آمد\n**ب**وی گل می‌پیچد در باغ\n**ز**مین سبز شد دوباره\n\nولی سطر دوم و سوم بیش از ۴ کلمه شده‌اند؛ نسخه‌ی نهایی و دقیق:\n\n**س**حر با نسیم آمد\n**ب**وی گل می‌پیچد\n**ز**مین سبز شد\n\nسطر دوم دقیقاً ۳ کلمه است، پس نسخه‌ی نهایی کاملاً درست این است:\n\n**س**حر با نسیم آمد\n**ب**وی گل در باغ پیچید\n**ز**مین سبز شد دوباره\n\nاین بار هم سطر دوم ۵ کلمه است. پاسخ نهایی و بررسی‌شده:\n\n**س**حر با نسیم آمد (۴ کلمه)\n**ب**وی گل می‌پیچد... \n\nعذرخواهی می‌کنم؛ نسخه‌ی قطعی:\n\n**س**حر با نسیم آمد\n**ب**وی گل پیچید، بهار\n**ز**مین سبز شد، بهار\n\nسطر دوم: بوی، گل، پیچید، بهار = ۴ کلمه. سطر سوم: زمین، سبز، شد، بهار = ۴ کلمه. سطر اول: سحر، با، نسیم، آمد = ۴ کلمه. حروف اول: س، ب، ز.",
       "score": 0.0,
       "details": {
@@ -2141,6 +1963,7 @@
     {
       "id": "peval-challenge-wordplay-020",
       "track": "challenge_wordplay",
+      "prompt_hash": "10bf9a835efbb3b9",
       "prediction": "عبارت: ایرانی بی‌نظیری\n\nحروف «ی»:\n- ایرانی: «ا» «ی» «ر» «ا» «ن» «ی» ← ی در ابتدا (بعد از الف) و ی آخر = 2\n- بی‌نظیری: «ب» «ی» «ن» «ظ» «ی» «ر» «ی» ← 3\n\nمجموع: 5\n\n۵",
       "score": 1.0,
       "details": {
@@ -2161,5 +1984,177 @@
     }
   ],
   "scoring_version": 2,
-  "rescored_at": "2026-12-24T00:22:47+00:00"
+  "rescored_at": "2026-12-24T11:10:46+00:00",
+  "dataset_version": "1.2",
+  "outdated_samples": [
+    {
+      "id": "peval-challenge-ambiguity-001",
+      "track": "challenge_ambiguity",
+      "prompt_hash": "69b083b7e7890137",
+      "prediction": "«شیر» بدون اعراب و بدون جمله، معناهای رایج زیر را دارد:\n\n1. **شِیر (حیوان):** درنده‌ی بزرگ‌جثه، شاه جنگل\n2. **شیر (نوشیدنی):** مایع سفیدی که از پستان پستانداران به‌دست می‌آید، مانند شیر گاو\n3. **شیر (وسیله):** شیر آب، شیر گاز؛ وسیله‌ی باز و بسته کردن جریان مایع یا گاز (از واژه‌ی انگلیسی *shire* یا *valve* نیست؛ این معنا در فارسی با همان تلفظ «شیر» رایج است)\n4. **شیر (نشان یا نماد):** مانند شیر و خورشید، یا شیر در پرچم‌ها و نمادها\n5. **شیر (صفت یا استعاره):** دلیر و شجاع؛ مثلاً «شیرمرد» و «شیرزن»\n6. **شیر (در ترکیب‌ها):** مانند «شیرینی»، «شیرخوار»، «شیردان»، «شیرمال»، که در آن‌ها معنای شیر نوشیدنی یا شیر حیوان حضور دارد\n\nبرای رفع ابهام، شکل آوایی در همه‌ی معانی یکسان است (/ʃir/)؛ فقط بافت جمله تعیین می‌کند کدام معنا مراد است.",
+      "meta": {
+        "served_model": "claude-sonnet-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 156,
+        "completion_tokens": 512,
+        "cost_usd": 0.002716
+      }
+    },
+    {
+      "id": "peval-challenge-ambiguity-003",
+      "track": "challenge_ambiguity",
+      "prompt_hash": "9387f56513017864",
+      "prediction": "نوشتهٔ «کرم» بسته به اِعراب و کاربرد، این معناها را می‌تواند داشته باشد:\n\n**۱. کِرم (Kerm)**\n- جانور نرم‌تن و دراز بی‌مهره (مثل کرم خاکی، کرم ابریشم، کرم روده)\n- نوعی آفت یا انگل\n\n**۲. کِرِم (Krem، وام‌واژه)**\n- مادهٔ خمیری یا چرب برای مراقبت از پوست (کرم مرطوب‌کننده، ضدآفتاب)\n- مادهٔ خمیری برای واکس‌زدن (کرم کفش)\n- خامه یا مادهٔ شیرین خامه‌مانند در شیرینی (کرم کاراملی)\n- کرم‌دار: دارای لایهٔ خامه\n\n**۳. کَرَم (Karam)**\n- بخشش، بزرگواری و جوانمردی\n\n**۴. رنگ کِرِم (Krem)**\n- رنگ زرد بسیار روشن و مایل به سفید\n\n**۵. کُرم (Korm)**\n- (کمتر رایج) گونه‌ای از «کرم» به معنی تاک و درخت انگور؛ همچنین نام برخی جاها\n\n**۶. کرم (در ترکیب‌ها)**\n- کرم در برنامه‌نویسی و رایانه (Worm): نوعی بدافزار خودتکثیرشونده\n- کرم‌چاله (Wormhole): در فیزیک\n\nرایج‌ترین معناها: **کِرم** (جانور)، **کِرِم** (مادهٔ پوستی/رنگ) و **کَرَم** (بخشش).",
+      "meta": {
+        "served_model": "claude-sonnet-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 156,
+        "completion_tokens": 598,
+        "cost_usd": 0.003146
+      }
+    },
+    {
+      "id": "peval-challenge-ambiguity-005",
+      "track": "challenge_ambiguity",
+      "prompt_hash": "60d489716e7d3bfe",
+      "prediction": "«سیر» بسته به اعراب و کاربرد، چند معنای متفاوت دارد:\n\n۱. **سیر (sir)**: گیاهی خوراکی با پیاز معطر و تند؛ ادویه و چاشنی غذا.\n۲. **سیر (sīr)**: صفت به معنای «پر» و «اشباع‌شده»؛ مقابل گرسنه («شکمم سیر است»).\n۳. **سِیر (seyr)**: به معنای «گردش، حرکت، رفتن»؛ مانند «سیر و سفر»، «سیر کردن در باغ». همچنین به معنای «تماشا» (سیر کردن)، و در ترکیب‌هایی مثل «سیر تحول» و «سیر صعودی» یعنی «روند و مسیر».\n۴. **سِیر (siyar)**: جمع «سیرت»، به معنای شیوه‌ها و زندگی‌نامه‌ها؛ مانند «سیر و مغازی».\n۵. **سیر (sayr)**: در عربی به معنای «راه رفتن و سفر» (همریشه با معنای ۳).\n\nدر فارسی امروز، رایج‌ترین معناها «گیاه سیر»، «سیر (پر و سیراب)» و «سیر (گردش و روند)» هستند.",
+      "meta": {
+        "served_model": "claude-sonnet-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 156,
+        "completion_tokens": 459,
+        "cost_usd": 0.002451
+      }
+    },
+    {
+      "id": "peval-challenge-ambiguity-007",
+      "track": "challenge_ambiguity",
+      "prompt_hash": "ce23b218cc034657",
+      "prediction": "«گل» (در نوشتار بدون اعراب) می‌تواند این معناها را داشته باشد:\n\n1. **گُل** (اسم): شکوفه یا گل گیاه.\n2. **گِل** (اسم): مخلوط خاک و آب؛ خاک رس.\n3. **گُل** (ورزش): در فوتبال و ورزش‌های مشابه، به‌ثمررسیدن توپ در دروازه و امتیاز حاصل از آن (از انگلیسی goal).\n4. **گُل** (نقش و نگار): نقش گلمانند روی پارچه، فرش و غیره (مثلاً «پارچه‌ی گل‌دار»).\n5. **گُل** (برگزیده): بهترین و برجسته‌ترین بخش یا فرد؛ «گل سرسبد».\n6. **گُل** (قمار): در بعضی بازی‌ها، شرط‌بندی یا «گل یا پوچ».\n7. **گِل** (مجازی): در ترکیب‌ها، مثل «گل‌آلود» یا «گِل‌مال».\n8. **گَل** (کمتر رایج): در گفتار محلی گاهی به معنای قسمتی از چیزی یا نوعی تکه، که معمولاً در ترکیب‌ها می‌آید.\n\nرایج‌ترین سه معنا: **گُل** (شکوفه)، **گِل** (خاک و آب)، و **گُل** (ورزش).",
+      "meta": {
+        "served_model": "claude-sonnet-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 155,
+        "completion_tokens": 509,
+        "cost_usd": 0.0027
+      }
+    },
+    {
+      "id": "peval-challenge-ambiguity-009",
+      "track": "challenge_ambiguity",
+      "prompt_hash": "129e92f3943f7d5e",
+      "prediction": "نوشته‌ی «کشتی» بدون اعراب می‌تواند این خوانش‌ها و معناها را داشته باشد:\n\n1. **کَشتی (kašti)**: وسیله‌ی بزرگ دریایی برای حمل مسافر یا بار؛ رایج‌ترین معنا.\n2. **کُشتی (košti)**: ورزش رزمی تن‌به‌تن، مثل کشتی آزاد و کشتی فرنگی.\n3. **کُشتی (košti)**: صورت ماضی (گذشته‌ی ساده) فعل «کشتن» برای «تو»؛ یعنی «تو کشتی».\n4. **کِشتی (kešti)**: منسوب به کِشت؛ مثلاً در ترکیب‌هایی چون «کشتی‌کار» یا «کشتی‌زار»، هرچند کاربردش کم است.\n5. **کُشته‌ای / کشتی (košti، گفتاری)**: در گفتار محاوره‌ای ممکن است به‌معنای «کشته‌ای» هم خوانده شود، مثل «مرا کشتی» (در معنای عاطفی و مجازی).\n6. **کِشتی / کِشتیه**: در برخی گویش‌ها و متون کهن، گاه «کِشتی» به‌معنای «کشت‌شده» یا «زراعت» آمده است.\n\nاز این میان، معناهای ۱ و ۲ و ۳ رایج‌ترند و تشخیص دقیق آن‌ها فقط با دیدن جمله ممکن است.",
+      "meta": {
+        "served_model": "claude-sonnet-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 157,
+        "completion_tokens": 551,
+        "cost_usd": 0.002912
+      }
+    },
+    {
+      "id": "peval-challenge-ambiguity-011",
+      "track": "challenge_ambiguity",
+      "prompt_hash": "304c0f2926604449",
+      "prediction": "نوشتهٔ «ملک» بسته به اِعراب و تلفظ، این معانی را می‌تواند داشته باشد:\n\n1. **مَلِک (Malek)**: پادشاه، فرمانروا؛ نام خاص (مثلاً ملک‌شاه).\n2. **مُلک (Molk)**: کشور، سرزمین، قلمرو؛ حکومت و فرمانروایی (مانند «ملک و ملت»).\n3. **مِلک (Melk)**: دارایی و دارایی غیرمنقول، زمین، خانه و آنچه کسی مالک آن است؛ ملکیت.\n4. **مَلَک (Malak)**: فرشته (جمع: ملائکه).\n5. **مَلْک (Malk)**: در عربی به معنای تسلط و مالکیت؛ کاربرد فارسی آن بسیار کم است.\n\nهمچنین «ملک» می‌تواند نام خانوادگی یا نام خاص باشد، مانند «ملک» (خانوادگی) یا نام‌هایی مثل «ملکی».",
+      "meta": {
+        "served_model": "claude-sonnet-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 156,
+        "completion_tokens": 377,
+        "cost_usd": 0.002041
+      }
+    },
+    {
+      "id": "peval-challenge-ambiguity-013",
+      "track": "challenge_ambiguity",
+      "prompt_hash": "ed938130bf5c5cb5",
+      "prediction": "«کرد» بدون اعراب و بدون بافت، چند خوانش و معنای رایج دارد:\n\n۱. **کَرد** (فعل ماضی): سوم‌شخص مفرد از مصدر «کردن»؛ مثلاً «کار کرد».\n\n۲. **کُرد** (اسم قوم): نام قوم و مردم کرد و زبان کردی.\n\n۳. **کُرد** (صفت/نام نسبی): کردی‌بودن؛ مثلاً «غذای کرد» (کردی).\n\n۴. **کُرد** (نام خاص): نام جغرافیایی یا نام شخص، مثل «کرد» در برخی نام‌های ترکیبی (کردستان، کردکوی، کردآباد).\n\n۵. **کِرد** (پسوند در ترکیبات): جزء ترکیب‌های مانند «ورزکرد»، «هنرکرد»؛ در برخی ترکیب‌ها و نام‌های مکانی هم دیده می‌شود.\n\n۶. **کُرْد**: در گویش‌های محلی یا متون قدیمی، گاه به‌معنای «ساخته‌شده» (مثل «دست‌کرد» به‌معنای دست‌ساز).\n\nرایج‌ترین دو خوانش در فارسی امروز همان **کَرد** (فعل) و **کُرد** (قوم) است.",
+      "meta": {
+        "served_model": "claude-sonnet-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 156,
+        "completion_tokens": 478,
+        "cost_usd": 0.002546
+      }
+    },
+    {
+      "id": "peval-challenge-ambiguity-015",
+      "track": "challenge_ambiguity",
+      "prompt_hash": "395f34cce5446577",
+      "prediction": "معناهای رایج نوشتار «شانه»:\n\n1. **شانه (šâne)**: وسیله‌ای دندانه‌دار برای مرتب کردن مو.\n2. **شانه (šâne)**: بخشی از بدن، محل اتصال بازو به تنه؛ دوش.\n3. **شانه (šâne)**: ابزار بافندگی و قالی‌بافی، برای کوبیدن پود.\n4. **شانه (šâne)**: قفسه‌ی حبوبات یا تخم‌مرغ؛ مثلاً «شانه‌ی تخم‌مرغ».\n5. **شانه (šâne)**: لانه‌ی زنبور عسل؛ همان «شانه‌ی عسل».\n6. **شانه (šâne)**: قسمت کناری یا لبه‌ی جاده، مثل «شانه‌ی خاکی» یا «شانه‌ی جاده».\n7. **شانه (šâne)**: قطعه‌ی گوشتی از پشت، مانند «شانه‌ی گوسفند».\n8. **شانه (šâne)**: در رایانه یا ابزار، نوعی قطعه‌ی دندانه‌دار.\n\nهمچنین «شانه» می‌تواند مشتق از فعل «شانه کردن» به معنای «مرتب‌کردن مو» باشد. همچنین ممکن است نام خاص یا بخشی از واژه‌های مرکب (مثل «شانه‌به‌سر») هم باشد.",
+      "meta": {
+        "served_model": "claude-sonnet-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 156,
+        "completion_tokens": 524,
+        "cost_usd": 0.002776
+      }
+    },
+    {
+      "id": "peval-challenge-ambiguity-017",
+      "track": "challenge_ambiguity",
+      "prompt_hash": "ac8085f1360244d9",
+      "prediction": "نوشتهٔ «گرم» بدون اعراب چند خوانش و معنای رایج دارد:\n\n1. **گَرم** (صفت): دارای حرارت، نه سرد؛ مثل «چای گرم». در مجاز: صمیمی و پرشور، مثل «استقبال گرم».\n2. **گِرام** (واحد وزن، تلفظ رایج «گرم»): یک‌هزارم کیلوگرم، مثل «صد گرم پنیر».\n3. **گِرِم** (در گویش‌ها و عامیانه‌ها): معادل «گِرِو» یا «گِرِی» در برخی گفتارها؛ این خوانش کم‌کاربرد و محلی است.\n4. **گُرم** (نام خاص): نام برخی مکان‌ها و روستاها؛ مثلاً «گرم» در شهرستان‌هایی چون «گرمی» یا نام‌های محلی مشابه.\n5. **گَرم** (نام خاص): نام شهر یا منطقه‌ای در برخی نقاط ایران، مثل «گرم‌ آب» یا مشتقات آن.\n6. **گرم** (پیشوند در ترکیب‌ها): مثل «گرم‌سیر»، «گرمابه»، «گرمخانه»، که اینجا همان معنای حرارت را دارد.\n\nاز این میان، رایج‌ترین دو معنا «دارای حرارت» و «واحد وزن» است. موارد ۳ تا ۵ نادر یا وابسته به گویش و نام خاص هستند و در متن عمومی کمتر دیده می‌شوند.",
+      "meta": {
+        "served_model": "claude-sonnet-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 156,
+        "completion_tokens": 567,
+        "cost_usd": 0.002991
+      }
+    },
+    {
+      "id": "peval-challenge-ambiguity-019",
+      "track": "challenge_ambiguity",
+      "prompt_hash": "fe33a8e200219e26",
+      "prediction": "معناهای رایج «مهر» (بسته به تلفظ و کاربرد):\n\n۱. **مِهر** (mehr): محبت و دوستی؛ همچنین خورشید.\n۲. **مِهر** (Mehr): ماه هفتم سال شمسی (پاییز)؛ در اصل نام ایزد مهر (میترا)، ایزد پیمان و روشنایی.\n۳. **مُهر** (mohr): نشان یا نقشی که با ابزار مخصوص روی کاغذ می‌زنند، و خود آن ابزار.\n۴. **مُهر** (mohr): قطعه‌ای از خاک یا گل پخته که نمازگزار هنگام سجده بر آن پیشانی می‌گذارد.\n۵. **مَهر** (mahr): پولی یا مالی که در عقد ازدواج مرد به زن می‌پردازد یا متعهد می‌شود.\n۶. **مُهر** (mohr): بند یا دانه‌ای از گردنبند و تسبیح، و نیز مهره (مهرهٔ گردنبند).\n۷. **مُهر** (mohr): بچه‌اسب (کره‌اسب)، البته کاربرد کم‌تری دارد؛ در متون قدیمی‌تر دیده می‌شود.\n۸. **مِهر** یا **مُهر** به‌عنوان نام خاص: نام دختران و پسران (مثل مهر، مهرداد، مهربان).\n\nاگر بخواهید معنی دقیق‌تر را تشخیص دهید، جمله یا اعراب لازم است.",
+      "meta": {
+        "served_model": "claude-sonnet-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 156,
+        "completion_tokens": 556,
+        "cost_usd": 0.002936
+      }
+    },
+    {
+      "id": "peval-challenge-multihop-011",
+      "track": "challenge_multihop",
+      "prompt_hash": "361c46647f687760",
+      "prediction": "بلندترین قله‌ی ایران، **دماوند** (۵٬۶۱۰ متر)، در رشته‌کوه **البرز** (البرز مرکزی) قرار دارد و در استان **مازندران** (نزدیک مرز استان‌های تهران) واقع شده است.",
+      "meta": {
+        "served_model": "claude-sonnet-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 114,
+        "completion_tokens": 104,
+        "cost_usd": 0.000634
+      }
+    },
+    {
+      "id": "peval-challenge-multihop-014",
+      "track": "challenge_multihop",
+      "prompt_hash": "03500120ff325539",
+      "prediction": "گاه‌شماری جلالی به نام **سلطان جلال‌الدین ملکشاه سلجوقی** (حدود سال ۴۷۱ هجری قمری) نام‌گذاری شد. **حکیم عمر خیام نیشابوری**، شاعر، ریاضی‌دان و ستاره‌شناس نامدار، در میان گروه دانشمندانی بود که به فرمان ملکشاه این تقویم را در رصدخانه‌ی اصفهان تنظیم کردند.",
+      "meta": {
+        "served_model": "claude-sonnet-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 166,
+        "completion_tokens": 181,
+        "cost_usd": 0.001071
+      }
+    },
+    {
+      "id": "peval-challenge-multihop-015",
+      "track": "challenge_multihop",
+      "prompt_hash": "d84b2198ef318472",
+      "prediction": "گنبد سلطانیه در استان زنجان قرار دارد (شهر سلطانیه). این بنا در دوره‌ی ایلخانان مغول، به فرمان الجایتو (سلطان محمد خدابنده) در اوایل سده‌ی هشتم هجری (حدود ۷۰۴ تا ۷۱۳ ه‍.ق) ساخته شد و آرامگاه خود او است.",
+      "meta": {
+        "served_model": "claude-sonnet-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 114,
+        "completion_tokens": 148,
+        "cost_usd": 0.000854
+      }
+    }
+  ]
 }

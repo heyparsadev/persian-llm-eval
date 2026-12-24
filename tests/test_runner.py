@@ -4,11 +4,12 @@ import tempfile
 import threading
 import time
 import unittest
+from dataclasses import asdict, replace
 from pathlib import Path
 
-from persian_eval.backends import APIError, BaseBackend
+from persian_eval.backends import APIError, BaseBackend, prompt_hash
 from persian_eval.cli import main
-from persian_eval.dataset import DatasetRecord
+from persian_eval.dataset import DATASET_VERSION, DatasetRecord
 from persian_eval.results import load_result
 from persian_eval.runner import rescore_result, run_records
 from persian_eval.scoring import SCORING_VERSION
@@ -32,6 +33,12 @@ def _records(count):
         )
         for index in range(count)
     ]
+
+
+def _write_dataset(path, records):
+    lines = [json.dumps(asdict(record), ensure_ascii=False) for record in records]
+    path.write_text("\n".join(lines), encoding="utf-8")
+    return path
 
 
 class EchoBackend(BaseBackend):
@@ -106,6 +113,19 @@ class RunnerTests(unittest.TestCase):
             self.assertEqual(result["overall_score"], 1.0)
             self.assertEqual(len(result["samples"]), 6)
 
+    def test_resume_asks_a_reworded_question_again(self):
+        records = _records(3)
+        with tempfile.TemporaryDirectory() as tmp:
+            checkpoint = Path(tmp) / "out.json.partial.jsonl"
+            with self.assertRaises(RuntimeError):
+                _run(records, EchoBackend(fail_on="r02"), checkpoint_path=checkpoint)
+            records[0] = replace(records[0], prompt="همان سوال با متنی تازه")
+            backend = EchoBackend()
+            result = _run(records, backend, checkpoint_path=checkpoint, resume=True)
+            self.assertEqual(backend.calls, ["r00", "r02"])
+            hashes = [sample["prompt_hash"] for sample in result["samples"]]
+            self.assertEqual(hashes, [prompt_hash(record) for record in records])
+
     def test_resume_refuses_a_checkpoint_from_another_configuration(self):
         records = _records(4)
         with tempfile.TemporaryDirectory() as tmp:
@@ -178,26 +198,7 @@ class RunnerTests(unittest.TestCase):
     def test_rescore_preserves_sample_meta(self):
         result = _run(_records(2), EchoBackend())
         with tempfile.TemporaryDirectory() as tmp:
-            data = Path(tmp) / "data.jsonl"
-            data.write_text(
-                "\n".join(
-                    json.dumps(
-                        {
-                            "id": record.id,
-                            "track": record.track,
-                            "prompt": record.prompt,
-                            "choices": None,
-                            "answer": record.answer,
-                            "metadata": record.metadata,
-                            "source": "test",
-                            "split": "dev",
-                        },
-                        ensure_ascii=False,
-                    )
-                    for record in _records(2)
-                ),
-                encoding="utf-8",
-            )
+            data = _write_dataset(Path(tmp) / "data.jsonl", _records(2))
             rescored = rescore_result(result, data_paths=[data])
         self.assertEqual(rescored["samples"][0]["meta"]["provider"], "Fake")
         self.assertEqual(rescored["usage"], result["usage"])
@@ -205,6 +206,40 @@ class RunnerTests(unittest.TestCase):
         self.assertEqual(rescored["timestamp"], result["timestamp"])
         self.assertIn("rescored_at", rescored)
         self.assertEqual(rescored["scoring_version"], SCORING_VERSION)
+        self.assertEqual(rescored["dataset_version"], DATASET_VERSION)
+
+    def test_an_answer_counts_only_while_its_question_reads_the_same(self):
+        records = _records(4)
+        result = _run(records, EchoBackend())
+        with tempfile.TemporaryDirectory() as tmp:
+            same = _write_dataset(Path(tmp) / "same.jsonl", records)
+            reworded = [records[0], replace(records[1], prompt="سوالی دیگر", answer=["۷"])]
+            changed = _write_dataset(Path(tmp) / "changed.jsonl", reworded + records[2:])
+            rescored = rescore_result(result, data_paths=[changed])
+            self.assertEqual([s["id"] for s in rescored["samples"]], ["r00", "r02", "r03"])
+            # Kept, but not scored against a key that was written for another text.
+            [outdated] = rescored["outdated_samples"]
+            self.assertEqual((outdated["id"], outdated["prediction"]), ("r01", "1"))
+            self.assertNotIn("score", outdated)
+            self.assertEqual(rescored["overall_score"], 1.0)
+            self.assertEqual(rescored["task_scores"]["short_qa"]["n"], 1)
+
+            restored = rescore_result(rescored, data_paths=[same])
+            self.assertEqual(restored["samples"], result["samples"])
+            self.assertNotIn("outdated_samples", restored)
+
+            alone = _write_dataset(Path(tmp) / "alone.jsonl", reworded[1:])
+            with self.assertRaisesRegex(ValueError, "older wording"):
+                rescore_result(result, data_paths=[alone])
+
+    def test_results_without_prompt_hashes_are_rescored_as_before(self):
+        result = _run(_records(2), EchoBackend())
+        for sample in result["samples"]:
+            del sample["prompt_hash"]
+        with tempfile.TemporaryDirectory() as tmp:
+            data = _write_dataset(Path(tmp) / "data.jsonl", _records(2))
+            rescored = rescore_result(result, data_paths=[data])
+        self.assertEqual(rescored["samples"], result["samples"])
 
 
 class CliRunTests(unittest.TestCase):

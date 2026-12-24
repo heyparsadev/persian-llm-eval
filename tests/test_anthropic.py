@@ -430,6 +430,20 @@ class AnthropicEndToEndTests(unittest.TestCase):
         self.assertEqual(result["usage"]["item_errors"], 0)
         self.assertAlmostEqual(result["usage"]["cost_usd"], 10 * 0.007)
 
+    def test_batch_answers_to_an_older_wording_are_not_collected(self):
+        checkpoint = Path(f"{self.output}.partial.jsonl")
+        self.assertEqual(self._run("--batch", "--no-wait"), 0)
+        # As if the question had been reworded while the batch was running.
+        rows = [json.loads(line) for line in checkpoint.read_text(encoding="utf-8").splitlines()]
+        rows[-1]["batch"]["prompt_hashes"]["peval-dev-knowledge-001"] = "older wording"
+        checkpoint.write_text("".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8")
+        # Not even an error budget lets it through as a wrong answer.
+        self.assertEqual(self._run("--batch", "--resume", "--max-item-errors", "5"), 1)
+        self.assertEqual(self._run("--batch", "--resume"), 0)
+        [resent] = FakeAnthropic.batches["msgbatch_2"]["requests"]
+        self.assertEqual(resent["custom_id"], "peval-dev-knowledge-001")
+        self.assertEqual(len(load_result(self.output)["samples"]), 10)
+
     def test_failed_batch_items_within_budget_score_zero(self):
         FakeAnthropic.errored = {"peval-dev-knowledge-001"}
         self.assertEqual(self._run("--batch", "--max-item-errors", "1"), 0)

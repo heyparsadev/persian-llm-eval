@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 from collections.abc import Iterable
 from dataclasses import dataclass
@@ -9,6 +10,15 @@ from pathlib import Path
 from typing import Any
 
 from .normalize import strip_punctuation
+
+# Stored in every result. Raise it when a question, an answer key, or the set of items
+# changes, then rescore the results: scores from different versions are not comparable.
+#   1.1: after the review of May 2026 (results without the field)
+#   1.2: December 2026; wrong and narrow keys fixed, word limits stated in the questions,
+#        key ideas instead of token F1 for the reading tracks
+DATASET_VERSION = "1.2"
+
+SCORING_TYPES = ("mcq", "exact", "f1", "concepts", "instruction", "json")
 
 
 class DatasetError(ValueError):
@@ -65,9 +75,9 @@ class DatasetRecord:
         if not self.prompt.strip():
             raise DatasetError(f"{self.id}: prompt cannot be empty")
         scoring = self.metadata.get("scoring")
-        if scoring not in {"mcq", "exact", "f1", "instruction", "json"}:
+        if scoring not in SCORING_TYPES:
             raise DatasetError(
-                f"{self.id}: metadata.scoring must be mcq, exact, f1, instruction, or json"
+                f"{self.id}: metadata.scoring must be one of {', '.join(SCORING_TYPES)}"
             )
         if scoring == "mcq":
             if not self.choices:
@@ -81,6 +91,28 @@ class DatasetRecord:
             raise DatasetError(f"{self.id}: instruction rows require an object answer")
         if scoring == "json" and not (isinstance(self.answer, dict) and self.answer):
             raise DatasetError(f"{self.id}: json rows require a non-empty object answer")
+        if scoring == "concepts" and not _is_idea_list(self.answer):
+            raise DatasetError(f"{self.id}: concepts rows require a list of lists of wordings")
+
+
+def content_hash(record: DatasetRecord) -> str:
+    """Identifies the question, options, and key that a reviewer approved."""
+
+    content = json.dumps([record.prompt, record.choices, record.answer], ensure_ascii=False)
+    return hashlib.sha256(content.encode("utf-8")).hexdigest()[:16]
+
+
+def _is_idea_list(answer: Any) -> bool:
+    return (
+        isinstance(answer, list)
+        and bool(answer)
+        and all(
+            isinstance(idea, list)
+            and idea
+            and all(isinstance(wording, str) and strip_punctuation(wording) for wording in idea)
+            for idea in answer
+        )
+    )
 
 
 def _require_str(row: dict[str, Any], key: str, prefix: str) -> str:
