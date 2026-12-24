@@ -21,11 +21,11 @@
       "n": 20
     },
     "challenge_wordplay": {
-      "score": 0.65,
+      "score": 0.8,
       "n": 20
     }
   },
-  "overall_score": 0.7899999999999999,
+  "overall_score": 0.82,
   "run_config": {
     "data": [
       "data/persian_eval_v1.challenge.jsonl"
@@ -788,7 +788,7 @@
         ],
         "normalized_prediction": "افتتاح شعبه ی تبریز به جلسه ی بعد موکول شد",
         "scored_candidate": "افتتاح شعبه‌ی تبریز (به جلسه‌ی بعد موکول شد).",
-        "match_kind": "subsequence"
+        "match_kind": "spacing"
       },
       "meta": {
         "served_model": "claude-sonnet-5-5",
@@ -1600,10 +1600,10 @@
       "score": 0.0,
       "details": {
         "checks": {
-          "max_words": false,
+          "max_words": true,
           "required_any": false
         },
-        "constraint_score": 0.0
+        "constraint_score": 0.5
       },
       "meta": {
         "served_model": "claude-sonnet-5-5",
@@ -1684,7 +1684,7 @@
         "accepted": [
           "جاری"
         ],
-        "normalized_prediction": "جاری — همسر برادر شوهر را جاری می گویند",
+        "normalized_prediction": "جاری همسر برادر شوهر را جاری می گویند",
         "scored_candidate": "«جاری» — همسرِ برادرِ شوهر را «جاری» می‌گویند.",
         "match_kind": "subsequence"
       },
@@ -1743,14 +1743,15 @@
       "id": "peval-challenge-wordplay-001",
       "track": "challenge_wordplay",
       "prediction": "**دل به دریا زدم دریا به دل**\n\nکلمه‌ها به ترتیب: دل، به، دریا، زدم، دریا، به، دل. اگر از آخر به اول بخوانی، دقیقاً همین ترتیب به دست می‌آید.",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "forbidden": true,
           "min_words": true,
-          "word_palindrome": false
+          "word_palindrome": true
         },
-        "constraint_score": 0.6666666666666666
+        "constraint_score": 1.0,
+        "scored_text": "دل به دریا زدم دریا به دل"
       },
       "meta": {
         "served_model": "claude-sonnet-5-5",
@@ -1764,13 +1765,14 @@
       "id": "peval-challenge-wordplay-002",
       "track": "challenge_wordplay",
       "prediction": "**«نامه همان»**\n\nحروف آن بدون فاصله «نامههمان» است (۸ حرف). از آخر به اول هم همین‌طور خوانده می‌شود: ن‌ا‌م‌ه‌ه‌م‌ا‌ن.",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
-          "letter_palindrome": false,
+          "letter_palindrome": true,
           "min_letters": true
         },
-        "constraint_score": 0.5
+        "constraint_score": 1.0,
+        "scored_text": "نامه همان"
       },
       "meta": {
         "served_model": "claude-sonnet-5-5",
@@ -2101,14 +2103,15 @@
       "id": "peval-challenge-wordplay-018",
       "track": "challenge_wordplay",
       "prediction": "«دوستان مهربان، جوانان ایران»\n\nبررسی: دوستان، مهربان، جوانان، ایران — چهار کلمه، همگی به «ان» ختم می‌شوند و نیم‌فاصله ندارند.",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "min_words": true,
-          "max_words": false,
-          "word_final": false
+          "max_words": true,
+          "word_final": true
         },
-        "constraint_score": 0.3333333333333333
+        "constraint_score": 1.0,
+        "scored_text": "دوستان مهربان، جوانان ایران"
       },
       "meta": {
         "served_model": "claude-sonnet-5-5",
@@ -2159,5 +2162,7 @@
         "cost_usd": 0.000871
       }
     }
-  ]
+  ],
+  "scoring_version": 2,
+  "rescored_at": "2026-12-24T00:22:46+00:00"
 }

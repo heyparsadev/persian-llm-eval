@@ -1,21 +1,118 @@
 # Persian Eval — Frontier model benchmark report
 
-**Run date:** 2026-05-15 (post-review rescore; original run 2026-05-14)
-**Dataset version:** persian_eval_v1.1, post-review (149 public_eval + 145 hard items)
-**Tracks:** public_eval × {knowledge, short_qa, reading, instruction, culture}
-+ hard × {hard_reasoning, hard_math, hard_reading, hard_instruction, hard_culture}.
-~29–30 items per (split, track) bucket after the v1.1 cleanup.
+**Runs:** Claude 4.x and GPT-5 / 5.5 on 2026-05-14, Claude 5.5 on 2026-10-08.
+**Scoring:** version 2, applied to all of them in December 2026. No model was
+called again.
+**Dataset:** persian_eval_v1.1 after review (149 `public_eval` + 145 `hard`
+items), plus `practical` (150) and `challenge` (100).
 
-> **What's new in this revision.** Every v1.1 item that had been flagged
-> `pending_review` went through a Sonnet 4.6 / Haiku 4.5 review pass.
-> 254 items are now `accepted`; 6 were `rejected` and removed from the
-> JSONL (factual or logical errors that were penalising correct model
-> answers — see commit `f081372` for the list). For 169 `revise` items,
-> safe model proposals were applied (extra accepted-answer phrasings,
-> loosened word bounds, prompt rewrites for clarity). Every result file
-> below was then re-scored with `persian-eval rescore` against the
-> updated dataset — no model was re-run. Scores rose ~3 pp across the
-> board because accepted-answer lists are no longer artificially narrow.
+> **Provisional.** Scoring version 2 fixed how answers are graded. Some
+> questions still have problems of their own
+> ([listed below](#known-problems)), and those move the order of the
+> models. Read the tables as groups, not as a ranking.
+
+The tables are filled from `results/` by `scripts/build_tables.py`.
+
+## Scoring version 2
+
+Version 1 failed many correct answers. Checking all 7,183 saved answers led to
+the rules below. Each one is now a test built from the reply that exposed it
+([`tests/test_scoring_v2.py`](../tests/test_scoring_v2.py)).
+
+| Problem in version 1 | Example | Answers changed |
+|---|---|---:|
+| A ZWNJ compound counted as two words, which pushed replies over their word limit | «بچه‌های بازیگوش بالاخره بستنی بزرگ بخریدند.» is six words and counted as seven | 104 up |
+| A closing full stop or bold broke "must end with" | must end with «است»; the reply ends «… در تنهایی است.» | 28 up |
+| Explaining a sentence failed the sentence | a correct palindrome, then «کلمه‌ها به ترتیب: …» | 21 up |
+| Spacing counted as spelling | «سی‌وسه‌پل» for «سی و سه پل» | 14 up |
+| Forbidden words matched inside other words | «حتما» found in «احتمالی» | 6 up |
+| Numbers lost their decimal point, slash, sign, and percent | `57.142857` failed for `57.14`, while `35` would have passed for `3.5` | 5 up |
+| An invisible character or `<br>` hid the option label | `<br>الف` | 4 up |
+| Bold around a required opening word | `**هشدار:** …` | 2 up |
+| A number from an earlier line of working passed as the answer | the reply concludes «۱۹ مارس ۲۰۲۵»; the key is 20 March | 2 down |
+| Naming two options passed | «الف و ب» | 1 down |
+
+In total 187 answers changed, 184 up and 3 down. Of the 104 word-count changes,
+88 are inside the limit the question states, 14 answer questions that state no
+number, and 2 pass only because the key is looser than the question (problem 4
+below).
+
+**Claude gains the most.** Claude 5.5 has +116 / −2 of 3,808 answers, Claude 4.x
++46 / −1 of 1,317, and GPT +22 / −0 of 2,058. Every family writes ZWNJ at the
+same rate (10 to 11 compounds per 100 words). The difference is length: on the
+instruction tracks Claude fills 80–84% of the word limit on average and GPT
+59%, so counting compounds twice pushed Claude over the limit and rarely GPT.
+A Claude model wrote these changes, so they deserve a second look; the scores
+before and after are in the git history of `results/`.
+
+| Run | v1 (rank) | v2 (rank) | change |
+|---|:---:|:---:|:---:|
+| gpt-5 | 0.928 (4) | 0.948 (1) | +2.0 pp |
+| gpt-5.5 + thinking (high) | 0.945 (1) | 0.948 (2) | +0.3 pp |
+| gpt-5.5 | 0.940 (2) | 0.947 (3) | +0.7 pp |
+| gpt-5.5 + thinking (medium) | 0.940 (3) | 0.947 (4) | +0.7 pp |
+| claude-opus-4-7 | 0.903 (10) | 0.947 (5) | +4.3 pp |
+| claude-opus-5.5 · low | 0.912 (8) | 0.942 (6) | +3.0 pp |
+| gpt-5-mini | 0.927 (5) | 0.937 (7) | +1.0 pp |
+| claude-sonnet-4-6 | 0.920 (6) | 0.934 (8) | +1.3 pp |
+| gpt-5 + thinking (medium) | 0.913 (7) | 0.933 (9) | +2.0 pp |
+| claude-opus-5.5 · medium | 0.899 (11) | 0.932 (10) | +3.4 pp |
+| claude-opus-5.5 · high | 0.906 (9) | 0.929 (11) | +2.3 pp |
+| claude-sonnet-5.5 · high | 0.889 (13) | 0.926 (12) | +3.7 pp |
+| claude-sonnet-5.5 · no thinking | 0.876 (14) | 0.923 (13) | +4.7 pp |
+| claude-sonnet-5.5 · low | 0.869 (16) | 0.920 (14) | +5.0 pp |
+| claude-sonnet-5.5 · medium | 0.874 (15) | 0.918 (15) | +4.3 pp |
+| gpt-5-nano | 0.895 (12) | 0.902 (16) | +0.7 pp |
+| claude-haiku-4-5 | 0.833 (17) | 0.866 (17) | +3.3 pp |
+
+Mean of `public_eval` and `hard`. This table is a record of the change and is
+not regenerated.
+
+**Earlier conclusions that no longer hold:**
+
+- *GPT-5.5 is the strongest model.* gpt-5, gpt-5.5, claude-opus-4-7, and
+  claude-opus-5.5 · low are now within 0.7 pp of each other.
+- *Sonnet 4.6 beats Opus 4.7.* Opus 4.7 is now 1.3 pp ahead, which is within
+  noise. Its `hard_instruction` score went from 0.733 to 0.967.
+- *More thinking makes Opus 4.7 worse.* Its four settings score 0.917–0.935 on
+  `hard`, and none differs from standard mode by more than noise.
+- *Opus 4.7 loses points to verbosity.* Its replies were inside the limits;
+  version 1 miscounted the words.
+
+## Known problems
+
+These need changes to the questions or new runs, so scoring version 2 leaves
+them alone.
+
+1. **Three wrong answer keys.** `peval-hard-math-017`, `-019`, and `-025` were
+   rewritten during the v1.1 review, but their keys were not. The correct
+   answers are now 65, 1/6, and 25; the keys still say 30, 1/3, and 5. Runs from
+   before the rewrite score 1 on them and Claude 5.5 scores 0, which costs each
+   Claude 5.5 row about 1 pp in the combined column.
+2. **Older runs answered other questions.** 44 of the 294 `public_eval` and
+   `hard` items were reworded after the May runs. On the 250 items that never
+   changed, the top of the table is gpt-5 (0.956), claude-opus-5.5 · low
+   (0.954), gpt-5.5 + thinking (medium) (0.953), and claude-opus-4-7 (0.952).
+3. **Unstated word limits.** 44 instruction items, 36 of them in `practical` and
+   `challenge`, enforce a word limit that the question never mentions. They
+   cause 110 of the 215 instruction failures that are left, and 64 of the 97 in
+   `challenge`.
+4. **Word limits looser than the question.** 42 keys allow more words than the
+   question does (60 stated, 80 allowed), a margin that made up for counting
+   ZWNJ compounds twice. 22 answers pass although they are over the stated
+   limit.
+5. **Two rewrites that no longer fit their options:** `peval-public-knowledge-017`
+   and `-023`.
+6. **Answer lists that are too narrow,** for example
+   `peval-practical-writing-003`, `peval-challenge-premise-017`, and
+   `peval-hard-math-001`, which rejects "−4%".
+7. **The reading tracks grade wording.** Token F1 gives a correct answer in other
+   words as little as 0.2, so no run passes 0.79 on `hard_reading`.
+8. **The runs used different token limits.** Claude 4.x without thinking had 256
+   tokens per answer, GPT 2,048 to 4,096, and Claude 5.5 4,096 plus thinking.
+   Seven Claude 4.x replies on `hard` look cut off. Two passed anyway and five
+   were already over their word limit, so the cap cost no points here, but the
+   next runs should share one setting.
 
 ## Phase 1 (October 2026): Claude Opus 5.5 and Sonnet 5.5
 
@@ -25,35 +122,38 @@ three efforts. Every run went through Anthropic's own API as a Message Batch
 (`configs/anthropic_models.json`), `max_new_tokens` 4096 plus the effort
 headroom. `max` effort is left for phase 2.
 
+<!-- table:claude-5.5-tokens -->
 | Setting | practical | challenge | hard | public_eval | mean | cost (USD) | output tokens / item |
 |---|:---:|:---:|:---:|:---:|:---:|---:|---:|
-| Opus 5.5 · low | **0.957** | 0.880 | **0.897** | **0.927** | **0.915** | 0.91 | 125 |
-| Opus 5.5 · medium | 0.950 | **0.890** | 0.873 | 0.925 | 0.910 | 1.10 | 161 |
-| Opus 5.5 · high | 0.944 | 0.870 | 0.888 | 0.924 | 0.906 | 1.17 | 174 |
-| Sonnet 5.5 · no thinking | 0.879 | 0.750 | 0.856 | 0.896 | 0.845 | 0.31 | 72 |
-| Sonnet 5.5 · low | 0.899 | 0.790 | 0.868 | 0.871 | 0.857 | 0.37 | 94 |
-| Sonnet 5.5 · medium | 0.904 | 0.780 | 0.881 | 0.868 | 0.858 | 0.38 | 99 |
-| Sonnet 5.5 · high | 0.944 | 0.830 | 0.862 | 0.916 | 0.888 | 0.59 | 173 |
+| Opus 5.5 · low | **0.970** | **0.930** | **0.910** | **0.974** | **0.946** | 0.91 | 125 |
+| Opus 5.5 · medium | 0.964 | 0.920 | 0.907 | 0.958 | 0.937 | 1.10 | 161 |
+| Opus 5.5 · high | 0.957 | 0.920 | 0.895 | 0.964 | 0.934 | 1.17 | 174 |
+| Sonnet 5.5 · no thinking | 0.879 | 0.750 | 0.890 | 0.956 | 0.869 | 0.31 | 72 |
+| Sonnet 5.5 · low | 0.925 | 0.820 | 0.901 | 0.938 | 0.896 | 0.37 | 94 |
+| Sonnet 5.5 · medium | 0.910 | 0.820 | 0.894 | 0.942 | 0.891 | 0.38 | 99 |
+| Sonnet 5.5 · high | 0.957 | 0.850 | 0.895 | 0.957 | 0.915 | 0.59 | 173 |
+<!-- /table -->
 
 Costs are batch prices for all 544 items; output tokens include thinking.
 The 95% bootstrap intervals are about ±3 pp on practical, hard, and
-public_eval and ±6 pp on challenge, so most gaps inside one model are noise.
+public_eval and ±6 pp on challenge. The intervals quoted below are paired: they
+compare two settings item by item.
 
-**1. Opus 5.5 is best at `low` effort, which is also its cheapest setting.**
-`medium` and `high` cost 20–30% more and land within noise of `low` (the
-same pattern as Opus 4.7 in v1.1). For this benchmark, run Opus 5.5 at
-`low`.
+**1. Run Opus 5.5 at `low` effort.** It is the cheapest setting and has the
+highest score, although its lead over `medium` (0.9 pp) and `high` (1.2 pp) is
+within noise. The other two cost 20–30% more and gain nothing.
 
-**2. Sonnet 5.5 needs `high` effort to close the gap.** `high` adds 4–5 pp on
-practical and challenge over `medium` and is the best Sonnet setting, at
-about 55% more cost. Without thinking, Sonnet scores 0.845 for $0.31,
-the cheapest result by far.
+**2. Sonnet 5.5 needs `high` effort.** `high` beats `medium` by 2.3 pp over the
+four splits (95% interval 0.7 to 4.0) for about 55% more cost. Without
+thinking, Sonnet scores 0.869 for $0.31, the cheapest result by far. Opus 5.5 ·
+low is still 3.2 pp ahead of Sonnet · high (1.4 to 5.0).
 
-**3. The challenge split does its job.** It is the hardest split for every
-setting (0.75–0.89) and spreads the settings 14 pp apart, against 6 pp on
-public_eval. `challenge_wordplay` separates Sonnet without thinking (0.45)
-from Opus (0.85), and `challenge_ambiguity` is the hardest track (0.50–0.70).
-`challenge_grounding` is at 1.0 for every setting and needs harder items.
+**3. The challenge split separates models best.** It spreads the seven settings
+18 pp apart (0.75–0.93), against 4 pp on public_eval. `challenge_wordplay`
+separates Sonnet without thinking (0.45) from Opus (1.00).
+`challenge_ambiguity` is the lowest track (0.50–0.70), but much of that comes
+from unstated word limits. `challenge_grounding` is at 1.0 for every setting
+and needs harder items.
 
 **4. Opus 5.5's safety classifier refuses mistyped Persian.** The
 wrong-keyboard-layout items in `practical_editing` (`003`–`005`, Persian typed
@@ -63,24 +163,7 @@ every Sonnet setting answered them. Refusals score 0, which costs Opus `high`
 8 pp on that track (2 of 25 items). It is a real false positive
 for a common Persian user habit.
 
-**5. Legacy instruction scoring penalises correct Persian spelling.** The
-v1.1 `min_words`/`max_words` checks count a ZWNJ compound such as «لامپ‌های»
-as two words, and `required_suffix` fails on a trailing period. Claude 5.5
-writes ZWNJ consistently, so on public_eval's `instruction` track 4–10 of
-its 5–15 failures per setting would pass under the ZWNJ-aware count and the
-punctuation-tolerant suffix the new splits use (GPT-5.5 had one failure).
-That is up to 0.33 on the track and up to 6–7 pp on public_eval overall.
-The comparison below therefore understates Claude 5.5 on public_eval. The
-fix changes published scoring, so it waits for a decision; `rescore` would
-apply it without calling any model.
-
-**6. Against v1.1 models (mean of public_eval and hard, as scored today):**
-Opus 5.5 · low 0.912, Sonnet 4.6 0.920, Opus 4.7 0.903, GPT-5.5 0.940,
-GPT-5.5 thinking-high 0.945, gpt-5-mini 0.927. The v1.1 runs used other
-token limits and older prompts, and point 5 applies, so read this as a rough
-placement, not a ranking.
-
-**7. The cost estimate was more than ten times too high.** The whole phase cost
+**5. The cost estimate was more than ten times too high.** The whole phase cost
 **$4.83** against an estimate of about $55. The models think far less than
 assumed on these short items (72–174 output tokens per item, answer
 included, against 600–4,000 assumed thinking tokens), and Claude 5.5 reads
@@ -95,157 +178,150 @@ Opus 5.5 `high` also returned two MCQ answers with no text block (3 output
 tokens, `end_turn`); the backend now records the content block types of
 empty answers.
 
-## Headline
+## All models on public_eval and hard
 
-Overall scores on the hard split, sorted, with 1000-iteration bootstrap
-95% confidence intervals on the overall score:
+<!-- table:all-models -->
+| Rank | Run | public_eval | hard | combined |
+|:---:|---|:---:|:---:|:---:|
+| 1 | gpt-5 | 0.973 | **0.924** | **0.948** |
+| 2 | gpt-5.5 + thinking (high) | **0.977** | 0.920 | 0.948 |
+| 3 | gpt-5.5 | 0.976 | 0.918 | 0.947 |
+| 4 | gpt-5.5 + thinking (medium) | 0.972 | 0.921 | 0.947 |
+| 5 | claude-opus-4-7 | 0.970 | 0.923 | 0.947 |
+| 6 | claude-opus-5.5 · low | 0.974 | 0.910 | 0.942 |
+| 7 | gpt-5-mini | 0.963 | 0.911 | 0.937 |
+| 8 | claude-sonnet-4-6 | 0.965 | 0.902 | 0.934 |
+| 9 | gpt-5 + thinking (medium) | 0.968 | 0.898 | 0.933 |
+| 10 | claude-opus-5.5 · medium | 0.958 | 0.907 | 0.932 |
+| 11 | claude-opus-5.5 · high | 0.964 | 0.895 | 0.929 |
+| 12 | claude-sonnet-5.5 · high | 0.957 | 0.895 | 0.926 |
+| 13 | claude-sonnet-5.5 · no thinking | 0.956 | 0.890 | 0.923 |
+| 14 | claude-sonnet-5.5 · low | 0.938 | 0.901 | 0.920 |
+| 15 | claude-sonnet-5.5 · medium | 0.942 | 0.894 | 0.918 |
+| 16 | gpt-5-nano | 0.946 | 0.857 | 0.902 |
+| 17 | claude-haiku-4-5 | 0.903 | 0.829 | 0.866 |
+<!-- /table -->
 
-![Overall scores on hard split with bootstrap CI](charts/overall_hard.png)
+Scores are macro-averages over the five tracks of a split; `combined` is the
+plain mean of the two splits. No two of the first seven rows differ by more than
+sampling noise (paired bootstrap, 95%), neither on all items nor on the 250 that
+never changed.
 
-Generalisation between the public and hard splits — every model lands
-below `y = x`, which means hard is genuinely harder, not a calibration
-artefact:
+![Overall score of every run on the hard split with its 95% interval](charts/overall_hard.png)
 
-![Public-eval vs hard scatter](charts/public_vs_hard.png)
-
-Per-track heatmap on the hard split. `Reading` is the hardest track for
-every model; `Culture` and `Math` are saturated at the top:
-
-![Per-track heatmap on hard split](charts/track_heatmap.png)
-
-Best variant per family, broken down by track:
-
-![Best-of-family grouped bars across tracks](charts/top_models_tracks.png)
-
-Claude Opus 4.7 thinking-effort sweep. Overall peaks at `+T(low)` and
-then drops because more thinking inflates verbosity, which trips
-`max_words` penalties on the `Instruction` track:
-
-![Opus 4.7 thinking sweep across tracks](charts/opus_thinking.png)
-
-Regenerate any of these with `python3 scripts/build_charts.py`
-(requires `pip install -e ".[viz]"`).
-
-## Combined ranking (mean of public_eval and hard overall)
-
-| Rank | Model | Mode | public_eval | hard | combined |
-|:---:|---|---|:---:|:---:|:---:|
-| 1 | **gpt-5.5** | +thinking (high) | 0.9702 | **0.9197** | **0.9450** |
-| 2 | gpt-5.5 | standard | 0.9622 | 0.9183 | 0.9403 |
-| 3 | gpt-5.5 | +thinking (medium) | 0.9651 | 0.9147 | 0.9399 |
-| 4 | gpt-5 | standard | **0.9659** | 0.8903 | 0.9281 |
-| 5 | gpt-5-mini | standard | 0.9558 | 0.8979 | 0.9269 |
-| 6 | **claude-sonnet-4-6** | standard | 0.9318 | 0.9090 | 0.9204 |
-| 7 | gpt-5 | +thinking (medium) | 0.9479 | 0.8774 | 0.9127 |
-| 8 | claude-opus-4-7 | standard | 0.9296 | 0.8766 | 0.9031 |
-| 9 | claude-opus-4-7 | +thinking (low) | — | 0.8973 | — |
-| 10 | claude-opus-4-7 | +thinking (medium) | — | 0.8910 | — |
-| 11 | gpt-5-nano | standard | 0.9397 | 0.8502 | 0.8950 |
-| 12 | claude-opus-4-7 | +thinking (high) | — | 0.8680 | — |
-| 13 | claude-haiku-4-5 | standard | 0.8434 | 0.8219 | 0.8326 |
-
-All scores are macro-averages across the five tracks in each split. The
-combined column is a plain mean of the two split overall scores; it is not
-weighted by item count. Bootstrap 95% CIs (1000 iterations) overlap heavily
-across the top eight rows — no two adjacent rows are statistically
-distinguishable.
+![Best run of each model, public_eval against hard](charts/public_vs_hard.png)
 
 ## Per-track scores
 
 ### public_eval (29–30 items per track)
 
-| Track | gpt-5.5 | gpt-5.5 +T(h) | gpt-5 | gpt-5-mini | sonnet-4-6 | opus-4-7 | haiku-4-5 |
+<!-- table:tracks-public_eval -->
+| Run | culture | instruction | knowledge | reading | short_qa | overall |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|
+| gpt-5.5 + thinking (high) | **1.000** | **1.000** | **1.000** | 0.920 | 0.966 | **0.977** |
+| gpt-5.5 | **1.000** | **1.000** | **1.000** | 0.913 | 0.966 | 0.976 |
+| claude-opus-5.5 · low | **1.000** | 0.967 | **1.000** | 0.903 | **1.000** | 0.974 |
+| gpt-5 | **1.000** | **1.000** | **1.000** | 0.899 | 0.966 | 0.973 |
+| gpt-5.5 + thinking (medium) | **1.000** | **1.000** | **1.000** | 0.895 | 0.966 | 0.972 |
+| claude-opus-4-7 | **1.000** | 0.967 | 0.967 | **0.950** | 0.966 | 0.970 |
+| gpt-5 + thinking (medium) | **1.000** | **1.000** | **1.000** | 0.875 | 0.966 | 0.968 |
+| claude-sonnet-4-6 | **1.000** | 0.967 | **1.000** | 0.928 | 0.931 | 0.965 |
+| claude-opus-5.5 · high | **1.000** | 0.967 | 0.967 | 0.922 | 0.966 | 0.964 |
+| gpt-5-mini | **1.000** | **1.000** | 0.967 | 0.881 | 0.966 | 0.963 |
+| claude-opus-5.5 · medium | **1.000** | 0.967 | 0.967 | 0.892 | 0.966 | 0.958 |
+| claude-sonnet-5.5 · high | **1.000** | 0.933 | **1.000** | 0.884 | 0.966 | 0.957 |
+| claude-sonnet-5.5 · no thinking | **1.000** | 0.900 | **1.000** | 0.882 | **1.000** | 0.956 |
+| gpt-5-nano | **1.000** | 0.967 | **1.000** | 0.834 | 0.931 | 0.946 |
+| claude-sonnet-5.5 · medium | **1.000** | 0.833 | **1.000** | 0.875 | **1.000** | 0.942 |
+| claude-sonnet-5.5 · low | **1.000** | 0.833 | **1.000** | 0.889 | 0.966 | 0.938 |
+| claude-haiku-4-5 | 0.967 | 0.833 | 0.967 | 0.888 | 0.862 | 0.903 |
+<!-- /table -->
+
+### hard (28–30 items per track)
+
+<!-- table:tracks-hard -->
+| Run | culture | instruction | math | reading | reasoning | overall |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|
+| claude-opus-4-7 + thinking (high) | **1.000** | 0.967 | **1.000** | 0.741 | 0.966 | **0.935** |
+| claude-opus-4-7 + thinking (medium) | **1.000** | 0.933 | 0.966 | 0.757 | 0.966 | 0.924 |
+| gpt-5 | **1.000** | 0.967 | **1.000** | 0.688 | 0.966 | 0.924 |
+| claude-opus-4-7 | **1.000** | 0.967 | 0.966 | 0.753 | 0.931 | 0.923 |
+| gpt-5.5 + thinking (medium) | **1.000** | **1.000** | **1.000** | 0.710 | 0.897 | 0.921 |
+| gpt-5.5 + thinking (high) | **1.000** | **1.000** | **1.000** | 0.702 | 0.897 | 0.920 |
+| gpt-5.5 | **1.000** | **1.000** | **1.000** | 0.695 | 0.897 | 0.918 |
+| claude-opus-4-7 + thinking (low) | **1.000** | 0.867 | 0.966 | **0.789** | 0.966 | 0.917 |
+| gpt-5-mini | 0.964 | 0.967 | 0.966 | 0.695 | 0.966 | 0.911 |
+| claude-opus-5.5 · low | **1.000** | 0.967 | 0.897 | 0.688 | **1.000** | 0.910 |
+| claude-opus-5.5 · medium | **1.000** | 0.933 | 0.897 | 0.703 | **1.000** | 0.907 |
+| claude-sonnet-4-6 | **1.000** | 0.933 | 0.931 | 0.715 | 0.931 | 0.902 |
+| claude-sonnet-5.5 · low | **1.000** | 0.900 | 0.897 | 0.710 | **1.000** | 0.901 |
+| gpt-5 + thinking (medium) | **1.000** | 0.933 | 0.966 | 0.658 | 0.931 | 0.898 |
+| claude-sonnet-5.5 · high | **1.000** | 0.900 | 0.897 | 0.713 | 0.966 | 0.895 |
+| claude-opus-5.5 · high | 0.964 | 0.933 | 0.897 | 0.680 | **1.000** | 0.895 |
+| claude-sonnet-5.5 · medium | **1.000** | 0.933 | 0.897 | 0.709 | 0.931 | 0.894 |
+| claude-sonnet-5.5 · no thinking | **1.000** | 0.933 | 0.828 | 0.721 | 0.966 | 0.890 |
+| gpt-5-nano | 0.964 | 0.933 | 0.966 | 0.629 | 0.793 | 0.857 |
+| claude-haiku-4-5 | 0.964 | 0.733 | 0.931 | 0.686 | 0.828 | 0.829 |
+<!-- /table -->
+
+![Score per track on the hard split](charts/track_heatmap.png)
+
+![Opus 4.7 at four thinking levels on the hard split](charts/opus_thinking.png)
+
+### practical (25 items per track)
+
+<!-- table:tracks-practical -->
+| Run | creative | editing | extraction | numbers | pragmatics | writing | overall |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| knowledge | 1.000 | 1.000 | 1.000 | 0.967 | 1.000 | 0.967 | 0.967 |
-| culture | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 0.967 |
-| short_qa | 0.931 | 0.931 | 0.931 | 0.931 | 0.931 | 0.931 | 0.862 |
-| reading | 0.913 | 0.920 | 0.899 | 0.881 | 0.928 | 0.950 | 0.888 |
-| instruction | 0.967 | 1.000 | 1.000 | 1.000 | 0.800 | 0.800 | 0.533 |
+| claude-opus-5.5 · low | **1.000** | **1.000** | 0.982 | **1.000** | **1.000** | 0.840 | **0.970** |
+| claude-opus-5.5 · medium | 0.960 | 0.960 | 0.982 | **1.000** | **1.000** | 0.880 | 0.964 |
+| claude-opus-5.5 · high | 0.960 | 0.880 | 0.982 | **1.000** | **1.000** | **0.920** | 0.957 |
+| claude-sonnet-5.5 · high | **1.000** | 0.960 | 0.982 | **1.000** | **1.000** | 0.800 | 0.957 |
+| claude-sonnet-5.5 · low | 0.880 | 0.960 | **0.992** | 0.960 | **1.000** | 0.760 | 0.925 |
+| claude-sonnet-5.5 · medium | 0.760 | **1.000** | 0.982 | 0.960 | **1.000** | 0.760 | 0.910 |
+| claude-sonnet-5.5 · no thinking | 0.640 | 0.960 | **0.992** | 0.960 | **1.000** | 0.720 | 0.879 |
+<!-- /table -->
 
-### hard (29–30 items per track)
+### challenge (20 items per track)
 
-| Track | gpt-5.5 +T(h) | gpt-5.5 | gpt-5.5 +T(m) | sonnet-4-6 | gpt-5 | opus-4-7 | opus-4-7 +T(l) | haiku-4-5 |
-|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| hard_culture | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 0.964 |
-| hard_math | 1.000 | 1.000 | 1.000 | 0.931 | 0.931 | 0.966 | 0.966 | 0.931 |
-| hard_reasoning | 0.897 | 0.897 | 0.897 | **0.966** | 0.966 | 0.931 | 0.966 | 0.828 |
-| hard_reading | 0.702 | 0.695 | 0.710 | 0.715 | 0.688 | 0.753 | 0.789 | 0.686 |
-| hard_instruction | 1.000 | 1.000 | 0.967 | 0.933 | 0.867 | 0.733 | 0.767 | 0.700 |
+<!-- table:tracks-challenge -->
+| Run | ambiguity | grounding | multihop | premise | wordplay | overall |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|
+| claude-opus-5.5 · low | **0.700** | **1.000** | **1.000** | **0.950** | **1.000** | **0.930** |
+| claude-opus-5.5 · high | 0.650 | **1.000** | **1.000** | **0.950** | **1.000** | 0.920 |
+| claude-opus-5.5 · medium | **0.700** | **1.000** | 0.950 | **0.950** | **1.000** | 0.920 |
+| claude-sonnet-5.5 · high | 0.550 | **1.000** | 0.850 | 0.900 | 0.950 | 0.850 |
+| claude-sonnet-5.5 · low | 0.500 | **1.000** | 0.900 | 0.900 | 0.800 | 0.820 |
+| claude-sonnet-5.5 · medium | 0.500 | **1.000** | 0.850 | 0.900 | 0.850 | 0.820 |
+| claude-sonnet-5.5 · no thinking | 0.500 | **1.000** | 0.850 | **0.950** | 0.450 | 0.750 |
+<!-- /table -->
+
+Regenerate the charts with `python3 scripts/build_charts.py` (requires
+`pip install -e ".[viz]"`).
 
 ## Key findings
 
-### 1. GPT-5.5 is the strongest model on this benchmark
-All three gpt-5.5 variants — standard, +T(medium), +T(high) — occupy
-the top three combined ranks. The gap between gpt-5.5 and the strongest
-Claude (Sonnet 4.6) is ~2.5 pp; bootstrap 95% CIs still overlap so the
-"win" is not statistically certain, but it is consistent across both
-splits and every thinking level.
+### 1. The top of the table cannot be ordered
+The first seven runs sit within 1.1 pp of each other, which is less than this
+benchmark can resolve. The older splits are close to their ceiling: 71% of the
+`public_eval` items and 57% of the `hard` items are answered fully right by
+every run, so those items cannot separate anything.
 
-### 2. Sonnet 4.6 beats Opus 4.7, even with thinking
-On the hard split Sonnet 4.6 (0.9090) edges out Opus 4.7 with low-effort
-thinking (0.8973) and beats every other Opus configuration. The combined
-delta is 1.7 pp in Sonnet's favour. The dominant driver is once again
-`hard_instruction`: Sonnet 0.933, Opus 0.733 (no thinking) → 0.633
-(thinking high). Opus is more verbose by default and gets more so under
-extra thinking, blowing through `max_words` constraints. Sonnet is
-disciplined enough to obey the limits. On `hard_reasoning` Opus +T(low)
-ties Sonnet at 0.966, so this is squarely about output discipline, not
-raw reasoning skill.
+### 2. The small models do fall behind
+gpt-5-nano is 4.7 pp behind the first row (95% interval 2.2 to 7.3) and
+claude-haiku-4-5 is 8.2 pp behind (5.1 to 11.6). Haiku loses most on following
+instructions (0.833 and 0.733), nano on `hard_reasoning` (0.793) and
+`hard_reading` (0.629).
 
-### 3. Reasoning sometimes hurts, and Opus thinking peaks at "low"
+### 3. More thinking rarely pays off on short Persian answers
+On `hard`, Opus 4.7 scores 0.923 without thinking and 0.917, 0.924, and 0.935 at
+low, medium, and high effort. gpt-5.5 scores 0.947 combined without thinking
+and 0.947 and 0.948 with it. gpt-5 + thinking (medium) is 1.6 pp *below* gpt-5
+(0.4 to 3.0). Sonnet 5.5 is the exception (see phase 1).
 
-We ran four points on the Opus 4.7 thinking-effort curve on the hard
-split:
-
-| Effort | hard | hard_instruction | hard_reading | hard_reasoning |
-|---|:---:|:---:|:---:|:---:|
-| standard (no thinking) | 0.8766 | 0.733 | 0.753 | 0.931 |
-| + thinking low | **0.8973** | 0.767 | **0.789** | **0.966** |
-| + thinking medium | 0.8910 | 0.767 | — | — |
-| + thinking high | 0.8680 | 0.633 | — | — |
-
-Performance peaks at **low** effort and degrades from there. The collapse
-is concentrated in `hard_instruction` (0.767 → 0.633 from low to high):
-more thinking produces longer final answers that blow through `max_words`
-limits. `hard_reasoning` also dips at high effort, suggesting the extra
-thinking lets the model second-guess otherwise-correct answers.
-
-Similar pattern in the GPT family:
-- gpt-5 + thinking medium scores **lower** than gpt-5 standard (0.9127 vs
-  0.9281 combined). The thinking variant over-elaborates on simple Q&A.
-- gpt-5.5 + thinking medium scores only +0.005 over gpt-5.5 standard on
-  `hard` (0.9147 vs 0.9183 — basically a wash).
-- gpt-5.5 + thinking high edges out standard by ~0.005 on combined — well
-  inside the bootstrap CI.
-
-The takeaway: thinking helps on tracks that benefit from re-reading or
-constraint checking (reading at low effort, instruction at low effort
-for Opus). It hurts when it pushes the model to write more than the
-prompt asked for. "More thinking ≠ better" on short-answer Persian.
-
-### 4. The verbosity penalty is real and reproducible
-Opus 4.7 fails `hard_instruction` at 0.733; every constraint check passes
-except `max_words`. The same pattern shows up on Sonnet 4.6 at 0.933 —
-it occasionally violates `max_words` too, just less often. Models that
-produce shorter, more disciplined responses (gpt-5.5, gpt-5-mini) score
-1.000 on `hard_instruction`.
-
-### 5. gpt-5-mini is the value pick
-At 0.9269 combined, gpt-5-mini ranks fifth — ahead of Sonnet 4.6 and Opus
-4.7 — at a fraction of the API cost. For Persian short-answer and MCQ
-workloads it is essentially indistinguishable from the flagships.
-
-### 6. Haiku 4.5 is competitive on factual tracks only
-Haiku scores ≥ 0.95 on `knowledge`, `culture`, and `hard_culture` but
-collapses to 0.533 on `instruction`. Constraint following needs scale.
-
-### 7. The v1.1 review pass moved the leaderboard, not the rankings
-Re-scoring against the post-review dataset lifted every score by roughly
-3 pp, but the relative ordering of the top eight rows is unchanged.
-The largest reshuffle is gpt-5-mini moving ahead of claude-opus-4-7 on
-combined (0.9269 vs 0.9031) — driven by Opus losing 7 pp to gpt-5-mini
-on `hard` because of `hard_instruction` (0.733 vs 1.000). This is the
-verbosity finding amplified by the more lenient post-review scoring.
+### 4. gpt-5-mini is the value pick among the GPT models
+At 0.937 combined it is 1.1 pp behind gpt-5, within noise, at a fraction of the
+cost.
 
 ## Methodology notes
 
@@ -257,13 +333,14 @@ For non-MCQ tracks (`exact` and `f1` scoring) the system instructs:
 The prompt is identical across every model and mode.
 
 ### Scoring
-- MCQ — first label or first matched choice text wins.
-- exact — normalised string equality, with a token-subsequence fallback so
-  that "...بنابراین عدد پنجم ۲۰" still scores against accepted "۲۰".
+- MCQ — first label or first matched choice text wins; two labels score 0.
+- exact — the line that states the final answer must give an accepted answer,
+  so "...بنابراین عدد پنجم ۲۰ است" scores against accepted "۲۰", and a number
+  that appears only in earlier lines of working does not.
 - f1 — best F1 between the prediction and any accepted answer, evaluated
   both on the full candidate and on every sliding window of size |gold|.
 - instruction — strict pass/fail on the constraint dict; partial credit is
-  not given (this is why `max_words` failures are punishing).
+  not given.
 
 ### Cost (approximate)
 
@@ -340,5 +417,7 @@ OpenRouter matrix has not been run yet.
 - The review pass was model-assisted; a strong reviewer (Sonnet 4.6 /
   Haiku 4.5) flagged issues and proposed fixes, and a human applied the
   decisions in bulk. Edge cases were inspected individually but the
-  bulk of the changes are still essentially model-graded. A second
-  human pass would tighten further.
+  bulk of the changes are still essentially model-graded. The three wrong
+  keys and the two broken rewrites listed above come from that step, and
+  the reviewer models are also among the ranked ones. A second human pass
+  is needed.

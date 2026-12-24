@@ -5,7 +5,7 @@
   "backend": "anthropic",
   "task_scores": {
     "practical_creative": {
-      "score": 0.88,
+      "score": 0.96,
       "n": 25
     },
     "practical_editing": {
@@ -29,7 +29,7 @@
       "n": 25
     }
   },
-  "overall_score": 0.9503333333333334,
+  "overall_score": 0.9636666666666667,
   "run_config": {
     "data": [
       "data/persian_eval_v1.practical.jsonl"
@@ -2972,7 +2972,8 @@
           "max_words": true,
           "word_initial": true
         },
-        "constraint_score": 1.0
+        "constraint_score": 1.0,
+        "scored_text": "سارا سحرگاه سیب سرخ سایید."
       },
       "meta": {
         "served_model": "claude-opus-5-5",
@@ -2986,14 +2987,14 @@
       "id": "peval-practical-creative-013",
       "track": "practical_creative",
       "prediction": "بابا برای بچه‌ها بستنی بزرگ برد.",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "min_words": true,
-          "max_words": false,
+          "max_words": true,
           "word_initial": true
         },
-        "constraint_score": 0.6666666666666666
+        "constraint_score": 1.0
       },
       "meta": {
         "served_model": "claude-opus-5-5",
@@ -3241,14 +3242,14 @@
       "id": "peval-practical-creative-025",
       "track": "practical_creative",
       "prediction": "**راننده‌ای در ترافیک همت بازنشسته شد؟**",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "required_keywords": true,
           "max_words": true,
-          "required_suffix": false
+          "required_suffix": true
         },
-        "constraint_score": 0.6666666666666666
+        "constraint_score": 1.0
       },
       "meta": {
         "served_model": "claude-opus-5-5",
@@ -3258,5 +3259,7 @@
         "cost_usd": 0.00255
       }
     }
-  ]
+  ],
+  "scoring_version": 2,
+  "rescored_at": "2026-12-24T00:22:46+00:00"
 }

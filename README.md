@@ -20,47 +20,65 @@ backends for the major API families, OpenRouter, and local Hugging Face models.
 
 ## Headline results
 
+The tables are filled from `results/` by
+[`scripts/build_tables.py`](scripts/build_tables.py). All scores use **scoring
+version 2** (December 2026); what changed and why is in the
+[benchmark report](docs/BENCHMARK_REPORT.md#scoring-version-2).
+
 ### Claude Opus 5.5 and Sonnet 5.5 on all four splits (October 2026)
 
+<!-- table:claude-5.5 -->
 | Setting | practical | challenge | hard | public_eval | mean | cost (USD) |
 |---|:---:|:---:|:---:|:---:|:---:|---:|
-| Opus 5.5 · low | **0.957** | 0.880 | **0.897** | **0.927** | **0.915** | 0.91 |
-| Opus 5.5 · medium | 0.950 | **0.890** | 0.873 | 0.925 | 0.910 | 1.10 |
-| Opus 5.5 · high | 0.944 | 0.870 | 0.888 | 0.924 | 0.906 | 1.17 |
-| Sonnet 5.5 · no thinking | 0.879 | 0.750 | 0.856 | 0.896 | 0.845 | 0.31 |
-| Sonnet 5.5 · low | 0.899 | 0.790 | 0.868 | 0.871 | 0.857 | 0.37 |
-| Sonnet 5.5 · medium | 0.904 | 0.780 | 0.881 | 0.868 | 0.858 | 0.38 |
-| Sonnet 5.5 · high | 0.944 | 0.830 | 0.862 | 0.916 | 0.888 | 0.59 |
+| Opus 5.5 · low | **0.970** | **0.930** | **0.910** | **0.974** | **0.946** | 0.91 |
+| Opus 5.5 · medium | 0.964 | 0.920 | 0.907 | 0.958 | 0.937 | 1.10 |
+| Opus 5.5 · high | 0.957 | 0.920 | 0.895 | 0.964 | 0.934 | 1.17 |
+| Sonnet 5.5 · no thinking | 0.879 | 0.750 | 0.890 | 0.956 | 0.869 | 0.31 |
+| Sonnet 5.5 · low | 0.925 | 0.820 | 0.901 | 0.938 | 0.896 | 0.37 |
+| Sonnet 5.5 · medium | 0.910 | 0.820 | 0.894 | 0.942 | 0.891 | 0.38 |
+| Sonnet 5.5 · high | 0.957 | 0.850 | 0.895 | 0.957 | 0.915 | 0.59 |
+<!-- /table -->
 
 Batch prices for all 544 items; the whole phase cost $4.83. `max` effort is
 planned for phase 2.
 
 ### All models on public_eval and hard
 
+<!-- table:all-models -->
 | Rank | Run | public_eval | hard | combined |
 |:---:|---|:---:|:---:|:---:|
-| 1 | gpt-5.5 + thinking (high) | **0.9702** | **0.9197** | **0.9450** |
-| 2 | gpt-5.5 | 0.9622 | 0.9183 | 0.9403 |
-| 3 | gpt-5.5 + thinking (medium) | 0.9651 | 0.9147 | 0.9399 |
-| 4 | gpt-5 | 0.9659 | 0.8903 | 0.9281 |
-| 5 | gpt-5-mini | 0.9558 | 0.8979 | 0.9269 |
-| 6 | claude-sonnet-4-6 | 0.9318 | 0.9090 | 0.9204 |
-| 7 | gpt-5 + thinking (medium) | 0.9479 | 0.8774 | 0.9127 |
-| 8 | claude-opus-5.5 · low | 0.9269 | 0.8969 | 0.9119 |
-| 9 | claude-opus-5.5 · high | 0.9239 | 0.8881 | 0.9060 |
-| 10 | claude-opus-4-7 | 0.9296 | 0.8766 | 0.9031 |
-| 11 | claude-opus-5.5 · medium | 0.9246 | 0.8730 | 0.8988 |
-| 12 | gpt-5-nano | 0.9397 | 0.8502 | 0.8950 |
-| 13 | claude-sonnet-5.5 · high | 0.9164 | 0.8617 | 0.8890 |
-| 14 | claude-sonnet-5.5 · no thinking | 0.8961 | 0.8562 | 0.8762 |
-| 15 | claude-sonnet-5.5 · medium | 0.8680 | 0.8806 | 0.8743 |
-| 16 | claude-sonnet-5.5 · low | 0.8708 | 0.8680 | 0.8694 |
-| 17 | claude-haiku-4-5 | 0.8434 | 0.8219 | 0.8326 |
+| 1 | gpt-5 | 0.973 | **0.924** | **0.948** |
+| 2 | gpt-5.5 + thinking (high) | **0.977** | 0.920 | 0.948 |
+| 3 | gpt-5.5 | 0.976 | 0.918 | 0.947 |
+| 4 | gpt-5.5 + thinking (medium) | 0.972 | 0.921 | 0.947 |
+| 5 | claude-opus-4-7 | 0.970 | 0.923 | 0.947 |
+| 6 | claude-opus-5.5 · low | 0.974 | 0.910 | 0.942 |
+| 7 | gpt-5-mini | 0.963 | 0.911 | 0.937 |
+| 8 | claude-sonnet-4-6 | 0.965 | 0.902 | 0.934 |
+| 9 | gpt-5 + thinking (medium) | 0.968 | 0.898 | 0.933 |
+| 10 | claude-opus-5.5 · medium | 0.958 | 0.907 | 0.932 |
+| 11 | claude-opus-5.5 · high | 0.964 | 0.895 | 0.929 |
+| 12 | claude-sonnet-5.5 · high | 0.957 | 0.895 | 0.926 |
+| 13 | claude-sonnet-5.5 · no thinking | 0.956 | 0.890 | 0.923 |
+| 14 | claude-sonnet-5.5 · low | 0.938 | 0.901 | 0.920 |
+| 15 | claude-sonnet-5.5 · medium | 0.942 | 0.894 | 0.918 |
+| 16 | gpt-5-nano | 0.946 | 0.857 | 0.902 |
+| 17 | claude-haiku-4-5 | 0.903 | 0.829 | 0.866 |
+<!-- /table -->
 
-Bootstrap 95% CIs are about ±3 pp per split, so neighbouring rows are not
-statistically distinguishable. The v1.1 instruction checks count a ZWNJ
-compound as two words, which costs Claude 5.5 (which writes ZWNJ
-consistently) up to 6–7 pp on public_eval; see the report's Phase 1 section.
+**Read this as groups, not as a ranking.** The 95% intervals are about ±3 pp
+per split, and no two of the first seven rows can be told apart. The benchmark
+does separate gpt-5-nano and claude-haiku-4-5 from all seven. The order is
+also provisional because of two known dataset problems, which the next dataset
+version fixes:
+
+- Three `hard_math` questions were rewritten without updating their answer
+  keys, so the correct answer scores 0. This costs every Claude 5.5 row about
+  1 pp in the combined column.
+- 44 questions were reworded after the Claude 4.x and GPT runs, so those rows
+  answered an earlier text. On the 250 questions that never changed, gpt-5
+  (0.956), claude-opus-5.5 · low (0.954), and gpt-5.5 + thinking (medium)
+  (0.953) lead.
 
 ## Quickstart
 
@@ -69,12 +87,11 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -e ".[dev]"
 
-# Smoke test against the mock backend (no API key, no GPU).
+# Smoke test against the mock backend (no API key, no GPU). Everything goes to
+# demo/, so the published results stay untouched.
 persian-eval run --model smoke --backend mock \
-  --data data/persian_eval_v1.dev.jsonl --output results/smoke.json
-persian-eval validate results/smoke.json
-persian-eval leaderboard build results/*.json \
-  --output leaderboard/leaderboard.json --csv leaderboard/leaderboard.csv
+  --data data/persian_eval_v1.dev.jsonl --output demo/smoke.json
+persian-eval validate demo/smoke.json
 ```
 
 Run the test suite:
@@ -231,7 +248,7 @@ real output tokens per item, which replace the assumed thinking lengths.
 
 ```bash
 persian-eval run        --model <id> --backend <name> --data <jsonl ...> --output <out.json>
-persian-eval rescore    <result.json> --output <rescored.json>
+persian-eval rescore    <result.json ...> --in-place | --output <rescored.json>
 persian-eval validate   <result.json | --dataset <jsonl ...>>
 persian-eval leakage    <jsonl ...>
 persian-eval leaderboard build <result.json ...> --output <out.json> [--csv <out.csv>]
@@ -245,21 +262,24 @@ persian-eval leaderboard build <result.json ...> --output <out.json> [--csv <out
   interrupted run from its checkpoint. With the Anthropic backend, `--batch`
   sends the items as one Message Batch (`--no-wait` submits and exits).
   `--max-items N` runs N items spread evenly over the data, for a pilot.
-- **`rescore`** re-applies the current scoring rules to a previously written
-  result file's saved sample predictions. Use this whenever you tighten an
-  accepted-answer list or fix an item — no model re-run is needed:
+- **`rescore`** re-applies the current scoring rules to the predictions saved in
+  result files. Use it after changing the scorer or an answer key; no model is
+  called. An item whose question changed needs a new run instead, because the
+  saved answer belongs to the old text.
 
   ```bash
-  persian-eval rescore results/claude-opus-4-7.hard.json \
-    --output results/claude-opus-4-7.hard.rescored.json
+  persian-eval rescore results/*.json --in-place
+  bash scripts/build_leaderboard.sh   # leaderboards and the tables in the docs
   ```
 
 - **`validate`** type-checks a result JSON or a dataset JSONL.
 - **`leakage`** flags duplicate prompts across the provided JSONLs.
 - **`leaderboard build`** aggregates result files, sorts by overall score,
   and attaches bootstrap CIs (1000 iterations, 95% by default). Open-weight
-  rows land in `main`; API-backed rows in `reference`. The Hugging Face
-  Space under `spaces/leaderboard/` reads the resulting JSON.
+  rows land in `main`; API-backed rows in `reference`. Results scored with
+  different scoring versions are refused, and mock results are skipped unless
+  you pass `--include-mock`. The Hugging Face Space under
+  `spaces/leaderboard/` reads the resulting JSON.
 
 ## Dataset (v1.1 + practical + challenge)
 
@@ -331,15 +351,20 @@ counts) come from code, and every non-MCQ item carries a
 
 Supported `metadata.scoring` values:
 
-- `mcq` — label or choice-text matching.
-- `exact` — normalised string equality with a contiguous token-subsequence
-  fallback (a correct final answer embedded in a longer rationale still
-  scores 1.0).
+- `mcq` — label or choice-text matching. Naming two options scores 0.
+- `exact` — the line that states the final answer must give an accepted
+  answer, alone or inside a sentence. A number that appears only in earlier
+  lines of working does not count, and neither does «تهران یا اصفهان». Numbers compare
+  as numbers (`۳٫۵۰` = `3.5` ≠ `35`), and spacing is ignored («سی‌وسه‌پل» =
+  «سی و سه پل»).
 - `f1` — token F1, evaluated both on the full candidate and on every
   sliding window of size equal to the gold answer; the maximum wins.
 - `instruction` — strict pass/fail on a constraint dict
   (`required_keywords`, `forbidden`, `min_words`, `max_words`,
   `required_prefix`, `required_suffix`). One violated constraint scores 0.
+  A ZWNJ compound such as «می‌روم» counts as one word, `forbidden` words match
+  as words («حتما» is not in «احتمالی»), and bold or a closing full stop does
+  not break a prefix or suffix.
   The practical split adds `required_any` (groups of alternatives),
   `forbidden_chars` (lipograms), `required_exact`/`forbidden_exact`
   (ZWNJ-sensitive), `starts_with`/`ends_with` (punctuation-tolerant),
@@ -347,8 +372,8 @@ Supported `metadata.scoring` values:
   `distinct_line_endings` (rhyme), `word_initial` (alliteration). The
   challenge split adds `word_final`, `word_palindrome`,
   `letter_palindrome` with `min_letters`, `word_length_step` (rhopalic
-  sentences), and `words_per_line`; these treat a ZWNJ compound such as
-  «می‌روم» as one word.
+  sentences), and `words_per_line`. For the single-sentence ones, a sentence
+  followed by an explanation is judged without the explanation.
 - `json` — the first JSON object in the reply is compared field by field with
   the gold object; the score is the fraction of fields right. Numbers compare
   numerically (`"8,500,000"` = `8500000`), a list of gold values means "any
@@ -371,16 +396,18 @@ The runner applies a uniform short-answer prompt for `exact`/`f1` tracks:
 
 Notes:
 
-- **Verbosity penalty is real**: the `instruction` scorer is strict
-  pass/fail. Verbose models (Opus 4.7 in particular) lose `hard_instruction`
-  by violating `max_words` even when the content is correct. Extended
-  thinking amplifies this — see the Opus thinking sweep in
-  [`docs/BENCHMARK_REPORT.md`](docs/BENCHMARK_REPORT.md).
+- **Scoring version**: every result stores the `scoring_version` it was scored
+  with. Raise `SCORING_VERSION` in [`scoring.py`](persian_eval/scoring.py)
+  when a change can move a published score, then rescore. A test fails while
+  any committed result disagrees with the current scorer and dataset.
+- **Unstated word limits**: 44 `instruction` items enforce a word limit that
+  their question never mentions. They cause two thirds of the `instruction`
+  failures left in `challenge`, mostly in `challenge_ambiguity`, and are the
+  next thing to fix.
 - **Bootstrap CIs**: the leaderboard reports 95% CIs over 1000 resamples
-  per row. At n=30 items per track the CI is roughly ±5–7 pp; most
-  rankings inside the top eight rows are not statistically distinguishable.
+  per row. At n=30 items per track the CI is roughly ±5–7 pp.
 - **Persian text normalisation** unifies ی/ك, ZWNJ usage, NFKC, and
-  Arabic↔Persian digits before scoring.
+  Arabic↔Persian digits, and drops invisible characters, before scoring.
 
 ## Result schema
 
@@ -395,15 +422,18 @@ Notes:
     "short_qa":  {"score": 0.9, "n": 30}
   },
   "overall_score": 0.9063,
+  "scoring_version": 2,
   "run_config": {"...": "..."},
   "timestamp": "2026-05-14T...",
+  "rescored_at": "2026-12-24T...",
   "usage": {"calls": 150, "prompt_tokens": 41250, "completion_tokens": 9120, "cost_usd": 0.43, "providers": {"Anthropic": 150}},
   "samples": [{"id": "...", "track": "...", "prediction": "...", "score": 1.0, "details": {...}, "meta": {"cost_usd": 0.0029, "provider": "Anthropic"}}]
 }
 ```
 
 `usage` and per-sample `meta` appear only for backends that report them
-(`openrouter` and `anthropic`).
+(`openrouter` and `anthropic`). `timestamp` is when the model ran;
+`rescored_at` appears once the scores have been recomputed.
 
 Sample-level predictions are included by default and are what makes
 `persian-eval rescore` possible. Use `--no-samples` only when running the
@@ -437,7 +467,8 @@ Running the full Claude + GPT matrix used in this report came in under $25.
   commit). Pre-v1.1 results live in [`results/legacy/`](results/legacy) and
   are skipped by the leaderboard builder.
 - [`scripts/`](scripts) — model launch scripts (`run_*.sh`), the dataset
-  validator, and `build_leaderboard.sh`.
+  validator, `run_demo.sh`, and `build_leaderboard.sh`, which rebuilds the
+  leaderboards and the tables in the docs.
 - [`tests/`](tests) — unittest-style tests run through pytest.
 - [`configs/baselines.yml`](configs/baselines.yml) — suggested baseline matrix.
 - [`configs/openrouter_models.json`](configs/openrouter_models.json) and

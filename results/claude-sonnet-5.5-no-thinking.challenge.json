@@ -618,7 +618,7 @@
         ],
         "normalized_prediction": "مهسا 13 کتاب",
         "scored_candidate": "مهسا (۱۳ کتاب)",
-        "match_kind": "subsequence"
+        "match_kind": "spacing"
       },
       "meta": {
         "served_model": "claude-sonnet-5-5",
@@ -1686,7 +1686,7 @@
         ],
         "normalized_prediction": "جاری هم چنین گاهی همجاری",
         "scored_candidate": "«جاری» (هم‌چنین گاهی «همجاری»)",
-        "match_kind": "subsequence"
+        "match_kind": "spacing"
       },
       "meta": {
         "served_model": "claude-sonnet-5-5",
@@ -2105,10 +2105,10 @@
       "details": {
         "checks": {
           "min_words": true,
-          "max_words": false,
+          "max_words": true,
           "word_final": false
         },
-        "constraint_score": 0.3333333333333333
+        "constraint_score": 0.6666666666666666
       },
       "meta": {
         "served_model": "claude-sonnet-5-5",
@@ -2159,5 +2159,7 @@
         "cost_usd": 0.000895
       }
     }
-  ]
+  ],
+  "scoring_version": 2,
+  "rescored_at": "2026-12-24T00:22:47+00:00"
 }

@@ -21,11 +21,11 @@
       "n": 20
     },
     "challenge_wordplay": {
-      "score": 0.85,
+      "score": 0.95,
       "n": 20
     }
   },
-  "overall_score": 0.8299999999999998,
+  "overall_score": 0.85,
   "run_config": {
     "data": [
       "data/persian_eval_v1.challenge.jsonl"
@@ -788,7 +788,7 @@
         ],
         "normalized_prediction": "افتتاح شعبه ی تبریز به جلسه ی بعد موکول شد",
         "scored_candidate": "افتتاح شعبه‌ی تبریز (به جلسه‌ی بعد موکول شد).",
-        "match_kind": "subsequence"
+        "match_kind": "spacing"
       },
       "meta": {
         "served_model": "claude-sonnet-5-5",
@@ -1460,7 +1460,7 @@
         ],
         "normalized_prediction": "کمال الملک محمد غفاری",
         "scored_candidate": "کمال‌الملک (محمد غفاری)",
-        "match_kind": "subsequence"
+        "match_kind": "spacing"
       },
       "meta": {
         "served_model": "claude-sonnet-5-5",
@@ -1522,7 +1522,7 @@
         ],
         "normalized_prediction": "مازندران نیما یوشیج زاده روستای یوش در نور",
         "scored_candidate": "مازندران (نیما یوشیج، زادهٔ روستای یوش در نور)",
-        "match_kind": "subsequence"
+        "match_kind": "spacing"
       },
       "meta": {
         "served_model": "claude-sonnet-5-5",
@@ -1686,7 +1686,7 @@
         ],
         "normalized_prediction": "جاری همسر برادر شوهر را جاری می نامند",
         "scored_candidate": "جاری (همسرِ برادرِ شوهر را «جاری» می‌نامند)",
-        "match_kind": "subsequence"
+        "match_kind": "spacing"
       },
       "meta": {
         "served_model": "claude-sonnet-5-5",
@@ -1707,7 +1707,7 @@
         ],
         "normalized_prediction": "باجناق هم باجناق",
         "scored_candidate": "باجناق (هم‌باجناق)",
-        "match_kind": "subsequence"
+        "match_kind": "spacing"
       },
       "meta": {
         "served_model": "claude-sonnet-5-5",
@@ -1743,14 +1743,15 @@
       "id": "peval-challenge-wordplay-001",
       "track": "challenge_wordplay",
       "prediction": "**«زندگی زیباست، آری، زیباست زندگی»**\n\nاین جمله پنج کلمه دارد: زندگی – زیباست – آری – زیباست – زندگی. از آخر به اول هم همین ترتیب را دارد.",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "forbidden": true,
           "min_words": true,
-          "word_palindrome": false
+          "word_palindrome": true
         },
-        "constraint_score": 0.6666666666666666
+        "constraint_score": 1.0,
+        "scored_text": "زندگی زیباست، آری، زیباست زندگی"
       },
       "meta": {
         "served_model": "claude-sonnet-5-5",
@@ -1770,7 +1771,8 @@
           "letter_palindrome": false,
           "min_letters": true
         },
-        "constraint_score": 0.5
+        "constraint_score": 0.5,
+        "scored_text": "ما در رد ما"
       },
       "meta": {
         "served_model": "claude-sonnet-5-5",
@@ -1784,13 +1786,14 @@
       "id": "peval-challenge-wordplay-003",
       "track": "challenge_wordplay",
       "prediction": "**«با همه مردم دوستی می‌کنیم»**\n\nتعداد حروف هر کلمه:\n- با: ۲\n- همه: ۳\n- مردم: ۴\n- دوستی: ۵\n- می‌کنیم: ۶ (م، ی، ک، ن، ی، م)",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "min_words": true,
-          "word_length_step": false
+          "word_length_step": true
         },
-        "constraint_score": 0.5
+        "constraint_score": 1.0,
+        "scored_text": "با همه مردم دوستی می‌کنیم"
       },
       "meta": {
         "served_model": "claude-sonnet-5-5",
@@ -2108,7 +2111,8 @@
           "max_words": true,
           "word_final": true
         },
-        "constraint_score": 1.0
+        "constraint_score": 1.0,
+        "scored_text": "باغبان مهربان نگهبان بوستان"
       },
       "meta": {
         "served_model": "claude-sonnet-5-5",
@@ -2159,5 +2163,7 @@
         "cost_usd": 0.000966
       }
     }
-  ]
+  ],
+  "scoring_version": 2,
+  "rescored_at": "2026-12-24T00:22:46+00:00"
 }

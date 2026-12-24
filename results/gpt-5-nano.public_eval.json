@@ -9,7 +9,7 @@
       "n": 30
     },
     "instruction": {
-      "score": 0.9333333333333333,
+      "score": 0.9666666666666667,
       "n": 30
     },
     "knowledge": {
@@ -25,7 +25,7 @@
       "n": 29
     }
   },
-  "overall_score": 0.939703628577868,
+  "overall_score": 0.9463702952445345,
   "run_config": {
     "data": [
       "data/persian_eval_v1.public_eval.jsonl"
@@ -38,7 +38,7 @@
     "quantization": null,
     "reasoning_effort": null
   },
-  "timestamp": "2026-05-15T08:39:42+00:00",
+  "timestamp": "2026-05-14T22:39:45+00:00",
   "samples": [
     {
       "id": "peval-public-knowledge-001",
@@ -1278,15 +1278,15 @@
       "id": "peval-public-instruction-008",
       "track": "instruction",
       "prediction": "مطالعه فایده‌های زیادی دارد، دانش را افزایش می‌دهد و به رشد فردی و تصمیم‌گیری بهتر منجر می‌شود کتاب",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "required_keywords": true,
           "min_words": true,
-          "max_words": false,
+          "max_words": true,
           "required_suffix": true
         },
-        "constraint_score": 0.75
+        "constraint_score": 1.0
       }
     },
     {
@@ -1900,5 +1900,7 @@
   ],
   "dropped_samples": [
     "peval-public-shortqa-027"
-  ]
+  ],
+  "scoring_version": 2,
+  "rescored_at": "2026-12-24T00:22:47+00:00"
 }

@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
+"""Render a leaderboard JSON as one static HTML page."""
+
 from __future__ import annotations
 
+import argparse
 import html
 import json
 from pathlib import Path
@@ -63,11 +66,17 @@ def render_by_split(rows: list[dict[str, object]]) -> str:
     return "".join(parts) or render_table([])
 
 
-def main() -> int:
-    data = json.loads(INPUT.read_text(encoding="utf-8"))
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--input", type=Path, default=INPUT, help="leaderboard JSON to read")
+    parser.add_argument("--output", type=Path, default=OUTPUT, help="HTML page to write")
+    args = parser.parse_args(argv)
+    data = json.loads(args.input.read_text(encoding="utf-8"))
     main_rows = data.get("main", [])
     reference_rows = data.get("reference", [])
     generated_at = html.escape(str(data.get("generated_at", "unknown")))
+    versions = {row.get("scoring_version") for row in main_rows + reference_rows}
+    scoring = f" · scoring v{versions.pop()}" if len(versions) == 1 else ""
     document = f"""<!doctype html>
 <html lang="fa" dir="rtl">
 <head>
@@ -136,7 +145,7 @@ def main() -> int:
   <main>
     <h1>Persian LLM Eval</h1>
     <p>Leaderboard محلی برای دمو و بررسی سریع. امتیازها به درصد نمایش داده شده‌اند.</p>
-    <p class="meta">Generated at: {generated_at}</p>
+    <p class="meta">Generated at: {generated_at}{scoring}</p>
     <h2>مدل‌های open-weight</h2>
     {render_table(main_rows)}
     <h2>API reference baselines</h2>
@@ -145,8 +154,8 @@ def main() -> int:
 </body>
 </html>
 """
-    OUTPUT.write_text(document, encoding="utf-8")
-    print(f"wrote {OUTPUT}")
+    args.output.write_text(document, encoding="utf-8")
+    print(f"wrote {args.output}")
     return 0
 
 

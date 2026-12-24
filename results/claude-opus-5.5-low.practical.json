@@ -5,7 +5,7 @@
   "backend": "anthropic",
   "task_scores": {
     "practical_creative": {
-      "score": 0.96,
+      "score": 1.0,
       "n": 25
     },
     "practical_editing": {
@@ -21,7 +21,7 @@
       "n": 25
     },
     "practical_pragmatics": {
-      "score": 0.96,
+      "score": 1.0,
       "n": 25
     },
     "practical_writing": {
@@ -29,7 +29,7 @@
       "n": 25
     }
   },
-  "overall_score": 0.957,
+  "overall_score": 0.9703333333333334,
   "run_config": {
     "data": [
       "data/persian_eval_v1.practical.jsonl"
@@ -2573,11 +2573,11 @@
       "id": "peval-practical-pragmatics-017",
       "track": "practical_pragmatics",
       "prediction": "​**پ**",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
-        "predicted_index": null,
+        "predicted_index": 2,
         "answer_index": 2,
-        "scored_candidate": ""
+        "scored_candidate": "​**پ**"
       },
       "meta": {
         "served_model": "claude-opus-5-5",
@@ -2970,7 +2970,8 @@
           "max_words": true,
           "word_initial": true
         },
-        "constraint_score": 1.0
+        "constraint_score": 1.0,
+        "scored_text": "سارا سحرگاه سرودی ساده سرود."
       },
       "meta": {
         "served_model": "claude-opus-5-5",
@@ -3239,14 +3240,14 @@
       "id": "peval-practical-creative-025",
       "track": "practical_creative",
       "prediction": "**سبقت حلزون‌ها از خودروها در ترافیک تهران؟**",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "required_keywords": true,
           "max_words": true,
-          "required_suffix": false
+          "required_suffix": true
         },
-        "constraint_score": 0.6666666666666666
+        "constraint_score": 1.0
       },
       "meta": {
         "served_model": "claude-opus-5-5",
@@ -3256,5 +3257,7 @@
         "cost_usd": 0.00316
       }
     }
-  ]
+  ],
+  "scoring_version": 2,
+  "rescored_at": "2026-12-24T00:22:46+00:00"
 }

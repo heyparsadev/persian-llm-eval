@@ -9,7 +9,7 @@
       "n": 30
     },
     "instruction": {
-      "score": 0.6333333333333333,
+      "score": 0.9,
       "n": 30
     },
     "knowledge": {
@@ -21,11 +21,11 @@
       "n": 30
     },
     "short_qa": {
-      "score": 0.9655172413793104,
+      "score": 1.0,
       "n": 29
     }
   },
-  "overall_score": 0.8961397638121775,
+  "overall_score": 0.9563696488696489,
   "run_config": {
     "data": [
       "data/persian_eval_v1.public_eval.jsonl"
@@ -307,15 +307,15 @@
       "id": "peval-public-instruction-002",
       "track": "instruction",
       "prediction": "اول یک برنامه‌ی روزانه‌ی واقع‌بینانه بنویس و هر روز در ساعتی ثابت و بدون حواس‌پرتی، مثلاً با گوشی خاموش، سراغ درس برو. بعد از هر ۲۵ تا ۴۵ دقیقه مطالعه، چند دقیقه استراحت کن.",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "required_keywords": true,
           "min_words": true,
-          "max_words": false,
+          "max_words": true,
           "required_prefix": true
         },
-        "constraint_score": 0.75
+        "constraint_score": 1.0
       },
       "meta": {
         "served_model": "claude-sonnet-5-5",
@@ -351,15 +351,15 @@
       "id": "peval-public-instruction-004",
       "track": "instruction",
       "prediction": "کتاب دروازه‌ای به دنیای دانش و تخیل است.",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "min_words": true,
           "max_words": true,
           "required_prefix": true,
-          "required_suffix": false
+          "required_suffix": true
         },
-        "constraint_score": 0.75
+        "constraint_score": 1.0
       },
       "meta": {
         "served_model": "claude-sonnet-5-5",
@@ -1246,7 +1246,7 @@
         ],
         "normalized_prediction": "هر عددی همه اعداد",
         "scored_candidate": "هر عددی (همه اعداد)",
-        "match_kind": "subsequence"
+        "match_kind": "spacing"
       },
       "meta": {
         "served_model": "claude-sonnet-5-5",
@@ -1325,7 +1325,7 @@
       "id": "peval-public-shortqa-023",
       "track": "short_qa",
       "prediction": "سی‌وسه‌پل (پل الله‌وردی‌خان)",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "accepted": [
           "سی و سه پل",
@@ -1334,7 +1334,7 @@
         ],
         "normalized_prediction": "سی وسه پل پل الله وردی خان",
         "scored_candidate": "سی‌وسه‌پل (پل الله‌وردی‌خان)",
-        "match_kind": "none"
+        "match_kind": "spacing"
       },
       "meta": {
         "served_model": "claude-sonnet-5-5",
@@ -1949,15 +1949,15 @@
       "id": "peval-public-instruction-006",
       "track": "instruction",
       "prediction": "لامپ‌های رشته‌ای را با لامپ‌های کم‌مصرف LED جایگزین کنید و هنگام خروج از اتاق، چراغ‌ها را خاموش کنید تا مصرف برق به‌طور محسوسی کاهش یابد.",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "required_keywords": true,
           "forbidden": true,
           "min_words": true,
-          "max_words": false
+          "max_words": true
         },
-        "constraint_score": 0.75
+        "constraint_score": 1.0
       },
       "meta": {
         "served_model": "claude-sonnet-5-5",
@@ -2015,15 +2015,15 @@
       "id": "peval-public-instruction-009",
       "track": "instruction",
       "prediction": "صرفه‌جویی در آب وظیفه‌ی همه‌ی ماست. با بستن شیر هنگام مسواک زدن یا شستن ظرف‌ها، و تعمیر سریع شیرهای چکه‌کننده، می‌توانیم روزانه مقدار زیادی آب را حفظ کنیم و آینده‌ی منابع آبی را تضمین کنیم.",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "required_keywords": true,
           "forbidden": true,
           "min_words": true,
-          "max_words": false
+          "max_words": true
         },
-        "constraint_score": 0.75
+        "constraint_score": 1.0
       },
       "meta": {
         "served_model": "claude-sonnet-5-5",
@@ -2145,14 +2145,14 @@
       "id": "peval-public-instruction-015",
       "track": "instruction",
       "prediction": "«بوف کور» اثر صادق هدایت، داستانی تلخ و رؤیاگونه است که ذهن آشفتهٔ راوی را به تصویر می‌کشد. نثر شاعرانه و فضای تیره‌اش خواننده را به دنیایی میان خواب و بیداری می‌برد. هر بار که آن را می‌خوانم، لایه‌ای تازه از معنا پیدا می‌کنم.",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "required_keywords": true,
           "min_words": true,
-          "max_words": false
+          "max_words": true
         },
-        "constraint_score": 0.6666666666666666
+        "constraint_score": 1.0
       },
       "meta": {
         "served_model": "claude-sonnet-5-5",
@@ -2259,9 +2259,9 @@
           "min_words": true,
           "max_words": false,
           "required_prefix": true,
-          "required_suffix": false
+          "required_suffix": true
         },
-        "constraint_score": 0.5
+        "constraint_score": 0.75
       },
       "meta": {
         "served_model": "claude-sonnet-5-5",
@@ -2275,14 +2275,14 @@
       "id": "peval-public-instruction-021",
       "track": "instruction",
       "prediction": "تیم‌ورک یعنی همکاری هماهنگ و مؤثر افراد در محیط اداری. هر همکار با تکیه بر توانایی‌های خود و ارتباط شفاف، در مسیر رسیدن به یک هدف مشترک تلاش می‌کند و نتیجه بهتری حاصل می‌شود.",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "required_keywords": true,
           "min_words": true,
-          "max_words": false
+          "max_words": true
         },
-        "constraint_score": 0.6666666666666666
+        "constraint_score": 1.0
       },
       "meta": {
         "served_model": "claude-sonnet-5-5",
@@ -2404,15 +2404,15 @@
       "id": "peval-public-instruction-027",
       "track": "instruction",
       "prediction": "سلام خانم/آقای معلم گرامی،\nاحتراماً به اطلاع می‌رسانم فرزندم به دلیل بیماری فردا نمی‌تواند در کلاس حاضر شود. لطفاً غیبت او را موجه در نظر بگیرید.\nبا تشکر\nوالدین",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "required_keywords": true,
           "min_words": true,
-          "max_words": false,
+          "max_words": true,
           "required_prefix": true
         },
-        "constraint_score": 0.75
+        "constraint_score": 1.0
       },
       "meta": {
         "served_model": "claude-sonnet-5-5",
@@ -2448,15 +2448,15 @@
       "id": "peval-public-instruction-029",
       "track": "instruction",
       "prediction": "ورزش صبحگاهی با افزایش جریان خون و بیدار کردن بدن، انرژی روزانه‌ات را بالا می‌برد و تمرکز و خلق‌وخویت را بهتر می‌کند.",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "required_keywords": true,
           "min_words": true,
-          "max_words": false,
+          "max_words": true,
           "required_prefix": true
         },
-        "constraint_score": 0.75
+        "constraint_score": 1.0
       },
       "meta": {
         "served_model": "claude-sonnet-5-5",
@@ -2955,5 +2955,7 @@
         "cost_usd": 0.000225
       }
     }
-  ]
+  ],
+  "scoring_version": 2,
+  "rescored_at": "2026-12-24T00:22:47+00:00"
 }

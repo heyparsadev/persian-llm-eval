@@ -9,7 +9,7 @@
       "n": 28
     },
     "hard_instruction": {
-      "score": 0.7333333333333333,
+      "score": 0.9,
       "n": 30
     },
     "hard_math": {
@@ -25,7 +25,7 @@
       "n": 29
     }
   },
-  "overall_score": 0.8616666666666667,
+  "overall_score": 0.8949999999999999,
   "run_config": {
     "data": [
       "data/persian_eval_v1.hard.jsonl"
@@ -965,7 +965,7 @@
           "۲ و ۲/۳ ساعت",
           "2 و ۲/۳"
         ],
-        "normalized_prediction": "83 ساعت حدود 267 ساعت یعنی 2 ساعت و 40 دقیقه",
+        "normalized_prediction": "8/3 ساعت حدود 2.67 ساعت یعنی 2 ساعت و 40 دقیقه",
         "scored_candidate": "۸/۳ ساعت (حدود ۲٫۶۷ ساعت، یعنی ۲ ساعت و ۴۰ دقیقه)",
         "match_kind": "subsequence"
       },
@@ -995,7 +995,7 @@
           "57.143",
           "۵۷.۱۴۲۸"
         ],
-        "normalized_prediction": "5714 کیلومتر بر ساعت تقریبا",
+        "normalized_prediction": "57.14 کیلومتر بر ساعت تقریبا",
         "scored_candidate": "۵۷٫۱۴ کیلومتر بر ساعت (تقریباً)",
         "match_kind": "subsequence"
       },
@@ -1040,7 +1040,7 @@
           "۲/۱۵",
           "2/15"
         ],
-        "normalized_prediction": "215",
+        "normalized_prediction": "2/15",
         "scored_candidate": "2/15",
         "match_kind": "exact"
       },
@@ -1258,8 +1258,8 @@
           "۱/۳",
           "1/3"
         ],
-        "normalized_prediction": "مجموع بزرگ تر از 9 یعنی 10 11 یا 12 به ترتیب 3 2 و 1 حالت جمعا 6 حالت از 36 16",
-        "scored_candidate": "مجموع بزرگ‌تر از ۹ یعنی ۱۰، ۱۱ یا ۱۲: به ترتیب ۳، ۲ و ۱ حالت، جمعاً ۶ حالت از ۳۶.\n\n۱/۶",
+        "normalized_prediction": "1/6",
+        "scored_candidate": "۱/۶",
         "match_kind": "none"
       },
       "meta": {
@@ -1308,7 +1308,7 @@
           "3/۸",
           "۳/8"
         ],
-        "normalized_prediction": "38",
+        "normalized_prediction": "3/8",
         "scored_candidate": "۳/۸",
         "match_kind": "exact"
       },
@@ -1333,7 +1333,7 @@
           "۲۱ و یک‌چهارم",
           "بیست‌ویک و یک چهارم"
         ],
-        "normalized_prediction": "2125",
+        "normalized_prediction": "21.25",
         "scored_candidate": "۲۱٫۲۵",
         "match_kind": "exact"
       },
@@ -1382,7 +1382,7 @@
           "۳.۶",
           "3.6"
         ],
-        "normalized_prediction": "36 ساعت 3 ساعت و 36 دقیقه",
+        "normalized_prediction": "3.6 ساعت 3 ساعت و 36 دقیقه",
         "scored_candidate": "۳٫۶ ساعت (۳ ساعت و ۳۶ دقیقه)",
         "match_kind": "subsequence"
       },
@@ -1473,7 +1473,7 @@
           "۴.۸",
           "4.8"
         ],
-        "normalized_prediction": "48 روز",
+        "normalized_prediction": "4.8 روز",
         "scored_candidate": "۴٫۸ روز",
         "match_kind": "subsequence"
       },
@@ -1496,7 +1496,7 @@
           "1/6",
           "یک ششم"
         ],
-        "normalized_prediction": "16",
+        "normalized_prediction": "1/6",
         "scored_candidate": "۱/۶",
         "match_kind": "exact"
       },
@@ -1960,16 +1960,16 @@
       "id": "peval-hard-instruction-006",
       "track": "hard_instruction",
       "prediction": "همکاری در کار تیمی باعث می‌شود اعضا با تکیه بر هدف مشترک، توانایی‌های خود را تکمیل کنند. دریافت بازخورد سازنده از همکاران، یادگیری را سریع‌تر می‌کند، خطاها را کاهش می‌دهد و در نهایت کیفیت نتیجه و انگیزه گروه را بالا می‌برد.",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "required_keywords": true,
           "forbidden": true,
           "min_words": true,
-          "max_words": false,
+          "max_words": true,
           "required_prefix": true
         },
-        "constraint_score": 0.8
+        "constraint_score": 1.0
       },
       "meta": {
         "served_model": "claude-sonnet-5-5",
@@ -2238,16 +2238,16 @@
       "id": "peval-hard-instruction-018",
       "track": "hard_instruction",
       "prediction": "مسابقه عکاسی «لحظه‌های شهر» با هدف کشف نگاه‌های تازه برگزار می‌شود. علاقه‌مندان می‌توانند حداکثر سه عکس رنگی یا سیاه‌وسفید ارسال کنند. داوری آثار بر عهده هیئتی از عکاسان حرفه‌ای است و به نفر اول جایزه نقدی اهدا می‌شود. مهلت ارسال آثار پایان مهر است.",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "required_keywords": true,
           "forbidden": true,
           "min_words": true,
-          "max_words": false,
+          "max_words": true,
           "required_prefix": true
         },
-        "constraint_score": 0.8
+        "constraint_score": 1.0
       },
       "meta": {
         "served_model": "claude-sonnet-5-5",
@@ -2307,16 +2307,16 @@
       "id": "peval-hard-instruction-021",
       "track": "hard_instruction",
       "prediction": "پشتیبان‌گیری منظم از داده‌ها مانع از دست رفتن اطلاعات مهم در برابر خرابی دیسک، حملات باج‌افزاری یا اشتباه کاربر می‌شود. با داشتن نسخه‌های به‌روز، بازیابی سریع فایل‌ها ممکن است و کسب‌وکار یا کاربر بدون توقف طولانی کارش را ادامه می‌دهد.",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "required_keywords": true,
           "forbidden": true,
           "min_words": true,
-          "max_words": false,
+          "max_words": true,
           "required_prefix": true
         },
-        "constraint_score": 0.8
+        "constraint_score": 1.0
       },
       "meta": {
         "served_model": "claude-sonnet-5-5",
@@ -2421,16 +2421,16 @@
       "id": "peval-hard-instruction-026",
       "track": "hard_instruction",
       "prediction": "**هشدار:** ارسال اطلاعات حساس مانند رمز عبور، شماره کارت بانکی یا مدارک هویتی از طریق ایمیل ساده خطرناک است و ممکن است افشا شود. در صورت ضرورت، حتماً از رمزنگاری استفاده کنید یا از کانال امن‌تری بهره ببرید.",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "required_keywords": true,
           "forbidden": true,
           "min_words": true,
           "max_words": true,
-          "required_prefix": false
+          "required_prefix": true
         },
-        "constraint_score": 0.8
+        "constraint_score": 1.0
       },
       "meta": {
         "served_model": "claude-sonnet-5-5",
@@ -2444,16 +2444,16 @@
       "id": "peval-hard-instruction-027",
       "track": "hard_instruction",
       "prediction": "معرفی می‌کنیم: «پیک‌یار»، راه‌حل هوشمند برای مدیریت ارسال مرسوله‌ها. این اپلیکیشن با تمرکز بر تجربه کاربر، زمان تحویل را کاهش می‌دهد و مسیر بسته‌ها را لحظه‌به‌لحظه نشان می‌دهد. امروز آن را امتحان کنید.",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "required_keywords": true,
           "forbidden": true,
           "min_words": true,
-          "max_words": false,
+          "max_words": true,
           "required_prefix": true
         },
-        "constraint_score": 0.8
+        "constraint_score": 1.0
       },
       "meta": {
         "served_model": "claude-sonnet-5-5",
@@ -2964,5 +2964,7 @@
         "cost_usd": 0.000265
       }
     }
-  ]
+  ],
+  "scoring_version": 2,
+  "rescored_at": "2026-12-24T00:22:46+00:00"
 }

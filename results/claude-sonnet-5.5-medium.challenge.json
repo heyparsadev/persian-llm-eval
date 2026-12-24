@@ -21,11 +21,11 @@
       "n": 20
     },
     "challenge_wordplay": {
-      "score": 0.65,
+      "score": 0.85,
       "n": 20
     }
   },
-  "overall_score": 0.78,
+  "overall_score": 0.82,
   "run_config": {
     "data": [
       "data/persian_eval_v1.challenge.jsonl"
@@ -616,7 +616,7 @@
         "accepted": [
           "مهسا"
         ],
-        "normalized_prediction": "مهسا 9413 کتاب خواند که از سارا 12 بیشتر است پس جایزه ی اول به مهسا رسید",
+        "normalized_prediction": "مهسا 9 4 13 کتاب خواند که از سارا 12 بیشتر است پس جایزه ی اول به مهسا رسید",
         "scored_candidate": "مهسا ۹+۴=۱۳ کتاب خواند که از سارا (۱۲) بیشتر است، پس جایزه‌ی اول به مهسا رسید.",
         "match_kind": "subsequence"
       },
@@ -1743,14 +1743,15 @@
       "id": "peval-challenge-wordplay-001",
       "track": "challenge_wordplay",
       "prediction": "**«آمد باران و باران آمد»**\n\nکلمه‌ها از اول: آمد ‹ باران ‹ و ‹ باران ‹ آمد  \nاز آخر: آمد ‹ باران ‹ و ‹ باران ‹ آمد\n\nهر دو ترتیب یکسان است و جمله ۵ کلمه دارد.",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "forbidden": true,
           "min_words": true,
-          "word_palindrome": false
+          "word_palindrome": true
         },
-        "constraint_score": 0.6666666666666666
+        "constraint_score": 1.0,
+        "scored_text": "آمد باران و باران آمد"
       },
       "meta": {
         "served_model": "claude-sonnet-5-5",
@@ -1764,13 +1765,14 @@
       "id": "peval-challenge-wordplay-002",
       "track": "challenge_wordplay",
       "prediction": "**«نخل مار رام لخن»**\n\nحروف بدون فاصله: نخلمارراملخن (۱۲ حرف)\n\nاز آخر به اول هم دقیقاً همین‌طور خوانده می‌شود: نخلمارراملخن ✔️",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
-          "letter_palindrome": false,
+          "letter_palindrome": true,
           "min_letters": true
         },
-        "constraint_score": 0.5
+        "constraint_score": 1.0,
+        "scored_text": "نخل مار رام لخن"
       },
       "meta": {
         "served_model": "claude-sonnet-5-5",
@@ -1784,13 +1786,14 @@
       "id": "peval-challenge-wordplay-003",
       "track": "challenge_wordplay",
       "prediction": "**او دید کودک خندان مهربان.**\n\nشمار حرف‌ها:\n- او ← ۲\n- دید ← ۳\n- کودک ← ۴\n- خندان ← ۵\n- مهربان ← ۶",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "min_words": true,
-          "word_length_step": false
+          "word_length_step": true
         },
-        "constraint_score": 0.5
+        "constraint_score": 1.0,
+        "scored_text": "او دید کودک خندان مهربان."
       },
       "meta": {
         "served_model": "claude-sonnet-5-5",
@@ -2101,14 +2104,15 @@
       "id": "peval-challenge-wordplay-018",
       "track": "challenge_wordplay",
       "prediction": "«آسمان بیکران، جهان درخشان»\n\nبررسی: آسمان، بیکران، جهان، درخشان؛ چهار کلمه، همگی به «ان» ختم می‌شوند و نیم‌فاصله ندارند.",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "min_words": true,
-          "max_words": false,
-          "word_final": false
+          "max_words": true,
+          "word_final": true
         },
-        "constraint_score": 0.3333333333333333
+        "constraint_score": 1.0,
+        "scored_text": "آسمان بیکران، جهان درخشان"
       },
       "meta": {
         "served_model": "claude-sonnet-5-5",
@@ -2159,5 +2163,7 @@
         "cost_usd": 0.000906
       }
     }
-  ]
+  ],
+  "scoring_version": 2,
+  "rescored_at": "2026-12-24T00:22:46+00:00"
 }

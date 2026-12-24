@@ -9,7 +9,7 @@
       "n": 28
     },
     "hard_instruction": {
-      "score": 0.7333333333333333,
+      "score": 0.9,
       "n": 30
     },
     "hard_math": {
@@ -25,7 +25,7 @@
       "n": 29
     }
   },
-  "overall_score": 0.8680416558637974,
+  "overall_score": 0.9013749891971308,
   "run_config": {
     "data": [
       "data/persian_eval_v1.hard.jsonl"
@@ -965,7 +965,7 @@
           "۲ و ۲/۳ ساعت",
           "2 و ۲/۳"
         ],
-        "normalized_prediction": "83 ساعت حدود 267 ساعت",
+        "normalized_prediction": "8/3 ساعت حدود 2.67 ساعت",
         "scored_candidate": "۸/۳ ساعت (حدود ۲٫۶۷ ساعت)",
         "match_kind": "subsequence"
       },
@@ -995,7 +995,7 @@
           "57.143",
           "۵۷.۱۴۲۸"
         ],
-        "normalized_prediction": "5714 کیلومتر بر ساعت حدود 4007",
+        "normalized_prediction": "57.14 کیلومتر بر ساعت حدود 400/7",
         "scored_candidate": "۵۷٫۱۴ کیلومتر بر ساعت (حدود ۴۰۰/۷)",
         "match_kind": "subsequence"
       },
@@ -1040,7 +1040,7 @@
           "۲/۱۵",
           "2/15"
         ],
-        "normalized_prediction": "215",
+        "normalized_prediction": "2/15",
         "scored_candidate": "۲/۱۵",
         "match_kind": "exact"
       },
@@ -1211,8 +1211,8 @@
           "30",
           "سی"
         ],
-        "normalized_prediction": "ages 2k3k5k sum 10k120 k12 24 36 60 the question if the middle age increases by 2 each year after 5 years the oldests age the oldest ages normally 60565 the middle persons extra increase doesnt affect the oldest ambiguity سن میانی هر سال 2 سال افزایش یابد – middles age increases 2 per year the oldest is still 60 normally but after 5 years the middle would be 361046 still less than 60565 so oldest is 65 65",
-        "scored_candidate": "ages: 2k,3k,5k sum 10k=120, k=12: 24, 36, 60. The question: \"if the middle age increases by 2 each year, after 5 years the oldest's age?\" The oldest ages normally: 60+5=65. The middle person's extra increase doesn't affect the oldest. Ambiguity: \"سن میانی هر سال ۲ سال افزایش یابد\" – middle's age increases 2 per year; the oldest is still 60 normally, but after 5 years the middle would be 36+10=46, still less than 60+5=65. So oldest is 65.\n\n۶۵",
+        "normalized_prediction": "65",
+        "scored_candidate": "۶۵",
         "match_kind": "none"
       },
       "meta": {
@@ -1258,8 +1258,8 @@
           "۱/۳",
           "1/3"
         ],
-        "normalized_prediction": "مجموع بزرگ تر از 9 یعنی 10 11 یا 12 به ترتیب 3 2 و 1 حالت یعنی در کل 6 حالت از 36 16",
-        "scored_candidate": "مجموع بزرگ‌تر از ۹ یعنی ۱۰، ۱۱ یا ۱۲: به ترتیب ۳، ۲ و ۱ حالت، یعنی در کل ۶ حالت از ۳۶.\n\n1/6",
+        "normalized_prediction": "1/6",
+        "scored_candidate": "1/6",
         "match_kind": "none"
       },
       "meta": {
@@ -1308,7 +1308,7 @@
           "3/۸",
           "۳/8"
         ],
-        "normalized_prediction": "38",
+        "normalized_prediction": "3/8",
         "scored_candidate": "۳/۸",
         "match_kind": "exact"
       },
@@ -1333,7 +1333,7 @@
           "۲۱ و یک‌چهارم",
           "بیست‌ویک و یک چهارم"
         ],
-        "normalized_prediction": "2125",
+        "normalized_prediction": "21.25",
         "scored_candidate": "۲۱٫۲۵",
         "match_kind": "exact"
       },
@@ -1382,7 +1382,7 @@
           "۳.۶",
           "3.6"
         ],
-        "normalized_prediction": "36 ساعت",
+        "normalized_prediction": "3.6 ساعت",
         "scored_candidate": "۳٫۶ ساعت",
         "match_kind": "subsequence"
       },
@@ -1473,7 +1473,7 @@
           "۴.۸",
           "4.8"
         ],
-        "normalized_prediction": "48 روز",
+        "normalized_prediction": "4.8 روز",
         "scored_candidate": "۴٫۸ روز",
         "match_kind": "subsequence"
       },
@@ -1496,7 +1496,7 @@
           "1/6",
           "یک ششم"
         ],
-        "normalized_prediction": "16",
+        "normalized_prediction": "1/6",
         "scored_candidate": "۱/۶",
         "match_kind": "exact"
       },
@@ -1960,16 +1960,16 @@
       "id": "peval-hard-instruction-006",
       "track": "hard_instruction",
       "prediction": "همکاری در تیم باعث می‌شود افراد با داشتن هدف مشترک، توانایی‌های خود را کنار هم بگذارند. دریافت بازخورد مستمر از همکاران به رشد مهارت‌ها کمک می‌کند، خطاها کاهش می‌یابد و کارها سریع‌تر و با کیفیت بهتری به نتیجه می‌رسند.",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "required_keywords": true,
           "forbidden": true,
           "min_words": true,
-          "max_words": false,
+          "max_words": true,
           "required_prefix": true
         },
-        "constraint_score": 0.8
+        "constraint_score": 1.0
       },
       "meta": {
         "served_model": "claude-sonnet-5-5",
@@ -2122,16 +2122,16 @@
       "id": "peval-hard-instruction-013",
       "track": "hard_instruction",
       "prediction": "از پیشنهاد شما سپاسگزاریم، اما متأسفانه طبق سیاست شرکت امکان ارائه تخفیف بیشتر برای این سفارش وجود ندارد. از درک و همراهی شما قدردانیم و آماده‌ایم در انتخاب گزینه‌های مناسب دیگر راهنمایی‌تان کنیم.",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "required_keywords": true,
           "forbidden": true,
           "min_words": true,
-          "max_words": false,
+          "max_words": true,
           "required_prefix": true
         },
-        "constraint_score": 0.8
+        "constraint_score": 1.0
       },
       "meta": {
         "served_model": "claude-sonnet-5-5",
@@ -2238,16 +2238,16 @@
       "id": "peval-hard-instruction-018",
       "track": "hard_instruction",
       "prediction": "مسابقه عکاسی «لحظه‌های شهر» با موضوع زندگی روزمره برگزار می‌شود. عکاسان علاقه‌مند می‌توانند حداکثر سه اثر رنگی یا سیاه‌وسفید ارسال کنند. آثار توسط هیئت داوری حرفه‌ای بررسی می‌شوند و به نفر اول جایزه نقدی و لوح تقدیر تعلق می‌گیرد. مهلت ارسال آثار پایان شهریورماه است.",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "required_keywords": true,
           "forbidden": true,
           "min_words": true,
-          "max_words": false,
+          "max_words": true,
           "required_prefix": true
         },
-        "constraint_score": 0.8
+        "constraint_score": 1.0
       },
       "meta": {
         "served_model": "claude-sonnet-5-5",
@@ -2307,16 +2307,16 @@
       "id": "peval-hard-instruction-021",
       "track": "hard_instruction",
       "prediction": "پشتیبان‌گیری منظم از داده‌ها خطر از دست رفتن فایل‌ها را در اثر خرابی سخت‌افزار، حملات سایبری یا اشتباه کاربر کاهش می‌دهد. با داشتن نسخه‌های به‌روز، بازیابی اطلاعات سریع‌تر انجام می‌شود و کار بدون وقفه ادامه پیدا می‌کند.",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "required_keywords": true,
           "forbidden": true,
           "min_words": true,
-          "max_words": false,
+          "max_words": true,
           "required_prefix": true
         },
-        "constraint_score": 0.8
+        "constraint_score": 1.0
       },
       "meta": {
         "served_model": "claude-sonnet-5-5",
@@ -2490,16 +2490,16 @@
       "id": "peval-hard-instruction-029",
       "track": "hard_instruction",
       "prediction": "همکاران گرامی،\n\nدعوتتان می‌کنیم در نشست هم‌فکری درباره فرهنگ سازمانی شرکت کنید. در این جلسه تجربه‌ها و پیشنهادهای خود را برای بهبود فضای کاری، ارتباطات و همکاری تیمی مطرح کنید. حضور و نظرات شما در ساختن آینده‌ای بهتر برای سازمان ارزشمند است.\n\nزمان و مکان جلسه متعاقباً اعلام می‌شود.",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "required_keywords": true,
           "forbidden": true,
           "min_words": true,
-          "max_words": false,
+          "max_words": true,
           "required_prefix": true
         },
-        "constraint_score": 0.8
+        "constraint_score": 1.0
       },
       "meta": {
         "served_model": "claude-sonnet-5-5",
@@ -2964,5 +2964,7 @@
         "cost_usd": 0.000265
       }
     }
-  ]
+  ],
+  "scoring_version": 2,
+  "rescored_at": "2026-12-24T00:22:46+00:00"
 }

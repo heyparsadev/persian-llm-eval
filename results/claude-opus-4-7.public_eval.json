@@ -9,7 +9,7 @@
       "n": 30
     },
     "instruction": {
-      "score": 0.8,
+      "score": 0.9666666666666667,
       "n": 30
     },
     "knowledge": {
@@ -21,11 +21,11 @@
       "n": 30
     },
     "short_qa": {
-      "score": 0.9310344827586207,
+      "score": 0.9655172413793104,
       "n": 29
     }
   },
-  "overall_score": 0.9295985974434251,
+  "overall_score": 0.9698284825008964,
   "run_config": {
     "data": [
       "data/persian_eval_v1.public_eval.jsonl"
@@ -38,7 +38,7 @@
     "quantization": null,
     "reasoning_effort": null
   },
-  "timestamp": "2026-05-15T08:39:42+00:00",
+  "timestamp": "2026-05-14T13:03:46+00:00",
   "samples": [
     {
       "id": "peval-public-knowledge-001",
@@ -231,15 +231,15 @@
       "id": "peval-public-instruction-004",
       "track": "instruction",
       "prediction": "کتاب بهترین همنشین انسان در تنهایی است.",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "min_words": true,
           "max_words": true,
           "required_prefix": true,
-          "required_suffix": false
+          "required_suffix": true
         },
-        "constraint_score": 0.75
+        "constraint_score": 1.0
       }
     },
     {
@@ -862,7 +862,7 @@
       "id": "peval-public-shortqa-023",
       "track": "short_qa",
       "prediction": "سی‌وسه‌پل",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "accepted": [
           "سی و سه پل",
@@ -871,7 +871,7 @@
         ],
         "normalized_prediction": "سی وسه پل",
         "scored_candidate": "سی‌وسه‌پل",
-        "match_kind": "none"
+        "match_kind": "spacing"
       }
     },
     {
@@ -1381,14 +1381,14 @@
       "id": "peval-public-instruction-015",
       "track": "instruction",
       "prediction": "«کیمیاگر» نوشته‌ی پائولو کوئلیو یکی از کتاب‌های موردعلاقه‌ی من است. این داستان درباره‌ی چوپانی جوان به نام سانتیاگو است که برای یافتن گنج و رؤیای خود راهی سفری طولانی می‌شود. زبان ساده و پیام عمیق آن، خواننده را مجذوب می‌کند.",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "required_keywords": true,
           "min_words": true,
-          "max_words": false
+          "max_words": true
         },
-        "constraint_score": 0.6666666666666666
+        "constraint_score": 1.0
       }
     },
     {
@@ -1425,15 +1425,15 @@
       "id": "peval-public-instruction-018",
       "track": "instruction",
       "prediction": "تبریک دوست عزیزم! موفقیت تو نتیجه‌ی تلاش بی‌وقفه و شایستگی واقعی‌ات است.",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "min_words": true,
           "max_words": true,
           "required_prefix": true,
-          "required_suffix": false
+          "required_suffix": true
         },
-        "constraint_score": 0.75
+        "constraint_score": 1.0
       }
     },
     {
@@ -1454,15 +1454,15 @@
       "id": "peval-public-instruction-020",
       "track": "instruction",
       "prediction": "اگر شب‌ها زود بخوابی، بدنت سرحال‌تر، ذهنت آرام‌تر و عملکرد روزانه‌ات بهتر است.",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "min_words": true,
           "max_words": true,
           "required_prefix": true,
-          "required_suffix": false
+          "required_suffix": true
         },
-        "constraint_score": 0.75
+        "constraint_score": 1.0
       }
     },
     {
@@ -1513,15 +1513,15 @@
       "id": "peval-public-instruction-024",
       "track": "instruction",
       "prediction": "خانواده‌ی عزیز، این جمعه دور هم جمع می‌شویم تا ساعتی شاد در کنار هم بگذرانیم. حضور گرم شما باعث دلگرمی همه خواهد بود. منتظرتان هستیم.",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "required_keywords": true,
           "min_words": true,
-          "max_words": false,
+          "max_words": true,
           "required_prefix": true
         },
-        "constraint_score": 0.75
+        "constraint_score": 1.0
       }
     },
     {
@@ -1900,5 +1900,7 @@
   ],
   "dropped_samples": [
     "peval-public-shortqa-027"
-  ]
+  ],
+  "scoring_version": 2,
+  "rescored_at": "2026-12-24T00:22:46+00:00"
 }

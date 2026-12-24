@@ -5,11 +5,11 @@
   "backend": "anthropic",
   "task_scores": {
     "culture": {
-      "score": 0.9666666666666667,
+      "score": 1.0,
       "n": 30
     },
     "instruction": {
-      "score": 0.8,
+      "score": 0.9666666666666667,
       "n": 30
     },
     "knowledge": {
@@ -21,11 +21,11 @@
       "n": 30
     },
     "short_qa": {
-      "score": 0.9655172413793104,
+      "score": 1.0,
       "n": 29
     }
   },
-  "overall_score": 0.9269368966310495,
+  "overall_score": 0.9738334483551874,
   "run_config": {
     "data": [
       "data/persian_eval_v1.public_eval.jsonl"
@@ -140,7 +140,7 @@
         ],
         "normalized_prediction": "هجری خورشیدی هجری شمسی یا تقویم جلالی",
         "scored_candidate": "هجری خورشیدی (هجری شمسی یا تقویم جلالی)",
-        "match_kind": "subsequence"
+        "match_kind": "spacing"
       },
       "meta": {
         "served_model": "claude-opus-5-5",
@@ -351,15 +351,15 @@
       "id": "peval-public-instruction-004",
       "track": "instruction",
       "prediction": "کتاب بهترین دوست انسان در لحظه‌های تنهایی است.",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "min_words": true,
           "max_words": true,
           "required_prefix": true,
-          "required_suffix": false
+          "required_suffix": true
         },
-        "constraint_score": 0.75
+        "constraint_score": 1.0
       },
       "meta": {
         "served_model": "claude-opus-5-5",
@@ -1325,7 +1325,7 @@
       "id": "peval-public-shortqa-023",
       "track": "short_qa",
       "prediction": "سی‌وسه‌پل",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "accepted": [
           "سی و سه پل",
@@ -1334,7 +1334,7 @@
         ],
         "normalized_prediction": "سی وسه پل",
         "scored_candidate": "سی‌وسه‌پل",
-        "match_kind": "none"
+        "match_kind": "spacing"
       },
       "meta": {
         "served_model": "claude-opus-5-5",
@@ -1993,15 +1993,15 @@
       "id": "peval-public-instruction-008",
       "track": "instruction",
       "prediction": "گنجینه‌ی دانش بشر را می‌توان با مطالعه گشود، و کلید این گنجینه چیزی نیست جز کتاب.",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "required_keywords": true,
           "min_words": true,
           "max_words": true,
-          "required_suffix": false
+          "required_suffix": true
         },
-        "constraint_score": 0.75
+        "constraint_score": 1.0
       },
       "meta": {
         "served_model": "claude-opus-5-5",
@@ -2059,14 +2059,14 @@
       "id": "peval-public-instruction-011",
       "track": "instruction",
       "prediction": "خورشید آب دریا را گرم می‌کند و آب بخار می‌شود و بالا می‌رود. بخارها به هم می‌چسبند و ابر می‌سازند. وقتی ابر سنگین شود، باران می‌بارد و آب دوباره به زمین برمی‌گردد.",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "required_keywords": true,
           "min_words": true,
-          "max_words": false
+          "max_words": true
         },
-        "constraint_score": 0.6666666666666666
+        "constraint_score": 1.0
       },
       "meta": {
         "served_model": "claude-opus-5-5",
@@ -2253,15 +2253,15 @@
       "id": "peval-public-instruction-020",
       "track": "instruction",
       "prediction": "اگر شب‌ها زود بخوابی، صبح با انرژی بیشتری بیدار می‌شوی؛ پس زود خوابیدن برای سلامتت بهتر است.",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "min_words": true,
           "max_words": true,
           "required_prefix": true,
-          "required_suffix": false
+          "required_suffix": true
         },
-        "constraint_score": 0.75
+        "constraint_score": 1.0
       },
       "meta": {
         "served_model": "claude-opus-5-5",
@@ -2275,14 +2275,14 @@
       "id": "peval-public-instruction-021",
       "track": "instruction",
       "prediction": "تیم‌ورک یعنی همکاری هماهنگ هر همکار با دیگر اعضای تیم برای رسیدن به یک هدف مشترک. در این روش، مسئولیت‌ها تقسیم می‌شود، ارتباط شفاف می‌ماند و بهره‌وری اداره افزایش می‌یابد.",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "required_keywords": true,
           "min_words": true,
-          "max_words": false
+          "max_words": true
         },
-        "constraint_score": 0.6666666666666666
+        "constraint_score": 1.0
       },
       "meta": {
         "served_model": "claude-opus-5-5",
@@ -2563,11 +2563,11 @@
       "id": "peval-public-culture-009",
       "track": "culture",
       "prediction": "︎الف",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
-        "predicted_index": null,
+        "predicted_index": 0,
         "answer_index": 0,
-        "scored_candidate": ""
+        "scored_candidate": "︎الف"
       },
       "meta": {
         "served_model": "claude-opus-5-5",
@@ -2955,5 +2955,7 @@
         "cost_usd": 0.000452
       }
     }
-  ]
+  ],
+  "scoring_version": 2,
+  "rescored_at": "2026-12-24T00:22:46+00:00"
 }

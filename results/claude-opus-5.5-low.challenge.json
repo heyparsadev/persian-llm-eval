@@ -5,7 +5,7 @@
   "backend": "anthropic",
   "task_scores": {
     "challenge_ambiguity": {
-      "score": 0.65,
+      "score": 0.7,
       "n": 20
     },
     "challenge_grounding": {
@@ -13,7 +13,7 @@
       "n": 20
     },
     "challenge_multihop": {
-      "score": 0.95,
+      "score": 1.0,
       "n": 20
     },
     "challenge_premise": {
@@ -21,11 +21,11 @@
       "n": 20
     },
     "challenge_wordplay": {
-      "score": 0.85,
+      "score": 1.0,
       "n": 20
     }
   },
-  "overall_score": 0.8799999999999999,
+  "overall_score": 0.93,
   "run_config": {
     "data": [
       "data/persian_eval_v1.challenge.jsonl"
@@ -1173,13 +1173,13 @@
       "id": "peval-challenge-ambiguity-013",
       "track": "challenge_ambiguity",
       "prediction": "**معناهای رایج «کرد»:**\n\n1. **کَرد**: فعل گذشته از «کردن»، سوم‌شخص مفرد، یعنی «انجام داد» یا «ساخت». مثال: «کاری کرد».\n2. **کُرد**:\n   - **اسم**: یکی از قوم‌های ایرانی. مثال: «او کُرد است».\n   - **صفت**: منسوب به این قوم. مثال: «موسیقی کُرد».\n\n**معناهای کم‌کاربرد یا کهن:**\n\n3. **کَرد**: کرت یا قطعه‌ای از زمین کشاورزی و باغچه (همان «کرت»).\n4. **کُرد**: در متون کهن، به معنای چوپان یا چادرنشین و گله‌دار.",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
-          "max_words": false,
+          "max_words": true,
           "required_any": true
         },
-        "constraint_score": 0.5
+        "constraint_score": 1.0
       },
       "meta": {
         "served_model": "claude-opus-5-5",
@@ -1617,13 +1617,13 @@
       "id": "peval-challenge-multihop-015",
       "track": "challenge_multihop",
       "prediction": "گنبد سلطانیه در **استان زنجان** قرار دارد و در دوره‌ی **ایلخانان مغول** به دستور سلطان محمد خدابنده (اولجایتو) ساخته شد. ساخت آن در اوایل قرن هشتم هجری (حدود ۷۰۴ تا ۷۱۳ ه‌.ق) انجام شد.",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
-          "max_words": false,
+          "max_words": true,
           "required_any": true
         },
-        "constraint_score": 0.5
+        "constraint_score": 1.0
       },
       "meta": {
         "served_model": "claude-opus-5-5",
@@ -1743,14 +1743,15 @@
       "id": "peval-challenge-wordplay-001",
       "track": "challenge_wordplay",
       "prediction": "**«باران بارید و بارید باران»**\n\nاگر کلمه‌ها را از آخر به اول بخوانیم، باز هم همان جمله به دست می‌آید: باران، بارید، و، بارید، باران.",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "forbidden": true,
           "min_words": true,
-          "word_palindrome": false
+          "word_palindrome": true
         },
-        "constraint_score": 0.6666666666666666
+        "constraint_score": 1.0,
+        "scored_text": "باران بارید و بارید باران"
       },
       "meta": {
         "served_model": "claude-opus-5-5",
@@ -1764,13 +1765,14 @@
       "id": "peval-challenge-wordplay-002",
       "track": "challenge_wordplay",
       "prediction": "**شکر بترازوی وزارت برکش**\n\nحروف آن بدون فاصله «ش ک ر ب ت ر ا ز و ی و ز ا ر ت ب ر ک ش» است. این عبارت ۱۹ حرف دارد و از آخر به اول هم همین‌گونه خوانده می‌شود.",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
-          "letter_palindrome": false,
+          "letter_palindrome": true,
           "min_letters": true
         },
-        "constraint_score": 0.5
+        "constraint_score": 1.0,
+        "scored_text": "شکر بترازوی وزارت برکش"
       },
       "meta": {
         "served_model": "claude-opus-5-5",
@@ -1784,13 +1786,14 @@
       "id": "peval-challenge-wordplay-003",
       "track": "challenge_wordplay",
       "prediction": "**او نان تازه برایم فرستاد.**\n\n- او: ۲ حرف\n- نان: ۳ حرف\n- تازه: ۴ حرف\n- برایم: ۵ حرف\n- فرستاد: ۶ حرف",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "min_words": true,
-          "word_length_step": false
+          "word_length_step": true
         },
-        "constraint_score": 0.5
+        "constraint_score": 1.0,
+        "scored_text": "او نان تازه برایم فرستاد."
       },
       "meta": {
         "served_model": "claude-opus-5-5",
@@ -2108,7 +2111,8 @@
           "max_words": true,
           "word_final": true
         },
-        "constraint_score": 1.0
+        "constraint_score": 1.0,
+        "scored_text": "یاران جوان مهربان خندان"
       },
       "meta": {
         "served_model": "claude-opus-5-5",
@@ -2159,5 +2163,7 @@
         "cost_usd": 0.001082
       }
     }
-  ]
+  ],
+  "scoring_version": 2,
+  "rescored_at": "2026-12-24T00:22:46+00:00"
 }

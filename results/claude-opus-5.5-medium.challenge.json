@@ -21,11 +21,11 @@
       "n": 20
     },
     "challenge_wordplay": {
-      "score": 0.85,
+      "score": 1.0,
       "n": 20
     }
   },
-  "overall_score": 0.8899999999999999,
+  "overall_score": 0.9199999999999999,
   "run_config": {
     "data": [
       "data/persian_eval_v1.challenge.jsonl"
@@ -1460,7 +1460,7 @@
         ],
         "normalized_prediction": "کمال الملک محمد غفاری",
         "scored_candidate": "کمال‌الملک (محمد غفاری)",
-        "match_kind": "subsequence"
+        "match_kind": "spacing"
       },
       "meta": {
         "served_model": "claude-opus-5-5",
@@ -1743,14 +1743,15 @@
       "id": "peval-challenge-wordplay-001",
       "track": "challenge_wordplay",
       "prediction": "**«یار با من و من با یار»**\n\nکلمه‌ها به ترتیب: یار، با، من، و، من، با، یار. از آخر به اول هم همین می‌شود: یار، با، من، و، من، با، یار.",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "forbidden": true,
           "min_words": true,
-          "word_palindrome": false
+          "word_palindrome": true
         },
-        "constraint_score": 0.6666666666666666
+        "constraint_score": 1.0,
+        "scored_text": "یار با من و من با یار"
       },
       "meta": {
         "served_model": "claude-opus-5-5",
@@ -1764,13 +1765,14 @@
       "id": "peval-challenge-wordplay-002",
       "track": "challenge_wordplay",
       "prediction": "**«شکر بترازوی وزارت برکش»**\n\nحروف بدون فاصله: ش ک ر ب ت ر ا ز و ی و ز ا ر ت ب ر ک ش\n\nاین عبارت ۱۹ حرف دارد و از آخر به اول هم همین‌طور خوانده می‌شود.",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
-          "letter_palindrome": false,
+          "letter_palindrome": true,
           "min_letters": true
         },
-        "constraint_score": 0.5
+        "constraint_score": 1.0,
+        "scored_text": "شکر بترازوی وزارت برکش"
       },
       "meta": {
         "served_model": "claude-opus-5-5",
@@ -1784,13 +1786,14 @@
       "id": "peval-challenge-wordplay-003",
       "track": "challenge_wordplay",
       "prediction": "**من نان تازه خریدم خوشحال بازگشتم.**\n\n- من (۲)\n- نان (۳)\n- تازه (۴)\n- خریدم (۵)\n- خوشحال (۶)\n- بازگشتم (۷)",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "min_words": true,
-          "word_length_step": false
+          "word_length_step": true
         },
-        "constraint_score": 0.5
+        "constraint_score": 1.0,
+        "scored_text": "من نان تازه خریدم خوشحال بازگشتم."
       },
       "meta": {
         "served_model": "claude-opus-5-5",
@@ -2087,7 +2090,8 @@
           "max_words": true,
           "word_initial": true
         },
-        "constraint_score": 1.0
+        "constraint_score": 1.0,
+        "scored_text": "مریم مهربان مدتی مدید میان مردم ماند."
       },
       "meta": {
         "served_model": "claude-opus-5-5",
@@ -2108,7 +2112,8 @@
           "max_words": true,
           "word_final": true
         },
-        "constraint_score": 1.0
+        "constraint_score": 1.0,
+        "scored_text": "جوانان ایران شادمان خندان"
       },
       "meta": {
         "served_model": "claude-opus-5-5",
@@ -2159,5 +2164,7 @@
         "cost_usd": 0.001182
       }
     }
-  ]
+  ],
+  "scoring_version": 2,
+  "rescored_at": "2026-12-24T00:22:46+00:00"
 }

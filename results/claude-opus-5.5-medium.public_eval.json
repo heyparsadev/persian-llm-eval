@@ -9,7 +9,7 @@
       "n": 30
     },
     "instruction": {
-      "score": 0.8333333333333334,
+      "score": 0.9666666666666667,
       "n": 30
     },
     "knowledge": {
@@ -21,11 +21,11 @@
       "n": 30
     },
     "short_qa": {
-      "score": 0.9310344827586207,
+      "score": 0.9655172413793104,
       "n": 29
     }
   },
-  "overall_score": 0.9246137489585766,
+  "overall_score": 0.9581769673493812,
   "run_config": {
     "data": [
       "data/persian_eval_v1.public_eval.jsonl"
@@ -351,15 +351,15 @@
       "id": "peval-public-instruction-004",
       "track": "instruction",
       "prediction": "کتاب بهترین همدم انسان در لحظه‌های تنهایی است.",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "min_words": true,
           "max_words": true,
           "required_prefix": true,
-          "required_suffix": false
+          "required_suffix": true
         },
-        "constraint_score": 0.75
+        "constraint_score": 1.0
       },
       "meta": {
         "served_model": "claude-opus-5-5",
@@ -1325,7 +1325,7 @@
       "id": "peval-public-shortqa-023",
       "track": "short_qa",
       "prediction": "سی‌وسه‌پل",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "accepted": [
           "سی و سه پل",
@@ -1334,7 +1334,7 @@
         ],
         "normalized_prediction": "سی وسه پل",
         "scored_candidate": "سی‌وسه‌پل",
-        "match_kind": "none"
+        "match_kind": "spacing"
       },
       "meta": {
         "served_model": "claude-opus-5-5",
@@ -1993,15 +1993,15 @@
       "id": "peval-public-instruction-008",
       "track": "instruction",
       "prediction": "دانش ما را افزایش می‌دهد و ذهنمان را روشن می‌کند، خواندن هر کتاب.",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "required_keywords": true,
           "min_words": true,
           "max_words": true,
-          "required_suffix": false
+          "required_suffix": true
         },
-        "constraint_score": 0.75
+        "constraint_score": 1.0
       },
       "meta": {
         "served_model": "claude-opus-5-5",
@@ -2059,14 +2059,14 @@
       "id": "peval-public-instruction-011",
       "track": "instruction",
       "prediction": "خورشید آب دریا را گرم می‌کند و آب به شکل بخار به آسمان می‌رود. بخار سرد می‌شود و ابر می‌سازد. وقتی ابر سنگین شود، باران می‌بارد و آب دوباره به زمین برمی‌گردد.",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "required_keywords": true,
           "min_words": true,
-          "max_words": false
+          "max_words": true
         },
-        "constraint_score": 0.6666666666666666
+        "constraint_score": 1.0
       },
       "meta": {
         "served_model": "claude-opus-5-5",
@@ -2253,15 +2253,15 @@
       "id": "peval-public-instruction-020",
       "track": "instruction",
       "prediction": "اگر می‌خواهی صبح‌ها پرانرژی و سرحال بیدار شوی، زود خوابیدن برای سلامت جسم و ذهنت بهتر است.",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "min_words": true,
           "max_words": true,
           "required_prefix": true,
-          "required_suffix": false
+          "required_suffix": true
         },
-        "constraint_score": 0.75
+        "constraint_score": 1.0
       },
       "meta": {
         "served_model": "claude-opus-5-5",
@@ -2955,5 +2955,7 @@
         "cost_usd": 0.000452
       }
     }
-  ]
+  ],
+  "scoring_version": 2,
+  "rescored_at": "2026-12-24T00:22:46+00:00"
 }
