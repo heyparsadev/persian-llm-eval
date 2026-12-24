@@ -26,10 +26,18 @@ def build_leaderboard(
     bootstrap_iterations: int = DEFAULT_BOOTSTRAP_ITERATIONS,
     bootstrap_confidence: float = DEFAULT_BOOTSTRAP_CONFIDENCE,
     bootstrap_seed: int = DEFAULT_BOOTSTRAP_SEED,
+    include_mock: bool = False,
 ) -> dict[str, Any]:
+    """Rank result files, which must all carry scores of the same scoring version.
+
+    Smoke tests of the mock backend are left out unless asked for.
+    """
+
     rows: list[dict[str, Any]] = []
     for path in result_paths:
         result = load_result(path)
+        if result["backend"] == "mock" and not include_mock:
+            continue
         row = {
             "run": Path(path).stem,
             "split": result_split(result),
@@ -38,6 +46,7 @@ def build_leaderboard(
             "backend": result["backend"],
             "revision": result["revision"],
             "overall_score": round(float(result["overall_score"]), 6),
+            "scoring_version": result.get("scoring_version", 1),
             "timestamp": result["timestamp"],
             "artifact": str(path),
         }
@@ -61,6 +70,7 @@ def build_leaderboard(
             row["overall_score_ci_iterations"] = ci["iterations"]
         rows.append(row)
 
+    _require_one_scoring_version(rows)
     rows.sort(key=lambda item: item["overall_score"], reverse=True)
     main = [
         row for row in rows if row["model_type"] != "api" and row["backend"] != "openai-compatible"
@@ -69,6 +79,17 @@ def build_leaderboard(
         row for row in rows if row["model_type"] == "api" or row["backend"] == "openai-compatible"
     ]
     return {"generated_at": utc_now(), "main": main, "reference": reference}
+
+
+def _require_one_scoring_version(rows: list[dict[str, Any]]) -> None:
+    newest = max((row["scoring_version"] for row in rows), default=1)
+    outdated = [row["artifact"] for row in rows if row["scoring_version"] != newest]
+    if outdated:
+        raise ValueError(
+            f"{len(outdated)} result(s) have scores older than scoring version {newest} and "
+            f"cannot be ranked with the rest (first: {outdated[0]}); update them with "
+            "`persian-eval rescore <files> --in-place`"
+        )
 
 
 def result_split(result: dict[str, Any]) -> str | None:

@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import sys
 from pathlib import Path
+from typing import Any
 
 from .backends import GenerationConfig, create_backend
 from .dataset import DatasetError, duplicate_prompts, load_records
@@ -157,10 +158,14 @@ def build_parser() -> argparse.ArgumentParser:
 
     rescore_parser = subparsers.add_parser(
         "rescore",
-        help="Re-apply current scoring to a result file's saved sample predictions",
+        help="Re-apply current scoring to the saved sample predictions of result files",
     )
-    rescore_parser.add_argument("input", help="Path to existing result JSON")
-    rescore_parser.add_argument("--output", required=True, help="Path to write rescored result")
+    rescore_parser.add_argument("inputs", nargs="+", metavar="input", help="Existing result JSON")
+    destination = rescore_parser.add_mutually_exclusive_group(required=True)
+    destination.add_argument("--output", help="Path to write the rescored result (one input)")
+    destination.add_argument(
+        "--in-place", action="store_true", help="Update the input files whose scores changed"
+    )
     rescore_parser.add_argument(
         "--data",
         nargs="+",
@@ -178,6 +183,11 @@ def build_parser() -> argparse.ArgumentParser:
     build.add_argument("results", nargs="+")
     build.add_argument("--output", default="leaderboard/leaderboard.json")
     build.add_argument("--csv", default=None)
+    build.add_argument(
+        "--include-mock",
+        action="store_true",
+        help="Also list smoke tests of the mock backend (left out by default)",
+    )
 
     return parser
 
@@ -285,26 +295,46 @@ def validate_command(args: argparse.Namespace) -> int:
 def leaderboard_command(args: argparse.Namespace) -> int:
     if args.leaderboard_command != "build":
         raise ValueError(f"unsupported leaderboard command: {args.leaderboard_command}")
-    leaderboard = build_leaderboard(args.results)
+    leaderboard = build_leaderboard(args.results, include_mock=args.include_mock)
     write_leaderboard(args.output, leaderboard)
     if args.csv:
         write_csv(args.csv, leaderboard)
-    print(
+    listed = len(leaderboard["main"]) + len(leaderboard["reference"])
+    summary = (
         f"wrote {args.output} | main={len(leaderboard['main'])} | "
         f"reference={len(leaderboard['reference'])}"
     )
+    if listed < len(args.results):
+        summary += f" | skipped mock results={len(args.results) - listed}"
+    print(summary)
     return 0
 
 
 def rescore_command(args: argparse.Namespace) -> int:
-    original = load_result(args.input)
-    rescored = rescore_result(original, data_paths=args.data)
-    write_result(args.output, rescored)
-    print(
-        f"rescored {args.input} -> {args.output} | "
-        f"overall {original['overall_score']:.4f} -> {rescored['overall_score']:.4f}"
-    )
+    if args.output and len(args.inputs) > 1:
+        raise ValueError("--output takes one input; use --in-place for several")
+    # Everything is rescored before anything is written, so an error changes no file.
+    pairs = []
+    for path in args.inputs:
+        original = load_result(path)
+        pairs.append((path, original, rescore_result(original, data_paths=args.data)))
+    for path, original, rescored in pairs:
+        if args.in_place and _same_scores(original, rescored):
+            print(f"unchanged {path} | overall {original['overall_score']:.4f}")
+            continue
+        output = path if args.in_place else args.output
+        write_result(output, rescored)
+        print(
+            f"rescored {path} -> {output} | "
+            f"overall {original['overall_score']:.4f} -> {rescored['overall_score']:.4f}"
+        )
     return 0
+
+
+def _same_scores(first: dict[str, Any], second: dict[str, Any]) -> bool:
+    """Whether two results differ in nothing but the time they were rescored."""
+
+    return {**first, "rescored_at": None} == {**second, "rescored_at": None}
 
 
 def leakage_command(args: argparse.Namespace) -> int:

@@ -9,7 +9,7 @@
       "n": 28
     },
     "hard_instruction": {
-      "score": 0.9,
+      "score": 0.9333333333333333,
       "n": 30
     },
     "hard_math": {
@@ -25,7 +25,7 @@
       "n": 29
     }
   },
-  "overall_score": 0.8881168831168832,
+  "overall_score": 0.8947835497835499,
   "run_config": {
     "data": [
       "data/persian_eval_v1.hard.jsonl"
@@ -965,7 +965,7 @@
           "۲ و ۲/۳ ساعت",
           "2 و ۲/۳"
         ],
-        "normalized_prediction": "83 ساعت 2 ساعت و 40 دقیقه",
+        "normalized_prediction": "8/3 ساعت 2 ساعت و 40 دقیقه",
         "scored_candidate": "۸/۳ ساعت (۲ ساعت و ۴۰ دقیقه)",
         "match_kind": "subsequence"
       },
@@ -995,7 +995,7 @@
           "57.143",
           "۵۷.۱۴۲۸"
         ],
-        "normalized_prediction": "حدود 5714 کیلومتر بر ساعت",
+        "normalized_prediction": "حدود 57.14 کیلومتر بر ساعت",
         "scored_candidate": "حدود ۵۷٫۱۴ کیلومتر بر ساعت",
         "match_kind": "subsequence"
       },
@@ -1040,7 +1040,7 @@
           "۲/۱۵",
           "2/15"
         ],
-        "normalized_prediction": "215",
+        "normalized_prediction": "2/15",
         "scored_candidate": "2/15",
         "match_kind": "exact"
       },
@@ -1258,7 +1258,7 @@
           "۱/۳",
           "1/3"
         ],
-        "normalized_prediction": "16",
+        "normalized_prediction": "1/6",
         "scored_candidate": "۱/۶",
         "match_kind": "none"
       },
@@ -1308,7 +1308,7 @@
           "3/۸",
           "۳/8"
         ],
-        "normalized_prediction": "38",
+        "normalized_prediction": "3/8",
         "scored_candidate": "۳/۸",
         "match_kind": "exact"
       },
@@ -1333,7 +1333,7 @@
           "۲۱ و یک‌چهارم",
           "بیست‌ویک و یک چهارم"
         ],
-        "normalized_prediction": "2125",
+        "normalized_prediction": "21.25",
         "scored_candidate": "۲۱٫۲۵",
         "match_kind": "exact"
       },
@@ -1382,7 +1382,7 @@
           "۳.۶",
           "3.6"
         ],
-        "normalized_prediction": "36 ساعت",
+        "normalized_prediction": "3.6 ساعت",
         "scored_candidate": "۳٫۶ ساعت",
         "match_kind": "subsequence"
       },
@@ -1473,7 +1473,7 @@
           "۴.۸",
           "4.8"
         ],
-        "normalized_prediction": "48 روز",
+        "normalized_prediction": "4.8 روز",
         "scored_candidate": "۴٫۸ روز",
         "match_kind": "subsequence"
       },
@@ -1496,7 +1496,7 @@
           "1/6",
           "یک ششم"
         ],
-        "normalized_prediction": "16",
+        "normalized_prediction": "1/6",
         "scored_candidate": "۱/۶",
         "match_kind": "exact"
       },
@@ -2467,16 +2467,16 @@
       "id": "peval-hard-instruction-028",
       "track": "hard_instruction",
       "prediction": "پیرو ایمیل جناب‌عالی درباره گزارش عملکرد سه‌ماهه، جزئیات تکمیلی شامل آمار فروش، تحلیل هزینه‌ها و پیشنهادهای بهبود در فایل پیوست ارسال می‌گردد. طبق این گزارش، فروش ۱۲ درصد افزایش یافته است. در صورت نیاز به توضیحات بیشتر، در خدمت هستم.\n\nبا احترام",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "required_keywords": true,
           "forbidden": true,
           "min_words": true,
-          "max_words": false,
+          "max_words": true,
           "required_prefix": true
         },
-        "constraint_score": 0.8
+        "constraint_score": 1.0
       },
       "meta": {
         "served_model": "claude-opus-5-5",
@@ -2964,5 +2964,7 @@
         "cost_usd": 0.00053
       }
     }
-  ]
+  ],
+  "scoring_version": 2,
+  "rescored_at": "2026-12-24T00:22:46+00:00"
 }

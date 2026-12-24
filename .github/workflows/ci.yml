@@ -32,6 +32,8 @@ jobs:
         run: python scripts/validate_dataset.py --strict-min-count data/persian_eval_v1.dev.jsonl data/persian_eval_v1.public_eval.jsonl data/persian_eval_v1.hard.jsonl data/persian_eval_v1.practical.jsonl data/persian_eval_v1.challenge.jsonl
       - name: Check generated splits match their builders
         run: python scripts/build_practical_items.py --check && python scripts/build_challenge_items.py --check
+      - name: Check the tables in the docs match the results
+        run: python scripts/build_tables.py --check
       - name: Run tests with coverage
         run: pytest --cov=persian_eval --cov-report=term-missing
       - name: Smoke run

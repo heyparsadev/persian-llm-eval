@@ -42,9 +42,9 @@ You can skip reading the codebase, but for context:
 - Prompts for `exact`/`f1` tracks ask the model for a one-line answer with no
   explanation or markdown. Long verbose answers are penalised by `max_words`
   checks on the `instruction` and `hard_instruction` tracks.
-- Scoring is tolerant: `exact` falls back to a contiguous token-subsequence
-  match, and `f1` evaluates the best sliding-window F1 across the prediction
-  tokens. So a final answer embedded in a longer response still scores.
+- Scoring tolerates wrapping: for `exact` the line that states the final answer
+  may be a full sentence, and `f1` evaluates the best sliding-window F1 across
+  the prediction tokens. Working on earlier lines is ignored by `exact`.
 - The result JSON includes a per-sample `prediction` field so results can be
   rescored later without re-running the model.
 

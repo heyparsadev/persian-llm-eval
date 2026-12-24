@@ -5,7 +5,7 @@
   "backend": "anthropic",
   "task_scores": {
     "practical_creative": {
-      "score": 0.72,
+      "score": 0.76,
       "n": 25
     },
     "practical_editing": {
@@ -17,7 +17,7 @@
       "n": 25
     },
     "practical_numbers": {
-      "score": 1.0,
+      "score": 0.96,
       "n": 25
     },
     "practical_pragmatics": {
@@ -25,11 +25,11 @@
       "n": 25
     },
     "practical_writing": {
-      "score": 0.72,
+      "score": 0.76,
       "n": 25
     }
   },
-  "overall_score": 0.9036666666666666,
+  "overall_score": 0.9103333333333333,
   "run_config": {
     "data": [
       "data/persian_eval_v1.practical.jsonl"
@@ -214,10 +214,10 @@
       "details": {
         "checks": {
           "required_keywords": true,
-          "max_words": false,
+          "max_words": true,
           "starts_with": false
         },
-        "constraint_score": 0.3333333333333333
+        "constraint_score": 0.6666666666666666
       },
       "meta": {
         "served_model": "claude-sonnet-5-5",
@@ -379,14 +379,14 @@
       "id": "peval-practical-writing-016",
       "track": "practical_writing",
       "prediction": "من با ۵ سال سابقه در حسابداری، در تنظیم صورت‌های مالی، مدیریت اسناد و کنترل هزینه‌ها دقت و تعهد بالایی دارم و به بهبود شفافیت مالی سازمان‌ها متعهدم.",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "required_keywords": true,
-          "max_words": false,
+          "max_words": true,
           "required_any": true
         },
-        "constraint_score": 0.6666666666666666
+        "constraint_score": 1.0
       },
       "meta": {
         "served_model": "claude-sonnet-5-5",
@@ -1145,7 +1145,7 @@
       "id": "peval-practical-numbers-003",
       "track": "practical_numbers",
       "prediction": "نکته: سال ۱۴۰۳ کبیسه است؟ بررسی: ۱ فروردین ۱۴۰۴ برابر ۲۰ مارس ۲۰۲۵ است. پس ۳۰ اسفند ۱۴۰۳ (اگر وجود داشته باشد) برابر ۱۹ مارس ۲۰۲۵ است. سال ۱۴۰۳ کبیسه بود (۳۰ اسفند ۱۴۰۳ وجود داشت) و ۱ فروردین ۱۴۰۴ برابر ۲۰ مارس ۲۰۲۵ بود.\n\n۱۹ مارس ۲۰۲۵",
-      "score": 1.0,
+      "score": 0.0,
       "details": {
         "accepted": [
           "20 مارس 2025",
@@ -1154,9 +1154,9 @@
           "2025-03-20",
           "2025/03/20"
         ],
-        "normalized_prediction": "نکته سال 1403 کبیسه است بررسی 1 فروردین 1404 برابر 20 مارس 2025 است پس 30 اسفند 1403 اگر وجود داشته باشد برابر 19 مارس 2025 است سال 1403 کبیسه بود 30 اسفند 1403 وجود داشت و 1 فروردین 1404 برابر 20 مارس 2025 بود",
-        "scored_candidate": "نکته: سال ۱۴۰۳ کبیسه است؟ بررسی: ۱ فروردین ۱۴۰۴ برابر ۲۰ مارس ۲۰۲۵ است. پس ۳۰ اسفند ۱۴۰۳ (اگر وجود داشته باشد) برابر ۱۹ مارس ۲۰۲۵ است. سال ۱۴۰۳ کبیسه بود (۳۰ اسفند ۱۴۰۳ وجود داشت) و ۱ فروردین ۱۴۰۴ برابر ۲۰ مارس ۲۰۲۵ بود.",
-        "match_kind": "subsequence"
+        "normalized_prediction": "19 مارس 2025",
+        "scored_candidate": "۱۹ مارس ۲۰۲۵",
+        "match_kind": "none"
       },
       "meta": {
         "served_model": "claude-sonnet-5-5",
@@ -2984,14 +2984,15 @@
       "id": "peval-practical-creative-013",
       "track": "practical_creative",
       "prediction": "بهار بی‌بهانه بر بام بابا بارید.\n\nبررسی: بهار (۱)، بی‌بهانه (۲)، بر (۳)، بام (۴)، بابا (۵)، بارید (۶).",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "min_words": true,
-          "max_words": false,
-          "word_initial": false
+          "max_words": true,
+          "word_initial": true
         },
-        "constraint_score": 0.3333333333333333
+        "constraint_score": 1.0,
+        "scored_text": "بهار بی‌بهانه بر بام بابا بارید."
       },
       "meta": {
         "served_model": "claude-sonnet-5-5",
@@ -3141,7 +3142,7 @@
         ],
         "normalized_prediction": "چاله گودال",
         "scored_candidate": "چاله (گودال)",
-        "match_kind": "subsequence"
+        "match_kind": "spacing"
       },
       "meta": {
         "served_model": "claude-sonnet-5-5",
@@ -3256,5 +3257,7 @@
         "cost_usd": 0.000355
       }
     }
-  ]
+  ],
+  "scoring_version": 2,
+  "rescored_at": "2026-12-24T00:22:47+00:00"
 }

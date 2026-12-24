@@ -29,7 +29,7 @@
       "n": 25
     }
   },
-  "overall_score": 0.8786666666666666,
+  "overall_score": 0.8786666666666667,
   "run_config": {
     "data": [
       "data/persian_eval_v1.practical.jsonl"
@@ -423,10 +423,10 @@
       "score": 0.0,
       "details": {
         "checks": {
-          "max_words": false,
+          "max_words": true,
           "required_any": false
         },
-        "constraint_score": 0.0
+        "constraint_score": 0.5
       },
       "meta": {
         "served_model": "claude-sonnet-5-5",
@@ -1337,8 +1337,8 @@
           "یکشنبه",
           "یک‌شنبه"
         ],
-        "normalized_prediction": "1 فروردین 1406 برابر است با 21 مارس 2027 چون 1 فروردین 1405 برابر 21 مارس 2026 است و 1405 کبیسه نیست باید دقیق بررسی کنیم بررسی 1 فروردین 1404 20 مارس 2025 پنجشنبه سال 1404 ایرانی 365 روز دارد کبیسه های اخیر 1399 و 1403 پس 1 فروردین 1405 20 مارس 2026 جمعه سال 1405 365 روز دارد پس 1 فروردین 1406 20 مارس 2027 یعنی یک روز هفته جلوتر از جمعه شنبه شنبه",
-        "scored_candidate": "۱ فروردین ۱۴۰۶ برابر است با ۲۱ مارس ۲۰۲۷ (چون ۱ فروردین ۱۴۰۵ برابر ۲۱ مارس ۲۰۲۶ است و ۱۴۰۵ کبیسه نیست... باید دقیق بررسی کنیم).\n\nبررسی: ۱ فروردین ۱۴۰۴ = ۲۰ مارس ۲۰۲۵ (پنجشنبه). سال ۱۴۰۴ ایرانی ۳۶۵ روز دارد (کبیسه‌های اخیر: ۱۳۹۹ و ۱۴۰۳). پس ۱ فروردین ۱۴۰۵ = ۲۰ مارس ۲۰۲۶ (جمعه). سال ۱۴۰۵ ۳۶۵ روز دارد؛ پس ۱ فروردین ۱۴۰۶ = ۲۰ مارس ۲۰۲۷، یعنی یک روز هفته جلوتر از جمعه: شنبه.\n\nشنبه",
+        "normalized_prediction": "شنبه",
+        "scored_candidate": "شنبه",
         "match_kind": "none"
       },
       "meta": {
@@ -2967,10 +2967,10 @@
       "details": {
         "checks": {
           "min_words": true,
-          "max_words": false,
+          "max_words": true,
           "word_initial": false
         },
-        "constraint_score": 0.3333333333333333
+        "constraint_score": 0.6666666666666666
       },
       "meta": {
         "served_model": "claude-sonnet-5-5",
@@ -3141,7 +3141,7 @@
         ],
         "normalized_prediction": "چاله گودال",
         "scored_candidate": "چاله (گودال)",
-        "match_kind": "subsequence"
+        "match_kind": "spacing"
       },
       "meta": {
         "served_model": "claude-sonnet-5-5",
@@ -3256,5 +3256,7 @@
         "cost_usd": 0.000314
       }
     }
-  ]
+  ],
+  "scoring_version": 2,
+  "rescored_at": "2026-12-24T00:22:47+00:00"
 }

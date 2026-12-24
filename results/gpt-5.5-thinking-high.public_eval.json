@@ -21,11 +21,11 @@
       "n": 30
     },
     "short_qa": {
-      "score": 0.9310344827586207,
+      "score": 0.9655172413793104,
       "n": 29
     }
   },
-  "overall_score": 0.9702199205647482,
+  "overall_score": 0.9771164722888861,
   "run_config": {
     "data": [
       "data/persian_eval_v1.public_eval.jsonl"
@@ -38,7 +38,7 @@
     "quantization": null,
     "reasoning_effort": "high"
   },
-  "timestamp": "2026-05-15T08:39:43+00:00",
+  "timestamp": "2026-05-14T20:59:06+00:00",
   "samples": [
     {
       "id": "peval-public-knowledge-001",
@@ -862,7 +862,7 @@
       "id": "peval-public-shortqa-023",
       "track": "short_qa",
       "prediction": "سی‌وسه‌پل",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "accepted": [
           "سی و سه پل",
@@ -871,7 +871,7 @@
         ],
         "normalized_prediction": "سی وسه پل",
         "scored_candidate": "سی‌وسه‌پل",
-        "match_kind": "none"
+        "match_kind": "spacing"
       }
     },
     {
@@ -1900,5 +1900,7 @@
   ],
   "dropped_samples": [
     "peval-public-shortqa-027"
-  ]
+  ],
+  "scoring_version": 2,
+  "rescored_at": "2026-12-24T00:22:47+00:00"
 }

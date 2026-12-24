@@ -42,6 +42,7 @@ def validate_result(data: dict[str, Any]) -> None:
         raise ResultError("overall_score must be numeric")
     if not isinstance(data["run_config"], dict):
         raise ResultError("run_config must be an object")
+    _validate_scoring_version(data)
     for track, score_data in data["task_scores"].items():
         if not isinstance(score_data, dict):
             raise ResultError(f"task_scores.{track} must be an object")
@@ -51,6 +52,13 @@ def validate_result(data: dict[str, Any]) -> None:
             raise ResultError(f"task_scores.{track}.score must be numeric")
         if not isinstance(score_data["n"], int) or score_data["n"] < 0:
             raise ResultError(f"task_scores.{track}.n must be a non-negative integer")
+
+
+def _validate_scoring_version(data: dict[str, Any]) -> None:
+    # Optional: results written before the field existed were scored with version 1.
+    version = data.get("scoring_version", 1)
+    if not isinstance(version, int) or isinstance(version, bool) or version < 1:
+        raise ResultError("scoring_version must be a positive integer")
 
 
 def load_result(path: str | Path) -> dict[str, Any]:

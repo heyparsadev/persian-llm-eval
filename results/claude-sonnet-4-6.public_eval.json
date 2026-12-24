@@ -9,7 +9,7 @@
       "n": 30
     },
     "instruction": {
-      "score": 0.8,
+      "score": 0.9666666666666667,
       "n": 30
     },
     "knowledge": {
@@ -25,7 +25,7 @@
       "n": 29
     }
   },
-  "overall_score": 0.9318256296704572,
+  "overall_score": 0.9651589630037906,
   "run_config": {
     "data": [
       "data/persian_eval_v1.public_eval.jsonl"
@@ -38,7 +38,7 @@
     "quantization": null,
     "reasoning_effort": null
   },
-  "timestamp": "2026-05-15T08:39:42+00:00",
+  "timestamp": "2026-05-14T12:45:24+00:00",
   "samples": [
     {
       "id": "peval-public-knowledge-001",
@@ -201,45 +201,45 @@
       "id": "peval-public-instruction-002",
       "track": "instruction",
       "prediction": "**اول یک برنامه مشخص برای مطالعه تنظیم کن، بعد با ذهنی آرام و متمرکز شروع به خواندن کن.**",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "required_keywords": true,
           "min_words": true,
           "max_words": true,
-          "required_prefix": false
+          "required_prefix": true
         },
-        "constraint_score": 0.75
+        "constraint_score": 1.0
       }
     },
     {
       "id": "peval-public-instruction-003",
       "track": "instruction",
       "prediction": "بازیافت فرآیندی است که در آن مواد دور ریخته شده مانند کاغذ و پلاستیک و فلز دوباره به چرخه تولید بازمی‌گردند. این کار به کاهش زباله و حفظ منابع طبیعی کمک می‌کند و محیط زیست را سالم‌تر نگه می‌دارد.",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "required_keywords": true,
           "forbidden": true,
           "min_words": true,
-          "max_words": false
+          "max_words": true
         },
-        "constraint_score": 0.75
+        "constraint_score": 1.0
       }
     },
     {
       "id": "peval-public-instruction-004",
       "track": "instruction",
       "prediction": "کتاب بهترین همراه انسان در مسیر دانش و آگاهی است.",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "min_words": true,
           "max_words": true,
           "required_prefix": true,
-          "required_suffix": false
+          "required_suffix": true
         },
-        "constraint_score": 0.75
+        "constraint_score": 1.0
       }
     },
     {
@@ -1425,15 +1425,15 @@
       "id": "peval-public-instruction-018",
       "track": "instruction",
       "prediction": "تبریک به خاطر این موفقیت بزرگ! افتخار داشتن دوستی مثل تو برای من بسیار ارزشمند است.",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "min_words": true,
           "max_words": true,
           "required_prefix": true,
-          "required_suffix": false
+          "required_suffix": true
         },
-        "constraint_score": 0.75
+        "constraint_score": 1.0
       }
     },
     {
@@ -1454,15 +1454,15 @@
       "id": "peval-public-instruction-020",
       "track": "instruction",
       "prediction": "اگر می‌خواهی انرژی بیشتری داشته باشی و تمرکزت در طول روز بالا باشد، زود خوابیدن بهتر است.",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "min_words": true,
           "max_words": true,
           "required_prefix": true,
-          "required_suffix": false
+          "required_suffix": true
         },
-        "constraint_score": 0.75
+        "constraint_score": 1.0
       }
     },
     {
@@ -1900,5 +1900,7 @@
   ],
   "dropped_samples": [
     "peval-public-shortqa-027"
-  ]
+  ],
+  "scoring_version": 2,
+  "rescored_at": "2026-12-24T00:22:46+00:00"
 }

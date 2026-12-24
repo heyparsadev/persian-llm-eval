@@ -21,11 +21,11 @@
       "n": 29
     },
     "hard_reasoning": {
-      "score": 0.9655172413793104,
+      "score": 0.9310344827586207,
       "n": 29
     }
   },
-  "overall_score": 0.9089501677732562,
+  "overall_score": 0.9020536160491183,
   "run_config": {
     "data": [
       "data/persian_eval_v1.hard.jsonl"
@@ -38,7 +38,7 @@
     "quantization": null,
     "reasoning_effort": null
   },
-  "timestamp": "2026-05-15T08:39:42+00:00",
+  "timestamp": "2026-05-14T12:48:09+00:00",
   "samples": [
     {
       "id": "peval-hard-reasoning-001",
@@ -66,9 +66,9 @@
       "id": "peval-hard-reasoning-003",
       "track": "hard_reasoning",
       "prediction": "الف و ب",
-      "score": 1.0,
+      "score": 0.0,
       "details": {
-        "predicted_index": 0,
+        "predicted_index": null,
         "answer_index": 0,
         "scored_candidate": "الف و ب"
       }
@@ -621,7 +621,7 @@
           "۲ و ۲/۳ ساعت",
           "2 و ۲/۳"
         ],
-        "normalized_prediction": "83",
+        "normalized_prediction": "8/3",
         "scored_candidate": "۸/۳",
         "match_kind": "exact"
       }
@@ -675,7 +675,7 @@
           "۲/۱۵",
           "2/15"
         ],
-        "normalized_prediction": "215",
+        "normalized_prediction": "2/15",
         "scored_candidate": "2/15",
         "match_kind": "exact"
       }
@@ -830,7 +830,7 @@
           "۱/۳",
           "1/3"
         ],
-        "normalized_prediction": "13",
+        "normalized_prediction": "1/3",
         "scored_candidate": "۱/۳",
         "match_kind": "exact"
       }
@@ -866,7 +866,7 @@
           "3/۸",
           "۳/8"
         ],
-        "normalized_prediction": "38",
+        "normalized_prediction": "3/8",
         "scored_candidate": "۳/۸",
         "match_kind": "exact"
       }
@@ -884,7 +884,7 @@
           "۲۱ و یک‌چهارم",
           "بیست‌ویک و یک چهارم"
         ],
-        "normalized_prediction": "2125",
+        "normalized_prediction": "21.25",
         "scored_candidate": "21.25",
         "match_kind": "exact"
       }
@@ -919,7 +919,7 @@
           "۳.۶",
           "3.6"
         ],
-        "normalized_prediction": "36",
+        "normalized_prediction": "3.6",
         "scored_candidate": "۳.۶",
         "match_kind": "exact"
       }
@@ -982,7 +982,7 @@
           "۴.۸",
           "4.8"
         ],
-        "normalized_prediction": "48",
+        "normalized_prediction": "4.8",
         "scored_candidate": "۴.۸",
         "match_kind": "exact"
       }
@@ -998,7 +998,7 @@
           "1/6",
           "یک ششم"
         ],
-        "normalized_prediction": "16",
+        "normalized_prediction": "1/6",
         "scored_candidate": "۱/۶",
         "match_kind": "exact"
       }
@@ -1941,5 +1941,7 @@
     "peval-hard-reading-028",
     "peval-hard-culture-008",
     "peval-hard-culture-012"
-  ]
+  ],
+  "scoring_version": 2,
+  "rescored_at": "2026-12-24T00:22:46+00:00"
 }

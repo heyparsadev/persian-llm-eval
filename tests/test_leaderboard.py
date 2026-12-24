@@ -49,6 +49,51 @@ class LeaderboardTests(unittest.TestCase):
                 self.assertLessEqual(row["overall_score_ci_low"], row["overall_score"])
                 self.assertGreaterEqual(row["overall_score_ci_high"], row["overall_score"])
 
+    def test_mock_results_need_an_explicit_flag(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "smoke.json"
+            write_result(
+                path,
+                {
+                    "model_id": "smoke",
+                    "model_type": "mock",
+                    "revision": None,
+                    "backend": "mock",
+                    "task_scores": {"knowledge": {"score": 0.2, "n": 5}},
+                    "overall_score": 0.2,
+                    "run_config": {},
+                    "timestamp": "2026-05-01T00:00:00+00:00",
+                },
+            )
+            board = build_leaderboard([path])
+            self.assertEqual(board["main"] + board["reference"], [])
+            board = build_leaderboard([path], include_mock=True)
+            self.assertEqual([row["run"] for row in board["main"]], ["smoke"])
+
+    def test_scores_of_different_scoring_versions_are_not_ranked_together(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            paths = []
+            for name, version in (("old", {}), ("new", {"scoring_version": 2})):
+                paths.append(Path(tmp) / f"{name}.json")
+                write_result(
+                    paths[-1],
+                    {
+                        "model_id": name,
+                        "model_type": "api",
+                        "revision": None,
+                        "backend": "anthropic",
+                        "task_scores": {"knowledge": {"score": 0.5, "n": 2}},
+                        "overall_score": 0.5,
+                        "run_config": {},
+                        "timestamp": "2026-05-01T00:00:00+00:00",
+                        **version,
+                    },
+                )
+            with self.assertRaisesRegex(ValueError, "rescore"):
+                build_leaderboard(paths)
+            row = build_leaderboard(paths[1:])["reference"][0]
+            self.assertEqual(row["scoring_version"], 2)
+
     def test_split_comes_from_the_single_dataset_path(self):
         from persian_eval.leaderboard import result_split  # noqa: PLC0415
 

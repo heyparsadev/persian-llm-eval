@@ -1,9 +1,15 @@
 #!/usr/bin/env bash
+# Try the whole pipeline with the built-in mock model: no API key, no GPU, no cost.
+# Everything goes to demo/, so the published results and leaderboard stay untouched.
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
+PYTHON="${PYTHON:-python3}"
 
-python3 -m persian_eval.cli run --model smoke --backend mock --data data/persian_eval_v1.dev.jsonl --output results/smoke.json
-python3 -m persian_eval.cli run --model smoke-public --backend mock --data data/persian_eval_v1.public_eval.jsonl --output results/smoke_public.json
-python3 -m persian_eval.cli leaderboard build results/smoke.json results/smoke_public.json --output leaderboard/leaderboard.json --csv leaderboard/leaderboard.csv
-python3 scripts/build_static_leaderboard.py
+for split in dev public_eval; do
+  "$PYTHON" -m persian_eval.cli run --model smoke --backend mock \
+    --data "data/persian_eval_v1.$split.jsonl" --output "demo/smoke.$split.json"
+done
+"$PYTHON" -m persian_eval.cli leaderboard build demo/smoke.*.json --include-mock \
+  --output demo/leaderboard.json --csv demo/leaderboard.csv
+"$PYTHON" scripts/build_static_leaderboard.py --input demo/leaderboard.json --output demo/index.html

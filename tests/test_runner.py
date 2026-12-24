@@ -11,6 +11,7 @@ from persian_eval.cli import main
 from persian_eval.dataset import DatasetRecord
 from persian_eval.results import load_result
 from persian_eval.runner import rescore_result, run_records
+from persian_eval.scoring import SCORING_VERSION
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -200,6 +201,10 @@ class RunnerTests(unittest.TestCase):
             rescored = rescore_result(result, data_paths=[data])
         self.assertEqual(rescored["samples"][0]["meta"]["provider"], "Fake")
         self.assertEqual(rescored["usage"], result["usage"])
+        # The run date is evidence of what was run when; rescoring must not replace it.
+        self.assertEqual(rescored["timestamp"], result["timestamp"])
+        self.assertIn("rescored_at", rescored)
+        self.assertEqual(rescored["scoring_version"], SCORING_VERSION)
 
 
 class CliRunTests(unittest.TestCase):
@@ -225,6 +230,27 @@ class CliRunTests(unittest.TestCase):
             result = load_result(output)
             self.assertEqual(len(result["samples"]), 10)
             self.assertFalse(Path(f"{output}.partial.jsonl").exists())
+
+    def test_rescore_in_place_updates_only_outdated_files(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            paths = [Path(tmp) / "a.json", Path(tmp) / "b.json"]
+            data = str(ROOT / "data" / "persian_eval_v1.dev.jsonl")
+            for path in paths:
+                main(["run", "--model", "smoke", "--data", data, "--output", str(path)])
+            outdated = json.loads(paths[0].read_text(encoding="utf-8"))
+            del outdated["scoring_version"]
+            outdated["samples"][0]["score"] = 0.5
+            paths[0].write_text(json.dumps(outdated), encoding="utf-8")
+            current = paths[1].read_text(encoding="utf-8")
+
+            inputs = [str(path) for path in paths]
+            self.assertEqual(main(["rescore", *inputs, "--in-place"]), 0)
+            updated = load_result(paths[0])
+            self.assertEqual(updated["scoring_version"], SCORING_VERSION)
+            self.assertNotEqual(updated["samples"][0]["score"], 0.5)
+            self.assertEqual(paths[1].read_text(encoding="utf-8"), current)
+            # One output cannot hold two results.
+            self.assertEqual(main(["rescore", *inputs, "--output", str(Path(tmp) / "c.json")]), 1)
 
     def test_hf_backend_rejects_concurrency(self):
         code = main(

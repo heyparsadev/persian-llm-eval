@@ -15,7 +15,7 @@ from typing import Any
 from .backends import AnthropicBackend, APIError, BaseBackend
 from .dataset import DatasetRecord, load_records
 from .results import utc_now
-from .scoring import score_record
+from .scoring import SCORING_VERSION, score_record
 
 BATCH_POLL_SECONDS = 60
 BATCH_CUSTOM_ID = re.compile(r"^[a-zA-Z0-9_-]{1,64}$")
@@ -143,6 +143,7 @@ def run_records(
         "backend": backend.name,
         "task_scores": task_scores,
         "overall_score": overall_score,
+        "scoring_version": SCORING_VERSION,
         "run_config": run_config,
         "timestamp": utc_now(),
     }
@@ -445,7 +446,10 @@ def summarize_usage(metas: list[dict[str, Any]], predictions: list[str]) -> dict
 def rescore_result(
     result: dict[str, Any], *, data_paths: list[str | Path] | None = None
 ) -> dict[str, Any]:
-    """Re-apply current scoring rules to the saved predictions of a result file."""
+    """Re-apply current scoring rules to the saved predictions of a result file.
+
+    ``timestamp`` stays the time of the run; ``rescored_at`` records this pass.
+    """
 
     samples = result.get("samples")
     if not isinstance(samples, list) or not samples:
@@ -503,8 +507,9 @@ def rescore_result(
     rescored = dict(result)
     rescored["task_scores"] = task_scores
     rescored["overall_score"] = overall_score
+    rescored["scoring_version"] = SCORING_VERSION
+    rescored["rescored_at"] = utc_now()
     rescored["samples"] = new_samples
-    rescored["timestamp"] = utc_now()
     if dropped:
         rescored["dropped_samples"] = dropped
     return rescored

@@ -9,8 +9,9 @@ in this subdirectory for historical reference only.
 - **Dataset**: ran on Persian Eval v1 (20 items × 5 tracks = ~100 hard items
   total, before v1.1 expanded each track to 30 items). The current splits
   carry 150 items per split.
-- **Scoring**: the current scorer accepts contiguous token-subsequence
-  matches for `exact` and sliding-window F1 for short gold answers. These
+- **Scoring**: the current scorer (version 2) accepts an answer wrapped in a
+  sentence for `exact`, compares numbers as numbers, counts a ZWNJ compound as
+  one word, and uses sliding-window F1 for short gold answers. These
   legacy files were scored under the original strict equality rules and
   systematically under-rate any model whose final answer is embedded in a
   longer rationale.

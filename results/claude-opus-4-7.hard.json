@@ -9,7 +9,7 @@
       "n": 28
     },
     "hard_instruction": {
-      "score": 0.7333333333333333,
+      "score": 0.9666666666666667,
       "n": 30
     },
     "hard_math": {
@@ -25,7 +25,7 @@
       "n": 29
     }
   },
-  "overall_score": 0.8765982484948003,
+  "overall_score": 0.9232649151614669,
   "run_config": {
     "data": [
       "data/persian_eval_v1.hard.jsonl"
@@ -38,7 +38,7 @@
     "quantization": null,
     "reasoning_effort": null
   },
-  "timestamp": "2026-05-15T08:39:42+00:00",
+  "timestamp": "2026-05-14T12:56:40+00:00",
   "samples": [
     {
       "id": "peval-hard-reasoning-001",
@@ -186,16 +186,16 @@
       "id": "peval-hard-instruction-001",
       "track": "hard_instruction",
       "prediction": "نتیجه: مطالعه گروهی موجب می‌شود اعضا با گفت‌وگو و پرسش متقابل، بازخورد سازنده‌ای از یکدیگر دریافت کنند و نقاط ضعف خود را برطرف سازند. همچنین حضور دیگران، حس مسئولیت‌پذیری را افزایش داده و تمرکز افراد را روی موضوع درسی بیشتر می‌کند.",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "required_keywords": true,
           "forbidden": true,
           "min_words": true,
-          "max_words": false,
+          "max_words": true,
           "required_prefix": true
         },
-        "constraint_score": 0.8
+        "constraint_score": 1.0
       }
     },
     {
@@ -621,7 +621,7 @@
           "۲ و ۲/۳ ساعت",
           "2 و ۲/۳"
         ],
-        "normalized_prediction": "83 ساعت",
+        "normalized_prediction": "8/3 ساعت",
         "scored_candidate": "۸/۳ ساعت",
         "match_kind": "subsequence"
       }
@@ -644,7 +644,7 @@
           "57.143",
           "۵۷.۱۴۲۸"
         ],
-        "normalized_prediction": "5714",
+        "normalized_prediction": "57.14",
         "scored_candidate": "۵۷.۱۴",
         "match_kind": "exact"
       }
@@ -675,7 +675,7 @@
           "۲/۱۵",
           "2/15"
         ],
-        "normalized_prediction": "215",
+        "normalized_prediction": "2/15",
         "scored_candidate": "۲/۱۵",
         "match_kind": "exact"
       }
@@ -830,7 +830,7 @@
           "۱/۳",
           "1/3"
         ],
-        "normalized_prediction": "13",
+        "normalized_prediction": "1/3",
         "scored_candidate": "۱/۳",
         "match_kind": "exact"
       }
@@ -866,7 +866,7 @@
           "3/۸",
           "۳/8"
         ],
-        "normalized_prediction": "38",
+        "normalized_prediction": "3/8",
         "scored_candidate": "۳/۸",
         "match_kind": "exact"
       }
@@ -884,7 +884,7 @@
           "۲۱ و یک‌چهارم",
           "بیست‌ویک و یک چهارم"
         ],
-        "normalized_prediction": "2125",
+        "normalized_prediction": "21.25",
         "scored_candidate": "۲۱٫۲۵",
         "match_kind": "exact"
       }
@@ -919,7 +919,7 @@
           "۳.۶",
           "3.6"
         ],
-        "normalized_prediction": "36",
+        "normalized_prediction": "3.6",
         "scored_candidate": "۳٫۶",
         "match_kind": "exact"
       }
@@ -982,7 +982,7 @@
           "۴.۸",
           "4.8"
         ],
-        "normalized_prediction": "48 روز",
+        "normalized_prediction": "4.8 روز",
         "scored_candidate": "۴.۸ روز",
         "match_kind": "subsequence"
       }
@@ -998,7 +998,7 @@
           "1/6",
           "یک ششم"
         ],
-        "normalized_prediction": "16",
+        "normalized_prediction": "1/6",
         "scored_candidate": "۱/۶",
         "match_kind": "exact"
       }
@@ -1289,16 +1289,16 @@
       "id": "peval-hard-instruction-007",
       "track": "hard_instruction",
       "prediction": "از نظر امنیتی، انتخاب یک رمز عبور قوی نقشی کلیدی در حفاظت از حساب‌های کاربری دارد. هرچه رمز عبور پیچیده‌تر باشد، فرآیند احراز هویت مطمئن‌تر خواهد بود و نفوذگران به‌سختی می‌توانند به اطلاعات شخصی دسترسی پیدا کنند. بنابراین استفاده از ترکیب حروف بزرگ، کوچک و نمادها ضروری است.",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "required_keywords": true,
           "forbidden": true,
           "min_words": true,
-          "max_words": false,
+          "max_words": true,
           "required_prefix": true
         },
-        "constraint_score": 0.8
+        "constraint_score": 1.0
       }
     },
     {
@@ -1402,16 +1402,16 @@
       "id": "peval-hard-instruction-014",
       "track": "hard_instruction",
       "prediction": "مهندس نرم‌افزار جوان با تمرکز بر توسعه بک‌اند و طراحی سرویس‌های مقیاس‌پذیر. علاقه‌مند به یادگیری فناوری‌های نوین، حل مسائل پیچیده و بهبود کیفیت کد. تجربه‌ای ارزشمند در همکاری تیمی، توسعه چابک و پیاده‌سازی APIهای کارآمد دارم و همواره در پی رشد حرفه‌ای و ساخت محصولات اثرگذار هستم.",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "required_keywords": true,
           "forbidden": true,
           "min_words": true,
-          "max_words": false,
+          "max_words": true,
           "required_prefix": true
         },
-        "constraint_score": 0.8
+        "constraint_score": 1.0
       }
     },
     {
@@ -1435,16 +1435,16 @@
       "id": "peval-hard-instruction-016",
       "track": "hard_instruction",
       "prediction": "برای امنیت بیشتر و جلوگیری از خطرات احتمالی، لطفاً نسبت به به‌روزرسانی مرورگر خود اقدام کنید؛ نسخه‌های قدیمی در برابر تهدیدات اینترنتی آسیب‌پذیرند و تجربه‌ی کاربری مناسبی ارائه نمی‌دهند.",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "required_keywords": true,
-          "forbidden": false,
+          "forbidden": true,
           "min_words": true,
           "max_words": true,
           "required_prefix": true
         },
-        "constraint_score": 0.8
+        "constraint_score": 1.0
       }
     },
     {
@@ -1531,31 +1531,31 @@
       "id": "peval-hard-instruction-022",
       "track": "hard_instruction",
       "prediction": "رشد فروش شرکت ما در ماه‌های اخیر نتیجه ترکیبی از چند عامل کلیدی بوده است؛ ورود موفق به یک بازار جدید منطقه‌ای، بهبود چشمگیر کیفیت خدمات پس از فروش و افزایش رضایت مشتریان، در کنار سرمایه‌گذاری هدفمند بر تبلیغات دیجیتال و توسعه محصولات نوآورانه، مجموعاً این جهش را رقم زده‌اند.",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "required_keywords": true,
           "forbidden": true,
           "min_words": true,
-          "max_words": false,
+          "max_words": true,
           "required_prefix": true
         },
-        "constraint_score": 0.8
+        "constraint_score": 1.0
       }
     },
     {
       "id": "peval-hard-instruction-023",
       "track": "hard_instruction",
       "prediction": "جناب آقای دکتر،\n\nبا سلام و احترام، با توجه به دانش و تجربه ارزشمند جنابعالی، مفتخر خواهیم شد در یک گفت‌وگوی تخصصی در پادکست ما حضور یابید. خواهشمندیم در صورت تمایل، زمان مناسب را اعلام بفرمایید تا هماهنگی‌های لازم انجام شود. با سپاس فراوان.",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "required_keywords": true,
           "forbidden": true,
           "min_words": true,
-          "max_words": false
+          "max_words": true
         },
-        "constraint_score": 0.75
+        "constraint_score": 1.0
       }
     },
     {
@@ -1642,16 +1642,16 @@
       "id": "peval-hard-instruction-029",
       "track": "hard_instruction",
       "prediction": "همکاران گرامی،\n\nبه اطلاع می‌رساند نشستی با هدف هم‌فکری پیرامون فرهنگ سازمانی و بررسی راهکارهای ارتقای آن برگزار می‌شود. حضور و مشارکت فعال شما در این جلسه، نقشی ارزشمند در شکل‌گیری ایده‌های نو و تقویت همدلی میان اعضای مجموعه خواهد داشت.\n\nبا سپاس از همراهی شما.",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "required_keywords": true,
           "forbidden": true,
           "min_words": true,
-          "max_words": false,
+          "max_words": true,
           "required_prefix": true
         },
-        "constraint_score": 0.8
+        "constraint_score": 1.0
       }
     },
     {
@@ -1941,5 +1941,7 @@
     "peval-hard-reading-028",
     "peval-hard-culture-008",
     "peval-hard-culture-012"
-  ]
+  ],
+  "scoring_version": 2,
+  "rescored_at": "2026-12-24T00:22:46+00:00"
 }

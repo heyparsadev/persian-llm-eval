@@ -9,7 +9,7 @@
       "n": 30
     },
     "instruction": {
-      "score": 0.5333333333333333,
+      "score": 0.8333333333333334,
       "n": 30
     },
     "knowledge": {
@@ -25,7 +25,7 @@
       "n": 29
     }
   },
-  "overall_score": 0.843410525129592,
+  "overall_score": 0.9034105251295921,
   "run_config": {
     "data": [
       "data/persian_eval_v1.public_eval.jsonl"
@@ -38,7 +38,7 @@
     "quantization": null,
     "reasoning_effort": null
   },
-  "timestamp": "2026-05-15T08:39:41+00:00",
+  "timestamp": "2026-05-14T12:43:49+00:00",
   "samples": [
     {
       "id": "peval-public-knowledge-001",
@@ -231,15 +231,15 @@
       "id": "peval-public-instruction-004",
       "track": "instruction",
       "prediction": "کتاب بهترین دوست انسان در تنهایی و سفر است.",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "min_words": true,
           "max_words": true,
           "required_prefix": true,
-          "required_suffix": false
+          "required_suffix": true
         },
-        "constraint_score": 0.75
+        "constraint_score": 1.0
       }
     },
     {
@@ -1234,14 +1234,14 @@
       "id": "peval-public-instruction-005",
       "track": "instruction",
       "prediction": "# پیام دعوت\n\nسلام! فردا صبح ساعت ۷ می‌رم پارک. دوست داشتم تو هم همراهم باشی. یک پیاده‌روی خوب و تازه‌کننده خواهد بود. می‌خوای بیای؟",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "required_keywords": true,
           "min_words": true,
-          "max_words": false
+          "max_words": true
         },
-        "constraint_score": 0.6666666666666666
+        "constraint_score": 1.0
       }
     },
     {
@@ -1278,30 +1278,30 @@
       "id": "peval-public-instruction-008",
       "track": "instruction",
       "prediction": "مطالعه منظم و مستمر باعث افزایش دانش و بهبود تفکر انسان می‌شود و هر کتاب.",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "required_keywords": true,
           "min_words": true,
           "max_words": true,
-          "required_suffix": false
+          "required_suffix": true
         },
-        "constraint_score": 0.75
+        "constraint_score": 1.0
       }
     },
     {
       "id": "peval-public-instruction-009",
       "track": "instruction",
       "prediction": "صرفه‌جویی در آب یکی از مهم‌ترین وظایف ما است. بسته کردن شیر آب هنگام شستشو و استفاده از دوش کوتاه‌مدت می‌تواند مقدار زیادی آب را صرفه‌جویی کند. این عادات ساده به حفاظت از منابع آبی کمک می‌کند.",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "required_keywords": true,
           "forbidden": true,
           "min_words": true,
-          "max_words": false
+          "max_words": true
         },
-        "constraint_score": 0.75
+        "constraint_score": 1.0
       }
     },
     {
@@ -1323,29 +1323,29 @@
       "id": "peval-public-instruction-011",
       "track": "instruction",
       "prediction": "# چرخه آب\n\nآب دریا توسط خورشید گرم می‌شود و بخار می‌شود. این بخار به آسمان بالا می‌رود و ابر تشکیل می‌دهد. وقتی ابر سرد شود، باران می‌بارد و آب دوباره به زمین برمی‌گردد.",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "required_keywords": true,
           "min_words": true,
-          "max_words": false
+          "max_words": true
         },
-        "constraint_score": 0.6666666666666666
+        "constraint_score": 1.0
       }
     },
     {
       "id": "peval-public-instruction-012",
       "track": "instruction",
       "prediction": "سلام! من یک دستیار هوشمند فارسی هستم. هدف من کمک به یادگیری و پاسخ‌دهی به سؤالات شما به‌صورت دقیق و ساده است. خوشحال می‌شوم با شما همکاری کنم.",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "required_keywords": true,
           "min_words": true,
-          "max_words": false,
+          "max_words": true,
           "required_prefix": true
         },
-        "constraint_score": 0.75
+        "constraint_score": 1.0
       }
     },
     {
@@ -1381,14 +1381,14 @@
       "id": "peval-public-instruction-015",
       "track": "instruction",
       "prediction": "# معرفی کتاب\n\nکتاب «شازده کوچک» اثر آنتوان دو سنت‌اگزوپری یکی از زیباترین آثار ادبی جهان است. این داستان فلسفی درباره یک شاهزاده کوچک است که از سیاره خود سفر می‌کند. کتاب با زبانی ساده اما عمیق، درس‌های زندگی را به خواننده منتقل می‌کند.",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "required_keywords": true,
           "min_words": true,
-          "max_words": false
+          "max_words": true
         },
-        "constraint_score": 0.6666666666666666
+        "constraint_score": 1.0
       }
     },
     {
@@ -1425,15 +1425,15 @@
       "id": "peval-public-instruction-018",
       "track": "instruction",
       "prediction": "تبریک به تو برای این موفقیت درخشان که ثمره تلاش و پشتکار تو است.",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "min_words": true,
           "max_words": true,
           "required_prefix": true,
-          "required_suffix": false
+          "required_suffix": true
         },
-        "constraint_score": 0.75
+        "constraint_score": 1.0
       }
     },
     {
@@ -1454,15 +1454,15 @@
       "id": "peval-public-instruction-020",
       "track": "instruction",
       "prediction": "اگر هر شب زود بخوابی، بدنت استراحت کافی می‌گیرد و توانایی تمرکز و یادگیری افزایش می‌یابد، بهتر است.",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "min_words": true,
           "max_words": true,
           "required_prefix": true,
-          "required_suffix": false
+          "required_suffix": true
         },
-        "constraint_score": 0.75
+        "constraint_score": 1.0
       }
     },
     {
@@ -1900,5 +1900,7 @@
   ],
   "dropped_samples": [
     "peval-public-shortqa-027"
-  ]
+  ],
+  "scoring_version": 2,
+  "rescored_at": "2026-12-24T00:22:46+00:00"
 }

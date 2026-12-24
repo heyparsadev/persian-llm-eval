@@ -9,7 +9,7 @@
       "n": 28
     },
     "hard_instruction": {
-      "score": 0.8666666666666667,
+      "score": 0.9333333333333333,
       "n": 30
     },
     "hard_math": {
@@ -25,7 +25,7 @@
       "n": 29
     }
   },
-  "overall_score": 0.8806378014000519,
+  "overall_score": 0.8939711347333852,
   "run_config": {
     "data": [
       "data/persian_eval_v1.hard.jsonl"
@@ -965,7 +965,7 @@
           "۲ و ۲/۳ ساعت",
           "2 و ۲/۳"
         ],
-        "normalized_prediction": "83 ساعت حدود 267 ساعت یا 2 ساعت و 40 دقیقه",
+        "normalized_prediction": "8/3 ساعت حدود 2.67 ساعت یا 2 ساعت و 40 دقیقه",
         "scored_candidate": "۸/۳ ساعت (حدود ۲٫۶۷ ساعت یا ۲ ساعت و ۴۰ دقیقه)",
         "match_kind": "subsequence"
       },
@@ -995,7 +995,7 @@
           "57.143",
           "۵۷.۱۴۲۸"
         ],
-        "normalized_prediction": "5714 کیلومتر بر ساعت حدود 4007",
+        "normalized_prediction": "57.14 کیلومتر بر ساعت حدود 400/7",
         "scored_candidate": "۵۷٫۱۴ کیلومتر بر ساعت (حدود ۴۰۰/۷)",
         "match_kind": "subsequence"
       },
@@ -1040,7 +1040,7 @@
           "۲/۱۵",
           "2/15"
         ],
-        "normalized_prediction": "215",
+        "normalized_prediction": "2/15",
         "scored_candidate": "۲/۱۵",
         "match_kind": "exact"
       },
@@ -1211,8 +1211,8 @@
           "30",
           "سی"
         ],
-        "normalized_prediction": "ages 235 sum 10 parts → 12 each → 24 36 60 the middle persons age increases by 2 each year — the question asks the oldests age after 5 years the oldest ages normally 605 65 the middle age increases 2 per year is a distractor though it could be interpreted as the middle ones age growing by 2 yearly 361046 not exceeding 60 so the oldest is 65 65",
-        "scored_candidate": "ages: 2:3:5 sum 10 parts → 12 each → 24, 36, 60. The middle person's age increases by 2 each year — the question asks the oldest's age after 5 years. The oldest ages normally: 60+5 = 65. The \"middle age increases 2 per year\" is a distractor, though it could be interpreted as the middle one's age growing by 2 yearly (36+10=46, not exceeding 60). So the oldest is 65.\n\n۶۵",
+        "normalized_prediction": "65",
+        "scored_candidate": "۶۵",
         "match_kind": "none"
       },
       "meta": {
@@ -1258,8 +1258,8 @@
           "۱/۳",
           "1/3"
         ],
-        "normalized_prediction": "مجموع بزرگ تر از 9 یعنی 10 11 یا 12 به ترتیب 3 2 و 1 حالت که در کل 6 حالت از 36 است 16",
-        "scored_candidate": "مجموع بزرگ‌تر از ۹ یعنی ۱۰، ۱۱ یا ۱۲: به ترتیب ۳، ۲ و ۱ حالت، که در کل ۶ حالت از ۳۶ است.\n\n۱/۶",
+        "normalized_prediction": "1/6",
+        "scored_candidate": "۱/۶",
         "match_kind": "none"
       },
       "meta": {
@@ -1308,7 +1308,7 @@
           "3/۸",
           "۳/8"
         ],
-        "normalized_prediction": "38",
+        "normalized_prediction": "3/8",
         "scored_candidate": "۳/۸",
         "match_kind": "exact"
       },
@@ -1333,7 +1333,7 @@
           "۲۱ و یک‌چهارم",
           "بیست‌ویک و یک چهارم"
         ],
-        "normalized_prediction": "2125",
+        "normalized_prediction": "21.25",
         "scored_candidate": "۲۱٫۲۵",
         "match_kind": "exact"
       },
@@ -1382,7 +1382,7 @@
           "۳.۶",
           "3.6"
         ],
-        "normalized_prediction": "36 ساعت",
+        "normalized_prediction": "3.6 ساعت",
         "scored_candidate": "۳٫۶ ساعت",
         "match_kind": "subsequence"
       },
@@ -1473,7 +1473,7 @@
           "۴.۸",
           "4.8"
         ],
-        "normalized_prediction": "48 روز",
+        "normalized_prediction": "4.8 روز",
         "scored_candidate": "۴٫۸ روز",
         "match_kind": "subsequence"
       },
@@ -1496,7 +1496,7 @@
           "1/6",
           "یک ششم"
         ],
-        "normalized_prediction": "16",
+        "normalized_prediction": "1/6",
         "scored_candidate": "۱/۶",
         "match_kind": "exact"
       },
@@ -1960,16 +1960,16 @@
       "id": "peval-hard-instruction-006",
       "track": "hard_instruction",
       "prediction": "همکاری در تیم باعث می‌شود اعضا با داشتن هدف مشترک، توانایی‌های خود را کنار هم قرار دهند. دریافت بازخورد مداوم از همکاران، کیفیت کار را بهبود می‌دهد، خطاها را کاهش می‌دهد و مسیر یادگیری و رشد فردی و گروهی را هموار می‌کند.",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "required_keywords": true,
           "forbidden": true,
           "min_words": true,
-          "max_words": false,
+          "max_words": true,
           "required_prefix": true
         },
-        "constraint_score": 0.8
+        "constraint_score": 1.0
       },
       "meta": {
         "served_model": "claude-sonnet-5-5",
@@ -2076,16 +2076,16 @@
       "id": "peval-hard-instruction-011",
       "track": "hard_instruction",
       "prediction": "دعوت می‌کنیم در کارگاه آنلاین «مهارت‌های ارائه مؤثر» شرکت کنید؛ شنبه ساعت ۱۸، همراه با تمرین عملی و پرسش و پاسخ. برای ثبت‌نام، از طریق لینک زیر اقدام کنید و ظرفیت محدود را از دست ندهید.\n\nلینک ثبت‌نام: [درج لینک]",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "required_keywords": true,
           "forbidden": true,
           "min_words": true,
-          "max_words": false,
+          "max_words": true,
           "required_prefix": true
         },
-        "constraint_score": 0.8
+        "constraint_score": 1.0
       },
       "meta": {
         "served_model": "claude-sonnet-5-5",
@@ -2964,5 +2964,7 @@
         "cost_usd": 0.000265
       }
     }
-  ]
+  ],
+  "scoring_version": 2,
+  "rescored_at": "2026-12-24T00:22:46+00:00"
 }

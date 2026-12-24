@@ -5,7 +5,7 @@
   "backend": "anthropic",
   "task_scores": {
     "practical_creative": {
-      "score": 0.96,
+      "score": 1.0,
       "n": 25
     },
     "practical_editing": {
@@ -25,11 +25,11 @@
       "n": 25
     },
     "practical_writing": {
-      "score": 0.76,
+      "score": 0.8,
       "n": 25
     }
   },
-  "overall_score": 0.9436666666666667,
+  "overall_score": 0.957,
   "run_config": {
     "data": [
       "data/persian_eval_v1.practical.jsonl"
@@ -503,14 +503,14 @@
       "id": "peval-practical-writing-022",
       "track": "practical_writing",
       "prediction": "سلام، وقت‌بخیر. ببخشید مزاحم می‌شوم. شب‌ها صدای موسیقی کمی بلند به واحد ما می‌رسد و استراحت را سخت می‌کند. اگر امکان دارد در ساعات شب صدا را کمتر کنید، ممنون می‌شوم. لطف شما را قدردانم.",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "forbidden": true,
-          "max_words": false,
+          "max_words": true,
           "required_any": true
         },
-        "constraint_score": 0.6666666666666666
+        "constraint_score": 1.0
       },
       "meta": {
         "served_model": "claude-sonnet-5-5",
@@ -2984,14 +2984,14 @@
       "id": "peval-practical-creative-013",
       "track": "practical_creative",
       "prediction": "بچه‌های بازیگوش بالاخره بستنی بزرگ بخریدند.",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "min_words": true,
-          "max_words": false,
+          "max_words": true,
           "word_initial": true
         },
-        "constraint_score": 0.6666666666666666
+        "constraint_score": 1.0
       },
       "meta": {
         "served_model": "claude-sonnet-5-5",
@@ -3141,7 +3141,7 @@
         ],
         "normalized_prediction": "حفره چاله",
         "scored_candidate": "حفره (چاله)",
-        "match_kind": "subsequence"
+        "match_kind": "spacing"
       },
       "meta": {
         "served_model": "claude-sonnet-5-5",
@@ -3256,5 +3256,7 @@
         "cost_usd": 0.00207
       }
     }
-  ]
+  ],
+  "scoring_version": 2,
+  "rescored_at": "2026-12-24T00:22:46+00:00"
 }

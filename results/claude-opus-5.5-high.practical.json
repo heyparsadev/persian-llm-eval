@@ -5,7 +5,7 @@
   "backend": "anthropic",
   "task_scores": {
     "practical_creative": {
-      "score": 0.92,
+      "score": 0.96,
       "n": 25
     },
     "practical_editing": {
@@ -25,11 +25,11 @@
       "n": 25
     },
     "practical_writing": {
-      "score": 0.88,
+      "score": 0.92,
       "n": 25
     }
   },
-  "overall_score": 0.9436666666666667,
+  "overall_score": 0.957,
   "run_config": {
     "data": [
       "data/persian_eval_v1.practical.jsonl"
@@ -461,15 +461,15 @@
       "id": "peval-practical-writing-020",
       "track": "practical_writing",
       "prediction": "۱. آب را در کتری بجوشانید و قوری را با کمی آب جوش گرم کنید.\n۲. به ازای هر لیوان یک قاشق چای‌خوری چای خشک در قوری بریزید.\n۳. آب جوش را روی چای بریزید و قوری را روی کتری با شعله‌ی ملایم بگذارید.\n۴. بگذارید ۱۰ تا ۱۵ دقیقه دم بکشد، سپس در استکان بریزید و سرو کنید.",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "required_keywords": true,
-          "max_words": false,
+          "max_words": true,
           "required_any": true,
           "line_count": true
         },
-        "constraint_score": 0.75
+        "constraint_score": 1.0
       },
       "meta": {
         "served_model": "claude-opus-5-5",
@@ -2862,14 +2862,15 @@
       "id": "peval-practical-creative-007",
       "track": "practical_creative",
       "prediction": "**بحر نیلگون هر صبح موج سفید و خروشنده به سوی شن می‌فرستد.**\n\n(۱۲ کلمه، بدون «ا» و «آ»)",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "min_words": true,
           "required_any": true,
-          "forbidden_chars": false
+          "forbidden_chars": true
         },
-        "constraint_score": 0.6666666666666666
+        "constraint_score": 1.0,
+        "scored_text": "بحر نیلگون هر صبح موج سفید و خروشنده به سوی شن می‌فرستد."
       },
       "meta": {
         "served_model": "claude-opus-5-5",
@@ -3259,5 +3260,7 @@
         "cost_usd": 0.0031
       }
     }
-  ]
+  ],
+  "scoring_version": 2,
+  "rescored_at": "2026-12-24T00:22:46+00:00"
 }

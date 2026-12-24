@@ -9,7 +9,7 @@
       "n": 28
     },
     "hard_instruction": {
-      "score": 0.7666666666666667,
+      "score": 0.9333333333333333,
       "n": 30
     },
     "hard_math": {
@@ -25,7 +25,7 @@
       "n": 29
     }
   },
-  "overall_score": 0.8561740558292282,
+  "overall_score": 0.8895073891625616,
   "run_config": {
     "data": [
       "data/persian_eval_v1.hard.jsonl"
@@ -965,7 +965,7 @@
           "۲ و ۲/۳ ساعت",
           "2 و ۲/۳"
         ],
-        "normalized_prediction": "83 ساعت حدود 267 ساعت",
+        "normalized_prediction": "8/3 ساعت حدود 2.67 ساعت",
         "scored_candidate": "۸/۳ ساعت (حدود ۲٫۶۷ ساعت)",
         "match_kind": "subsequence"
       },
@@ -1040,7 +1040,7 @@
           "۲/۱۵",
           "2/15"
         ],
-        "normalized_prediction": "215",
+        "normalized_prediction": "2/15",
         "scored_candidate": "۲/۱۵",
         "match_kind": "exact"
       },
@@ -1258,7 +1258,7 @@
           "۱/۳",
           "1/3"
         ],
-        "normalized_prediction": "16",
+        "normalized_prediction": "1/6",
         "scored_candidate": "۱/۶",
         "match_kind": "none"
       },
@@ -1308,7 +1308,7 @@
           "3/۸",
           "۳/8"
         ],
-        "normalized_prediction": "38",
+        "normalized_prediction": "3/8",
         "scored_candidate": "۳/۸",
         "match_kind": "exact"
       },
@@ -1333,7 +1333,7 @@
           "۲۱ و یک‌چهارم",
           "بیست‌ویک و یک چهارم"
         ],
-        "normalized_prediction": "2125",
+        "normalized_prediction": "21.25",
         "scored_candidate": "۲۱٫۲۵",
         "match_kind": "exact"
       },
@@ -1382,7 +1382,7 @@
           "۳.۶",
           "3.6"
         ],
-        "normalized_prediction": "36 ساعت یعنی 3 ساعت و 36 دقیقه",
+        "normalized_prediction": "3.6 ساعت یعنی 3 ساعت و 36 دقیقه",
         "scored_candidate": "۳٫۶ ساعت (یعنی ۳ ساعت و ۳۶ دقیقه)",
         "match_kind": "subsequence"
       },
@@ -1426,7 +1426,7 @@
         "accepted": [
           "جمعه"
         ],
-        "normalized_prediction": "200 ÷ 7 باقی مانده 4 دارد پس 200 روز دیگر پنجشنبه است",
+        "normalized_prediction": "200 7 باقی مانده 4 دارد پس 200 روز دیگر پنجشنبه است",
         "scored_candidate": "۲۰۰ ÷ ۷ باقی‌مانده ۴ دارد، پس ۲۰۰ روز دیگر پنجشنبه است.",
         "match_kind": "none"
       },
@@ -1473,7 +1473,7 @@
           "۴.۸",
           "4.8"
         ],
-        "normalized_prediction": "48 روز",
+        "normalized_prediction": "4.8 روز",
         "scored_candidate": "۴٫۸ روز",
         "match_kind": "subsequence"
       },
@@ -1496,7 +1496,7 @@
           "1/6",
           "یک ششم"
         ],
-        "normalized_prediction": "16",
+        "normalized_prediction": "1/6",
         "scored_candidate": "۱/۶",
         "match_kind": "exact"
       },
@@ -2006,17 +2006,17 @@
       "id": "peval-hard-instruction-008",
       "track": "hard_instruction",
       "prediction": "اگر دانشجو اولویت کارها را مشخص کند و برنامه‌اش را در تقویم بنویسد، استرس امتحان کم می‌شود، کارها به‌موقع تمام می‌شوند و زمان بیشتری برای استراحت و یادگیری عمیق باقی می‌ماند و نتیجه بهتر می‌شود",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "required_keywords": true,
           "forbidden": true,
           "min_words": true,
-          "max_words": false,
+          "max_words": true,
           "required_prefix": true,
           "required_suffix": true
         },
-        "constraint_score": 0.8333333333333334
+        "constraint_score": 1.0
       },
       "meta": {
         "served_model": "claude-sonnet-5-5",
@@ -2053,16 +2053,16 @@
       "id": "peval-hard-instruction-010",
       "track": "hard_instruction",
       "prediction": "درست می‌فرمایید، سفارش شما با تأخیر رسیده و بابت این بی‌نظمی از شما پوزش می‌خواهیم. برای جبران، هزینه ارسال این سفارش را بازمی‌گردانیم و تخفیف ویژه‌ای برای خرید بعدی شما در نظر می‌گیریم.",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "required_keywords": true,
           "forbidden": true,
           "min_words": true,
-          "max_words": false,
+          "max_words": true,
           "required_prefix": true
         },
-        "constraint_score": 0.8
+        "constraint_score": 1.0
       },
       "meta": {
         "served_model": "claude-sonnet-5-5",
@@ -2099,16 +2099,16 @@
       "id": "peval-hard-instruction-012",
       "track": "hard_instruction",
       "prediction": "به‌طور کلی، ورزش روزانه قلب را قوی‌تر می‌کند، فشار خون و استرس را کاهش می‌دهد و کیفیت خواب را بهتر می‌کند. همچنین انرژی، تمرکز و خلق‌وخو را افزایش می‌دهد و به کنترل وزن و سلامت عضلات و استخوان‌ها کمک می‌کند.",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "required_keywords": true,
           "forbidden": true,
           "min_words": true,
-          "max_words": false,
+          "max_words": true,
           "required_prefix": true
         },
-        "constraint_score": 0.8
+        "constraint_score": 1.0
       },
       "meta": {
         "served_model": "claude-sonnet-5-5",
@@ -2238,16 +2238,16 @@
       "id": "peval-hard-instruction-018",
       "track": "hard_instruction",
       "prediction": "مسابقه عکاسی «نگاه تازه» با موضوع زندگی شهری برگزار می‌شود. علاقه‌مندان تا پایان ماه آینده می‌توانند بهترین قاب‌های خود را ارسال کنند. داوری آثار بر عهده هیئتی از عکاسان حرفه‌ای است و به نفر اول جایزه نقدی و لوح تقدیر تعلق می‌گیرد. منتظر دیدن تصاویر شما هستیم.",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "required_keywords": true,
           "forbidden": true,
           "min_words": true,
-          "max_words": false,
+          "max_words": true,
           "required_prefix": true
         },
-        "constraint_score": 0.8
+        "constraint_score": 1.0
       },
       "meta": {
         "served_model": "claude-sonnet-5-5",
@@ -2307,16 +2307,16 @@
       "id": "peval-hard-instruction-021",
       "track": "hard_instruction",
       "prediction": "پشتیبان‌گیری منظم از داده‌ها شما را در برابر از دست رفتن اطلاعات ناشی از خرابی دستگاه، حمله بدافزار یا خطای انسانی محافظت می‌کند. با داشتن نسخه‌های به‌روز، بازیابی فایل‌ها سریع و ساده می‌شود و هزینه و استرس کاهش می‌یابد.",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "required_keywords": true,
           "forbidden": true,
           "min_words": true,
-          "max_words": false,
+          "max_words": true,
           "required_prefix": true
         },
-        "constraint_score": 0.8
+        "constraint_score": 1.0
       },
       "meta": {
         "served_model": "claude-sonnet-5-5",
@@ -2964,5 +2964,7 @@
         "cost_usd": 0.000264
       }
     }
-  ]
+  ],
+  "scoring_version": 2,
+  "rescored_at": "2026-12-24T00:22:47+00:00"
 }

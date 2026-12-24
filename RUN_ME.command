@@ -5,23 +5,51 @@ cd "$(dirname "$0")"
 
 echo "== Persian LLM Eval: local demo =="
 
-if ! command -v python3 >/dev/null 2>&1; then
-  echo "python3 was not found. Please install Python 3 first."
+# The package needs Python 3.10 or newer, but the python3 that macOS ships is 3.9,
+# so look for a newer one before giving up.
+is_supported() {
+  "$1" -c 'import sys; sys.exit(sys.version_info < (3, 10))' >/dev/null 2>&1
+}
+
+find_python() {
+  local candidate found
+  for candidate in .venv/bin/python python3.14 python3.13 python3.12 python3.11 python3.10 \
+    python3 /opt/homebrew/bin/python3 /usr/local/bin/python3; do
+    if is_supported "$candidate"; then
+      command -v "$candidate"
+      return
+    fi
+  done
+  for candidate in uv "$HOME/.local/bin/uv" /opt/homebrew/bin/uv; do
+    if found="$("$candidate" python find '>=3.10' 2>/dev/null)" && is_supported "$found"; then
+      echo "$found"
+      return
+    fi
+  done
+  return 1
+}
+
+if ! PYTHON="$(find_python)"; then
+  echo
+  echo "این پروژه به پایتون ۳٫۱۰ یا بالاتر نیاز دارد و روی این مک پیدا نشد."
+  echo "از نشانی زیر نصبش کن و دوباره روی همین فایل دابل‌کلیک کن:"
+  echo "Python 3.10 or newer is needed. Install it from the page below, then run this again:"
+  echo "  https://www.python.org/downloads/"
   exit 1
 fi
+export PYTHON
+echo "Using $("$PYTHON" --version) ($PYTHON)"
 
-python3 -m unittest discover -s tests
-python3 -m persian_eval.cli validate --dataset data/persian_eval_v1.dev.jsonl data/persian_eval_v1.public_eval.jsonl
-python3 -m persian_eval.cli leakage data/persian_eval_v1.dev.jsonl data/persian_eval_v1.public_eval.jsonl
-python3 -m persian_eval.cli run --model smoke --backend mock --data data/persian_eval_v1.dev.jsonl --output results/smoke.json
-python3 -m persian_eval.cli run --model smoke-public --backend mock --data data/persian_eval_v1.public_eval.jsonl --output results/smoke_public.json
-python3 -m persian_eval.cli leaderboard build results/smoke.json results/smoke_public.json --output leaderboard/leaderboard.json --csv leaderboard/leaderboard.csv
-python3 scripts/build_static_leaderboard.py
+"$PYTHON" -m unittest discover -b -s tests
+"$PYTHON" -m persian_eval.cli validate --dataset data/persian_eval_v1.*.jsonl
+"$PYTHON" -m persian_eval.cli leakage data/persian_eval_v1.*.jsonl
+bash scripts/run_demo.sh
 
 echo
-echo "Done."
-echo "Leaderboard JSON: leaderboard/leaderboard.json"
-echo "Leaderboard CSV: leaderboard/leaderboard.csv"
-echo "Leaderboard HTML: leaderboard/index.html"
+echo "Done. The demo leaderboard is in demo/index.html (made-up answers, not real results)."
+echo "The published leaderboard is in leaderboard/index.html."
+if [ -t 1 ] && command -v open >/dev/null 2>&1; then
+  open demo/index.html
+fi
 echo
 echo "You can close this window."

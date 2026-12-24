@@ -9,7 +9,7 @@
       "n": 28
     },
     "hard_instruction": {
-      "score": 0.9,
+      "score": 0.9666666666666667,
       "n": 30
     },
     "hard_math": {
@@ -25,7 +25,7 @@
       "n": 29
     }
   },
-  "overall_score": 0.896909986565159,
+  "overall_score": 0.9102433198984923,
   "run_config": {
     "data": [
       "data/persian_eval_v1.hard.jsonl"
@@ -966,7 +966,7 @@
           "۲ و ۲/۳ ساعت",
           "2 و ۲/۳"
         ],
-        "normalized_prediction": "83 ساعت 2 ساعت و 40 دقیقه",
+        "normalized_prediction": "8/3 ساعت 2 ساعت و 40 دقیقه",
         "scored_candidate": "۸/۳ ساعت (۲ ساعت و ۴۰ دقیقه)",
         "match_kind": "subsequence"
       },
@@ -996,7 +996,7 @@
           "57.143",
           "۵۷.۱۴۲۸"
         ],
-        "normalized_prediction": "4007 ≈ 5714 کیلومتر بر ساعت",
+        "normalized_prediction": "400/7 57.14 کیلومتر بر ساعت",
         "scored_candidate": "۴۰۰/۷ ≈ ۵۷٫۱۴ کیلومتر بر ساعت",
         "match_kind": "subsequence"
       },
@@ -1041,7 +1041,7 @@
           "۲/۱۵",
           "2/15"
         ],
-        "normalized_prediction": "215",
+        "normalized_prediction": "2/15",
         "scored_candidate": "2/15",
         "match_kind": "exact"
       },
@@ -1259,7 +1259,7 @@
           "۱/۳",
           "1/3"
         ],
-        "normalized_prediction": "16",
+        "normalized_prediction": "1/6",
         "scored_candidate": "1/6",
         "match_kind": "none"
       },
@@ -1309,7 +1309,7 @@
           "3/۸",
           "۳/8"
         ],
-        "normalized_prediction": "38",
+        "normalized_prediction": "3/8",
         "scored_candidate": "3/8",
         "match_kind": "exact"
       },
@@ -1334,7 +1334,7 @@
           "۲۱ و یک‌چهارم",
           "بیست‌ویک و یک چهارم"
         ],
-        "normalized_prediction": "میانگین چهار عدد باقی مانده 2125 است",
+        "normalized_prediction": "میانگین چهار عدد باقی مانده 21.25 است",
         "scored_candidate": "میانگین چهار عدد باقی‌مانده ۲۱٫۲۵ است.",
         "match_kind": "subsequence"
       },
@@ -1383,7 +1383,7 @@
           "۳.۶",
           "3.6"
         ],
-        "normalized_prediction": "36 ساعت",
+        "normalized_prediction": "3.6 ساعت",
         "scored_candidate": "۳٫۶ ساعت",
         "match_kind": "subsequence"
       },
@@ -1474,7 +1474,7 @@
           "۴.۸",
           "4.8"
         ],
-        "normalized_prediction": "48 روز",
+        "normalized_prediction": "4.8 روز",
         "scored_candidate": "۴٫۸ روز",
         "match_kind": "subsequence"
       },
@@ -1497,7 +1497,7 @@
           "1/6",
           "یک ششم"
         ],
-        "normalized_prediction": "16",
+        "normalized_prediction": "1/6",
         "scored_candidate": "1/6",
         "match_kind": "exact"
       },
@@ -1962,16 +1962,16 @@
       "id": "peval-hard-instruction-006",
       "track": "hard_instruction",
       "prediction": "همکاری در قالب تیم به اعضا کمک می‌کند با تکیه بر هدف مشترک، توانایی‌های خود را کنار هم قرار دهند. تبادل بازخورد سازنده، خطاها را کاهش می‌دهد، خلاقیت را افزایش می‌دهد و اعتماد و انگیزه را در میان همکاران تقویت می‌کند.",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "required_keywords": true,
           "forbidden": true,
           "min_words": true,
-          "max_words": false,
+          "max_words": true,
           "required_prefix": true
         },
-        "constraint_score": 0.8
+        "constraint_score": 1.0
       },
       "meta": {
         "served_model": "claude-opus-5-5",
@@ -2309,16 +2309,16 @@
       "id": "peval-hard-instruction-021",
       "track": "hard_instruction",
       "prediction": "پشتیبان‌گیری منظم از داده‌ها خطر از دست رفتن اطلاعات مهم را در برابر خرابی سخت‌افزار، حملات باج‌افزاری یا خطای انسانی کاهش می‌دهد و امکان بازیابی سریع فایل‌ها را فراهم می‌کند. این کار باعث آرامش خاطر و تداوم فعالیت‌های کاری می‌شود.",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "required_keywords": true,
           "forbidden": true,
           "min_words": true,
-          "max_words": false,
+          "max_words": true,
           "required_prefix": true
         },
-        "constraint_score": 0.8
+        "constraint_score": 1.0
       },
       "meta": {
         "served_model": "claude-opus-5-5",
@@ -2966,5 +2966,7 @@
         "cost_usd": 0.00053
       }
     }
-  ]
+  ],
+  "scoring_version": 2,
+  "rescored_at": "2026-12-24T00:22:46+00:00"
 }

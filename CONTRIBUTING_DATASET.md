@@ -63,9 +63,11 @@ it), but new items added in v1.1+ should always carry it.
 - One short canonical answer plus 1–3 acceptable surface variants in
   `answer` (list of strings).
 - Avoid items where multiple legitimate answers exist that you have not
-  enumerated. Add variants for spacing, ZWNJ, and Arabic↔Persian letter
-  alternates only if they survive normalization (most do not need to be
-  enumerated thanks to `normalize_persian`).
+  enumerated. Spacing, ZWNJ, digits, and Arabic↔Persian letters need no
+  variants: the scorer treats them as the same. Do list other wordings
+  (`کاهش ۴ درصد` and `-۴ درصد`).
+- For numbers, list the exact value and any rounding you accept. A fraction
+  and its decimal are different answers, so list both when both are fine.
 
 ### `reading` — short comprehension
 
@@ -81,6 +83,12 @@ it), but new items added in v1.1+ should always carry it.
 - Use `instruction` scoring. The answer object lists constraints:
   `required_keywords`, `forbidden`, `min_words`, `max_words`,
   `required_prefix`, `required_suffix`.
+- **State every limit you enforce.** `max_words` is the number written in the
+  prompt, no more and no less, and an item whose prompt gives no number has no
+  word limit. A ZWNJ compound such as «می‌روم» counts as one word. Older items
+  still break this rule (problems 3 and 4 in
+  [`docs/BENCHMARK_REPORT.md`](docs/BENCHMARK_REPORT.md#known-problems)); do not
+  copy their limits.
 - Keep at least 2 and at most 5 active constraints per item, otherwise
   the item becomes either trivial or impossible.
 - Prefer constraints that test format and structure (prefix, length,
@@ -118,10 +126,8 @@ speaker would write, and CI requires the scorer to give it 1.0.
 - `practical_writing`: a real task (letter, SMS, email, support reply,
   register shift) with 2–5 checkable constraints. Use `required_any` for
   content that has several natural phrasings (منزل/خانه, ساعت ۱۷/پنج
-  عصر), `starts_with`/`ends_with` rather than `required_prefix`/
-  `required_suffix` (the loose versions ignore punctuation), and set
-  `max_words` about 15–20% above the number stated in the prompt, because
-  the tokenizer splits ZWNJ compounds into two words.
+  عصر), and `starts_with`/`ends_with` rather than `required_prefix`/
+  `required_suffix` (the loose versions ignore all punctuation).
 - `practical_editing`: keyboard-layout items are produced from the Persian
   sentence by code, so only use letters whose key is the same on the
   standard and legacy Persian layouts (no پ ژ آ ئ). Spelling and ZWNJ items

@@ -4,28 +4,42 @@ from __future__ import annotations
 
 import json
 import re
+from collections.abc import Iterator
+from decimal import ROUND_HALF_UP, Decimal
 from itertools import pairwise
 from typing import Any
 
 from .dataset import DatasetRecord
 from .normalize import (
+    DECIMAL_RE,
     DIGITS,
     normalize_keep_zwnj,
     normalize_persian,
     strip_punctuation,
     strip_punctuation_keep_zwnj,
     tokenize,
+    tokenize_answer,
 )
+
+# Stored in every result. Raise it when a change here can move a published score, then
+# rescore the results: scores from different versions are not comparable.
+#   1: up to December 2026 (results without the field)
+#   2: word limits count a ZWNJ compound once; short answers compare numbers as numbers and
+#      only where the reply states its answer; explanations no longer fail word-shape items
+SCORING_VERSION = 2
 
 DEFAULT_LABELS = ["الف", "ب", "پ", "ت", "ث", "ج", "چ", "ح"]
 
 # Leading list markers, numbering, quotes, and markdown that may precede the
 # first real letter of a line (acrostic checks look past them).
 LINE_MARKER_RE = re.compile(r"^[\s\d\-\*•#>\.\)\(:،؛«»\"'`_~|\[\]]+")
+# Some replies carry an HTML line break, which would otherwise glue "br" to the answer.
+LINE_BREAK_RE = re.compile(r"<br\s*/?>", re.IGNORECASE)
 
 
 def score_record(record: DatasetRecord, prediction: str) -> tuple[float, dict[str, Any]]:
     scoring = record.metadata.get("scoring")
+    prediction = LINE_BREAK_RE.sub("\n", str(prediction or ""))
     if scoring == "mcq":
         return score_mcq(record, prediction)
     if scoring == "exact":
@@ -48,7 +62,7 @@ def score_mcq(record: DatasetRecord, prediction: str) -> tuple[float, dict[str, 
     scored_candidate = ""
     for candidate in prediction_candidates(prediction):
         predicted_index = extract_choice_index(candidate, record.choices or [], labels)
-        if predicted_index is not None:
+        if predicted_index is not None or _names_two_options(candidate, labels):
             scored_candidate = candidate
             break
     score = 1.0 if predicted_index == answer_index else 0.0
@@ -60,34 +74,132 @@ def score_mcq(record: DatasetRecord, prediction: str) -> tuple[float, dict[str, 
 
 
 def score_exact(record: DatasetRecord, prediction: str) -> tuple[float, dict[str, Any]]:
+    """1.0 when the line that states the reply's answer gives an accepted answer."""
+
     accepted = _accepted_answers(record.answer)
-    normalized_accepted = [strip_punctuation(item) for item in accepted]
-    accepted_token_lists = [tokenize(item) for item in accepted]
-    for candidate in prediction_candidates(prediction):
-        normalized_prediction = strip_punctuation(candidate)
-        if normalized_prediction in normalized_accepted:
-            return 1.0, {
-                "accepted": accepted,
-                "normalized_prediction": normalized_prediction,
-                "scored_candidate": candidate,
-                "match_kind": "exact",
-            }
-        candidate_tokens = tokenize(candidate)
-        for accepted_tokens in accepted_token_lists:
-            if accepted_tokens and _contains_subsequence(candidate_tokens, accepted_tokens):
-                return 1.0, {
-                    "accepted": accepted,
-                    "normalized_prediction": normalized_prediction,
-                    "scored_candidate": candidate,
-                    "match_kind": "subsequence",
-                }
-    normalized_prediction = strip_punctuation(strip_reasoning(prediction))
-    return 0.0, {
+    keys = [tokenize_answer(item) for item in accepted]
+    lines = _answer_lines(prediction)
+    for line, may_wrap in lines:
+        match_kind = _match_answer(line, keys, may_wrap=may_wrap)
+        if match_kind is not None:
+            return 1.0, _exact_details(accepted, line, match_kind)
+    return 0.0, _exact_details(accepted, lines[0][0] if lines else "", "none")
+
+
+def _exact_details(accepted: list[str], line: str, match_kind: str) -> dict[str, Any]:
+    return {
         "accepted": accepted,
-        "normalized_prediction": normalized_prediction,
-        "scored_candidate": strip_reasoning(prediction),
-        "match_kind": "none",
+        "normalized_prediction": " ".join(tokenize_answer(line)),
+        "scored_candidate": line,
+        "match_kind": match_kind,
     }
+
+
+FINAL_ANSWER_RE = re.compile(
+    r"(?:(?:پاسخ|جواب|نتیجه)\s*نهایی|final\s+answer)[\s*]*[:：][\s*]*(\S.*)|\\boxed\{([^{}]+)\}",
+    re.IGNORECASE,
+)
+ANSWER_LABEL_RE = re.compile(r"^\W*(?:پاسخ|جواب|answer)\W*[:：]\s*", re.IGNORECASE)
+PARENTHESES_RE = re.compile(r"\([^()]*\)")
+SHORT_LINE_TOKENS = 8
+
+
+def _answer_lines(prediction: str) -> list[tuple[str, bool]]:
+    """Lines that state the reply's answer, each with whether it may wrap it in words.
+
+    A number that only comes up on the way to another answer does not count, so the rest of
+    a longer reply is not searched: an explicit "final answer" decides alone; otherwise the
+    last line does. The first line counts too when it is the answer and nothing else, or
+    when it is short and an explanation follows it.
+    """
+
+    text = strip_reasoning(prediction)
+    marked = [first or second for first, second in FINAL_ANSWER_RE.findall(text)]
+    if marked:
+        return [(marked[-1].strip(), True)]
+    lines = [line.strip() for line in text.splitlines() if tokenize_answer(line)]
+    # A line in parentheses is a note on the answer.
+    lines = [line for line in lines if tokenize_answer(PARENTHESES_RE.sub(" ", line))] or lines
+    if len(lines) < 2:
+        return [(line, True) for line in lines]
+    last, first = lines[-1], ANSWER_LABEL_RE.sub("", lines[0])
+    last_tokens, first_tokens = tokenize_answer(last), tokenize_answer(first)
+    if len(last_tokens) > SHORT_LINE_TOKENS:
+        return [(last, True), (first, len(first_tokens) <= SHORT_LINE_TOKENS)]
+    if _has_number(last_tokens) and _has_number(first_tokens):
+        return [(last, True)]  # A corrected number replaces the first one.
+    return [(last, True), (first, False)]
+
+
+def _has_number(tokens: list[str]) -> bool:
+    return any(token[-1].isdigit() for token in tokens)
+
+
+def _match_answer(line: str, keys: list[list[str]], *, may_wrap: bool) -> str | None:
+    """How ``line`` gives one of the accepted ``keys``: exact, spacing, subsequence, or None."""
+
+    tokens = tokenize_answer(line)
+    if any(_same_tokens(key, tokens) for key in keys):
+        return "exact"
+    # Spacing is not spelling: «سی‌وسه‌پل» is «سی و سه پل».
+    main = tokenize_answer(PARENTHESES_RE.sub(" ", line))
+    if any(key and _squeeze(key) == _squeeze(main) for key in keys):
+        return "spacing"
+    if not may_wrap:
+        return None
+    in_main = [(at, at + len(key)) for key in keys for at in _find(main, key)]
+    if in_main:
+        stated = any(not _is_hedged(main, start, end, keys) for start, end in in_main)
+        return "subsequence" if stated else None
+    # Only inside parentheses: another name for the answer, as in «هم‌داماد (یا باجناق)».
+    return "subsequence" if any(True for key in keys for _ in _find(tokens, key)) else None
+
+
+def _is_hedged(tokens: list[str], start: int, end: int, keys: list[list[str]]) -> bool:
+    """Whether tokens[start:end] is one of several options, as in «تهران یا اصفهان»."""
+
+    if end < len(tokens) and tokens[end] == "یا":
+        rest = tokens[end + 1 :]
+        if not any(_same_tokens(key, rest[: len(key)]) for key in keys if key):
+            return True
+    if start > 1 and tokens[start - 1] == "یا":
+        before = tokens[: start - 1]
+        return not any(_same_tokens(key, before[-len(key) :]) for key in keys if key)
+    return False
+
+
+def _find(tokens: list[str], key: list[str]) -> Iterator[int]:
+    """Positions where ``key`` occurs in ``tokens`` as a contiguous run."""
+
+    if key:
+        for start in range(len(tokens) - len(key) + 1):
+            if _same_tokens(key, tokens[start : start + len(key)]):
+                yield start
+
+
+def _same_tokens(key: list[str], tokens: list[str]) -> bool:
+    return len(key) == len(tokens) and all(map(_same_token, key, tokens))
+
+
+def _same_token(key: str, token: str) -> bool:
+    if key == token:
+        return True
+    if "." not in key:
+        return False
+    # Persian often writes the decimal point as a slash: «۳/۶ ساعت» is 3.6 hours.
+    if token == key.replace(".", "/"):
+        return True
+    # More decimals than the key are fine if they round to it: 57.142857 for 57.14.
+    places = len(key.partition(".")[2])
+    if places < 2 or not DECIMAL_RE.fullmatch(token) or len(token.partition(".")[2]) <= places:
+        return False
+    return Decimal(token).quantize(Decimal(1).scaleb(-places), ROUND_HALF_UP) == Decimal(key)
+
+
+def _squeeze(tokens: list[str]) -> str:
+    """Tokens without spaces; numbers stay delimited, so ``1 0`` never reads as ``10``."""
+
+    return "".join(f"|{token}|" if token[-1].isdigit() else token for token in tokens)
 
 
 def _contains_subsequence(haystack: list[str], needle: list[str]) -> bool:
@@ -134,9 +246,28 @@ def _best_window_f1(prediction_tokens: list[str], answer_tokens: list[str]) -> f
     return best
 
 
+# Constraints on the words or letters of one sentence. Explaining the sentence («بررسی: …»)
+# breaks them even when the sentence is right, so they are checked on the sentence alone.
+# Items that also fix the lines of the reply are excluded: there the layout is the task.
+SENTENCE_KEYS = {
+    "word_palindrome",
+    "letter_palindrome",
+    "word_length_step",
+    "word_initial",
+    "word_final",
+    "forbidden_chars",
+}
+LINE_KEYS = {"line_count", "line_initials", "lines_end_with", "words_per_line"}
+
+
 def score_instruction(record: DatasetRecord, prediction: str) -> tuple[float, dict[str, Any]]:
     constraints = dict(record.answer)
     prediction = strip_reasoning(prediction)
+    details: dict[str, Any] = {}
+    if SENTENCE_KEYS & constraints.keys() and not LINE_KEYS & constraints.keys():
+        sentence = answer_sentence(prediction)
+        if sentence != prediction:
+            prediction = details["scored_text"] = sentence
     normalized_prediction = normalize_persian(prediction)
     checks: dict[str, bool] = {}
 
@@ -148,22 +279,22 @@ def score_instruction(record: DatasetRecord, prediction: str) -> tuple[float, di
 
     forbidden = constraints.get("forbidden", [])
     if forbidden:
-        checks["forbidden"] = all(
-            normalize_persian(item) not in normalized_prediction for item in forbidden
+        checks["forbidden"] = not any(
+            _uses_forbidden(normalized_prediction, item) for item in forbidden
         )
 
-    words = tokenize(prediction)
+    words = _words(prediction)
     if "min_words" in constraints:
         checks["min_words"] = len(words) >= int(constraints["min_words"])
     if "max_words" in constraints:
         checks["max_words"] = len(words) <= int(constraints["max_words"])
     if "required_prefix" in constraints:
-        checks["required_prefix"] = normalized_prediction.startswith(
-            normalize_persian(constraints["required_prefix"])
+        checks["required_prefix"] = _starts_with(
+            normalized_prediction, normalize_persian(constraints["required_prefix"])
         )
     if "required_suffix" in constraints:
-        checks["required_suffix"] = normalized_prediction.endswith(
-            normalize_persian(constraints["required_suffix"])
+        checks["required_suffix"] = _ends_with(
+            normalized_prediction, normalize_persian(constraints["required_suffix"])
         )
 
     checks.update(_extended_instruction_checks(constraints, prediction))
@@ -173,7 +304,62 @@ def score_instruction(record: DatasetRecord, prediction: str) -> tuple[float, di
     passed = sum(1 for value in checks.values() if value)
     constraint_score = passed / len(checks)
     strict_score = 1.0 if passed == len(checks) else 0.0
-    return strict_score, {"checks": checks, "constraint_score": constraint_score}
+    return strict_score, {"checks": checks, "constraint_score": constraint_score, **details}
+
+
+BOLD_LINE_RE = re.compile(r"\*\*([^*]+)\*\*[.!]?")
+QUOTED_LINE_RE = re.compile(r"[«\"“]([^«»\"“”]+)[»\"”][.!]?")
+EXPLANATION_RE = re.compile(r"\W*(?:بررسی|توضیح|یادداشت)")
+
+
+def answer_sentence(text: str) -> str:
+    """The one sentence a reply offers when it also explains it, else the whole reply.
+
+    The choice never looks at the constraints: a reply with several drafts has no single
+    answer and is judged whole, so writing many attempts does not help.
+    """
+
+    sentences: dict[str, str] = {}
+    for line in text.splitlines():
+        bold = BOLD_LINE_RE.fullmatch(line.strip())
+        content = bold.group(1).strip() if bold else line.strip()
+        quoted = QUOTED_LINE_RE.fullmatch(content)
+        if (bold or quoted) and not content.endswith(":"):
+            sentence = quoted.group(1) if quoted else content
+            sentences[strip_punctuation(sentence)] = sentence
+    if len(sentences) == 1:
+        return next(iter(sentences.values()))
+    opening, *rest = re.split(r"\n\s*\n", text.strip(), maxsplit=1)
+    if not sentences and "\n" not in opening and rest and EXPLANATION_RE.match(rest[0]):
+        return opening
+    return text
+
+
+def _starts_with(normalized_text: str, prefix: str) -> bool:
+    # Bold, headings, and opening quotes are formatting; the prefix's own colon is not.
+    return re.sub(r"\*|^[\s#>«\"]+", "", normalized_text).startswith(prefix)
+
+
+def _ends_with(normalized_text: str, suffix: str) -> bool:
+    text = normalized_text.rstrip(' *»"')
+    if suffix[-1:].isalnum():
+        # «با «است» تمام شود» is met by «... است.»; a suffix such as «؟» is taken literally.
+        while text and not text[-1].isalnum():
+            text = text.rstrip(text[-1])
+    boundary = r"\b" if suffix[:1].isalnum() else ""  # «راست» does not end with «است».
+    return re.search(rf"{boundary}{re.escape(suffix)}$", text) is not None
+
+
+def _uses_forbidden(normalized_text: str, item: str) -> bool:
+    """Whether a forbidden entry is used. Single words match as words, with their endings."""
+
+    entry = normalize_persian(item)
+    if not entry.isalpha():
+        return entry in normalized_text  # Punctuation, digits, and phrases.
+    # «حتما» is not used in «احتمالی»; «کوبید» is used in «کوبیدن». The endings of very short
+    # words make other words («بد» in «بدین»), so those must stand alone.
+    ending = r"\b" if len(entry) <= 2 else ""
+    return re.search(rf"\b{re.escape(entry)}{ending}", normalized_text) is not None
 
 
 def _extended_instruction_checks(constraints: dict[str, Any], prediction: str) -> dict[str, bool]:
@@ -288,9 +474,10 @@ def _word_checks(constraints: dict[str, Any], prediction: str) -> dict[str, bool
 
 
 def _words(text: str) -> list[str]:
-    """Words with ZWNJ compounds kept whole («می‌روم» is one word)."""
+    """Words as a reader counts them: «می‌روم» is one word, a lone dash or emoji is none."""
 
-    return strip_punctuation_keep_zwnj(text).split()
+    words = strip_punctuation_keep_zwnj(text).split()
+    return [word for word in words if any(char.isalnum() for char in word)]
 
 
 def _letters(text: str) -> list[str]:
@@ -428,6 +615,8 @@ def token_f1(prediction_tokens: list[str], answer_tokens: list[str]) -> float:
 def extract_choice_index(prediction: str, choices: list[str], labels: list[str]) -> int | None:
     normalized = strip_punctuation(prediction)
     prediction_tokens = normalized.split()
+    if _names_two_options(prediction, labels):
+        return None
     if prediction_tokens:
         first = prediction_tokens[0]
         if first in labels:
@@ -447,6 +636,18 @@ def extract_choice_index(prediction: str, choices: list[str], labels: list[str])
     if len(matched) == 1:
         return matched[0]
     return None
+
+
+def _names_two_options(prediction: str, labels: list[str]) -> bool:
+    """Whether a reply hedges between options, as in «الف و ب»."""
+
+    tokens = strip_punctuation(prediction).removeprefix("گزینه ").split()
+    return (
+        len(tokens) > 2
+        and tokens[1] in {"و", "یا"}
+        and {tokens[0], tokens[2]} <= set(labels)
+        and tokens[0] != tokens[2]
+    )
 
 
 def strip_reasoning(prediction: str) -> str:

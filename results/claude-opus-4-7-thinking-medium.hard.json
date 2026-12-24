@@ -9,7 +9,7 @@
       "n": 28
     },
     "hard_instruction": {
-      "score": 0.7666666666666667,
+      "score": 0.9333333333333333,
       "n": 30
     },
     "hard_math": {
@@ -25,7 +25,7 @@
       "n": 29
     }
   },
-  "overall_score": 0.8910098522167488,
+  "overall_score": 0.9243431855500821,
   "run_config": {
     "data": [
       "data/persian_eval_v1.hard.jsonl"
@@ -38,7 +38,7 @@
     "quantization": null,
     "reasoning_effort": "medium"
   },
-  "timestamp": "2026-05-15T08:39:41+00:00",
+  "timestamp": "2026-05-14T23:17:43+00:00",
   "samples": [
     {
       "id": "peval-hard-reasoning-001",
@@ -621,7 +621,7 @@
           "۲ و ۲/۳ ساعت",
           "2 و ۲/۳"
         ],
-        "normalized_prediction": "83 ساعت",
+        "normalized_prediction": "8/3 ساعت",
         "scored_candidate": "۸/۳ ساعت",
         "match_kind": "subsequence"
       }
@@ -644,7 +644,7 @@
           "57.143",
           "۵۷.۱۴۲۸"
         ],
-        "normalized_prediction": "5714",
+        "normalized_prediction": "57.14",
         "scored_candidate": "۵۷.۱۴",
         "match_kind": "exact"
       }
@@ -675,7 +675,7 @@
           "۲/۱۵",
           "2/15"
         ],
-        "normalized_prediction": "215",
+        "normalized_prediction": "2/15",
         "scored_candidate": "۲/۱۵",
         "match_kind": "exact"
       }
@@ -830,7 +830,7 @@
           "۱/۳",
           "1/3"
         ],
-        "normalized_prediction": "13",
+        "normalized_prediction": "1/3",
         "scored_candidate": "۱/۳",
         "match_kind": "exact"
       }
@@ -866,7 +866,7 @@
           "3/۸",
           "۳/8"
         ],
-        "normalized_prediction": "38",
+        "normalized_prediction": "3/8",
         "scored_candidate": "3/8",
         "match_kind": "exact"
       }
@@ -884,7 +884,7 @@
           "۲۱ و یک‌چهارم",
           "بیست‌ویک و یک چهارم"
         ],
-        "normalized_prediction": "2125",
+        "normalized_prediction": "21.25",
         "scored_candidate": "۲۱٫۲۵",
         "match_kind": "exact"
       }
@@ -919,7 +919,7 @@
           "۳.۶",
           "3.6"
         ],
-        "normalized_prediction": "36",
+        "normalized_prediction": "3.6",
         "scored_candidate": "3.6",
         "match_kind": "exact"
       }
@@ -982,7 +982,7 @@
           "۴.۸",
           "4.8"
         ],
-        "normalized_prediction": "48 روز",
+        "normalized_prediction": "4.8 روز",
         "scored_candidate": "۴.۸ روز",
         "match_kind": "subsequence"
       }
@@ -998,7 +998,7 @@
           "1/6",
           "یک ششم"
         ],
-        "normalized_prediction": "16",
+        "normalized_prediction": "1/6",
         "scored_candidate": "۱/۶",
         "match_kind": "exact"
       }
@@ -1370,16 +1370,16 @@
       "id": "peval-hard-instruction-012",
       "track": "hard_instruction",
       "prediction": "به‌طور کلی ورزش روزانه سلامت قلب را تقویت می‌کند، گردش خون را بهبود می‌بخشد و کیفیت خواب را افزایش می‌دهد. همچنین استرس را کاهش داده، خلق‌وخو را بهتر کرده و به حفظ تناسب اندام و افزایش انرژی بدن کمک می‌کند.",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "required_keywords": true,
           "forbidden": true,
           "min_words": true,
-          "max_words": false,
+          "max_words": true,
           "required_prefix": true
         },
-        "constraint_score": 0.8
+        "constraint_score": 1.0
       }
     },
     {
@@ -1402,16 +1402,16 @@
       "id": "peval-hard-instruction-014",
       "track": "hard_instruction",
       "prediction": "مهندس نرم‌افزار جوان با تمرکز بر توسعه بک‌اند و علاقه‌مند به طراحی سامانه‌های مقیاس‌پذیر. در پروژه‌های متنوعی تجربه کسب کرده‌ام و به همکاری تیمی، یادگیری مداوم و حل مسئله اهمیت می‌دهم. آماده‌ام در محیط‌های چابک، دانش فنی خود را گسترش دهم و در ساخت محصولات باکیفیت سهیم باشم.",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "required_keywords": true,
           "forbidden": true,
           "min_words": true,
-          "max_words": false,
+          "max_words": true,
           "required_prefix": true
         },
-        "constraint_score": 0.8
+        "constraint_score": 1.0
       }
     },
     {
@@ -1435,32 +1435,32 @@
       "id": "peval-hard-instruction-016",
       "track": "hard_instruction",
       "prediction": "برای امنیت بیشتر و جلوگیری از خطرات احتمالی، لطفاً نسبت به به‌روزرسانی مرورگر خود اقدام کنید؛ استفاده از نسخه‌های قدیمی می‌تواند اطلاعات شخصی شما را در معرض تهدید قرار دهد.",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "required_keywords": true,
-          "forbidden": false,
+          "forbidden": true,
           "min_words": true,
           "max_words": true,
           "required_prefix": true
         },
-        "constraint_score": 0.8
+        "constraint_score": 1.0
       }
     },
     {
       "id": "peval-hard-instruction-017",
       "track": "hard_instruction",
       "prediction": "در حال حاضر به دلیل افزایش حجم درخواست‌ها، پاسخ‌گویی با نوبت‌بندی انجام می‌شود و تیم پشتیبانی بر اساس اولویت‌بندی موضوعات، درخواست‌ها را بررسی می‌کند. از صبر شما سپاسگزاریم و در اولین فرصت پاسخ خواهیم داد.",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "required_keywords": true,
           "forbidden": true,
           "min_words": true,
-          "max_words": false,
+          "max_words": true,
           "required_prefix": true
         },
-        "constraint_score": 0.8
+        "constraint_score": 1.0
       }
     },
     {
@@ -1547,15 +1547,15 @@
       "id": "peval-hard-instruction-023",
       "track": "hard_instruction",
       "prediction": "جناب آقای دکتر احمدی، با احترام، از حضور ارزشمند شما برای یک گفت‌وگو در پادکست تخصصی ما دعوت می‌کنیم. موضوع این گفت‌وگو در حوزه تخصصی شماست و بی‌تردید دیدگاه‌های شما برای مخاطبان پادکست بسیار راهگشا خواهد بود. منتظر پاسخ شما هستیم.",
-      "score": 0.0,
+      "score": 1.0,
       "details": {
         "checks": {
           "required_keywords": true,
           "forbidden": true,
           "min_words": true,
-          "max_words": false
+          "max_words": true
         },
-        "constraint_score": 0.75
+        "constraint_score": 1.0
       }
     },
     {
@@ -1941,5 +1941,7 @@
     "peval-hard-reading-028",
     "peval-hard-culture-008",
     "peval-hard-culture-012"
-  ]
+  ],
+  "scoring_version": 2,
+  "rescored_at": "2026-12-24T00:22:46+00:00"
 }

@@ -69,8 +69,9 @@ pytest --cov=persian_eval --cov-report=term-missing
 
 # Smoke
 persian-eval run --model smoke --backend mock \
-  --data data/persian_eval_v1.dev.jsonl --output results/smoke.json
-persian-eval validate results/smoke.json
+  --data data/persian_eval_v1.dev.jsonl --output demo/smoke.json
+persian-eval validate demo/smoke.json
+bash scripts/run_demo.sh   # the whole pipeline; writes only to demo/
 
 # Real run
 persian-eval run --model claude-sonnet-4-6 --backend anthropic \
@@ -93,11 +94,11 @@ python scripts/run_matrix.py --config configs/anthropic_models.json \
 python scripts/build_practical_items.py
 python scripts/build_challenge_items.py
 
-# Re-score saved predictions without re-running the model
-persian-eval rescore results/<model>.json --output results/<model>.rescored.json
-
-# Leaderboard
+# After changing the scorer or an answer key: re-score saved predictions
+# (no model call), then rebuild both leaderboards and the tables in the docs
+persian-eval rescore results/*.json --in-place
 bash scripts/build_leaderboard.sh
+python scripts/build_charts.py   # needs `.[viz]`
 ```
 
 ## Conventions
@@ -108,6 +109,7 @@ bash scripts/build_leaderboard.sh
   live behind extras (`.[hf]`, `.[dev]`).
 - Tests stay as `unittest.TestCase` classes even though `pytest` is the
   runner.
+- Smoke tests and demos write to `demo/` (gitignored), not to `results/`.
 - Do not commit generated `results/*.json` or `leaderboard/*` artifacts;
   the gitignore handles this. When intentionally publishing a result for
   the leaderboard, use `git add -f results/<model>.json`.
@@ -154,6 +156,16 @@ bash scripts/build_leaderboard.sh
 
 ## Scoring caveats
 
+- Every result carries `scoring_version` (`SCORING_VERSION` in `scoring.py`).
+  Raise it when a change can move a published score, rescore, and rebuild.
+  `tests/test_published_results.py` fails while a committed result disagrees
+  with the current scorer and dataset, and `leaderboard build` refuses mixed
+  versions. An item whose *prompt* changed needs a new run, not a rescore: the
+  saved answer belongs to the old text.
+- Numbers in the docs' tables come from `scripts/build_tables.py`; edit the
+  text around the `<!-- table:... -->` markers, never the numbers.
+- `tests/test_scoring_v2.py` pins each version 2 rule with the real reply that
+  exposed it. Add the reply that motivates a new rule there.
 - `json` scoring (practical_extraction) gives field-level partial credit;
   gold lists mean "any of", gold `null` accepts null or a missing key.
 - Constraint types added for the new splits (`required_any`,
@@ -161,21 +173,20 @@ bash scripts/build_leaderboard.sh
   `starts_with`/`ends_with`, `line_count`, `line_initials`,
   `lines_end_with`, `distinct_line_endings`, `words_per_line`,
   `word_initial`/`word_final`, `word_palindrome`, `letter_palindrome`,
-  `min_letters`, `word_length_step`) are additive; the legacy keys keep
-  their exact semantics. The word-shape checks treat a ZWNJ compound as one
-  word, while legacy `min_words`/`max_words` still split on ZWNJ. The
-  legacy `required_suffix` fails on a trailing period — new items use the
-  punctuation-tolerant `ends_with`.
-
-- `exact` and `f1` accept token-subsequence and sliding-window F1
-  fallbacks so a correct final answer buried in a longer response still
-  scores.
-- `instruction` is strict pass/fail across all constraints. A single
-  `max_words` violation drops the item to 0 even when the rest is right —
-  this is intentional and is the dominant cause of the Opus / Sonnet
-  underperformance on `hard_instruction`. More thinking makes Opus more
-  verbose, so the thinking sweep on hard shows scores degrading past
-  `low` effort. See `docs/BENCHMARK_REPORT.md` for the data.
+  `min_letters`, `word_length_step`) are additive.
+- Word counts treat a ZWNJ compound as one word everywhere. `required_suffix`
+  ignores closing punctuation unless the suffix itself ends in punctuation,
+  and bold does not break a prefix or suffix. Single `forbidden` words match
+  at a word start; phrases, digits, and punctuation match anywhere.
+- Single-sentence shape items (`SENTENCE_KEYS`) are judged on the sentence
+  alone when the reply also explains it. A reply with several drafts is judged
+  whole, so guessing repeatedly does not pay.
+- `exact` looks only at the line that states the final answer (`_answer_lines`),
+  compares numbers as numbers (`tokenize_answer`), and ignores spacing.
+  `f1` still takes the best sliding window anywhere in the reply.
+- `instruction` is strict pass/fail across all constraints. Some items enforce
+  a word limit that their prompt never states; those are dataset bugs, listed
+  in `docs/BENCHMARK_REPORT.md`.
 
 ## Hidden split
 
