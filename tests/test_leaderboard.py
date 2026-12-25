@@ -146,6 +146,8 @@ class LeaderboardTests(unittest.TestCase):
         for path in (
             "data/persian_eval_v1.challenge.jsonl",
             r"C:\data\persian_eval_v1.challenge.jsonl",
+            r"\\server\share\persian_eval_v1.challenge.jsonl",
+            "//data/persian_eval_v1.challenge.jsonl",
         ):
             with self.subTest(path=path):
                 self.assertEqual(result_split({"run_config": {"data": [path]}}), "challenge")
