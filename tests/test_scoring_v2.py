@@ -170,6 +170,14 @@ class MultipleChoiceTests(ScoringV2Case):
         record = _record("mcq", "یک", ["یک", "دو", "سه", "چهار"], answer_index=0)
         self.assert_scores(record, [("الف و ب", 0.0), ("گزینه الف یا ب", 0.0), ("الف) یک", 1.0)])
 
+    def test_an_option_inside_a_longer_option_is_not_a_second_answer(self):
+        # peval-public-knowledge-027; claude-haiku-5.5-medium answered «پانزده», the text of the
+        # right option, and scored 0.0 because the option «ده» is part of that word.
+        record = _record("mcq", "پانزده", ["پنج", "ده", "پانزده", "بیست"], answer_index=2)
+        self.assert_scores(
+            record, [("پانزده", 1.0), ("پانزده دقیقه", 1.0), ("ده", 0.0), ("ده یا پانزده", 0.0)]
+        )
+
 
 class InstructionTests(ScoringV2Case):
     def test_a_zwnj_compound_is_one_word(self):
@@ -271,6 +279,35 @@ class SentenceShapeTests(ScoringV2Case):
         )
         record = _record("instruction", {"forbidden_chars": ["ا", "آ"], "min_words": 8})
         self.assert_scores(record, [(reply, 1.0), (reply.replace("بحر", "دریا"), 0.0)])
+
+    def test_a_label_before_the_sentence_is_not_a_word_of_it(self):
+        # peval-challenge-wordplay-001; claude-haiku-5.5-low and claude-haiku-5.5-high.
+        record = _record("instruction", {"word_palindrome": True, "min_words": 5})
+        self.assert_scores(
+            record,
+            [
+                (
+                    "**جمله:** «تو با من، من با تو»\n\nکلمه‌ها را از آخر به اول بخوانی: "
+                    "«تو با من، من با تو»، یعنی همان جمله. این جمله ۶ کلمه دارد.",
+                    1.0,
+                ),
+                (
+                    "**جمله:** «او به خانه رفت و رفت خانه به او»\n\n**کلمه‌ها از آخر به اول:** "
+                    "او، به، خانه، رفت، و، رفت، خانه، به، او، که همان جمله اصلی است.",
+                    1.0,
+                ),
+                # Made up: a wrong sentence stays wrong, and two labelled drafts are not one answer.
+                ("**جمله:** «تو با من، من با او»", 0.0),
+                ("جمله: گل سرخ است گل\nجمله: باران بارید و بارید باران", 0.0),
+            ],
+        )
+        # peval-challenge-wordplay-003; claude-haiku-5.5-xhigh.
+        reply = (
+            "**جمله:** ما نان تازه امروز خوردیم.\n\n**شمارش حروف:** ما (۲) ← نان (۳) ← تازه (۴) "
+            "← امروز (۵) ← خوردیم (۶)"
+        )
+        record = _record("instruction", {"word_length_step": 1, "min_words": 5})
+        self.assert_scores(record, [(reply, 1.0), (reply.replace("تازه امروز", "امروز"), 0.0)])
 
     def test_several_drafts_are_not_one_answer(self):
         # Made up from peval-challenge-wordplay-001: a right draft among wrong ones.

@@ -1,4 +1,5 @@
 import json
+import os
 import random
 import tempfile
 import threading
@@ -6,12 +7,19 @@ import time
 import unittest
 from dataclasses import asdict, replace
 from pathlib import Path
+from unittest import mock
 
 from persian_eval.backends import APIError, BaseBackend, prompt_hash
-from persian_eval.cli import main
+from persian_eval.cli import load_env_file, main
 from persian_eval.dataset import DATASET_VERSION, DatasetRecord
 from persian_eval.results import load_result
-from persian_eval.runner import rescore_result, run_records
+from persian_eval.runner import (
+    missing_records,
+    rescore_result,
+    run_records,
+    run_records_of,
+    top_up_result,
+)
 from persian_eval.scoring import SCORING_VERSION
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -240,6 +248,179 @@ class RunnerTests(unittest.TestCase):
             data = _write_dataset(Path(tmp) / "data.jsonl", _records(2))
             rescored = rescore_result(result, data_paths=[data])
         self.assertEqual(rescored["samples"], result["samples"])
+
+
+class TopUpTests(unittest.TestCase):
+    def _later(self, records):
+        """The same questions later on: one reworded, one added."""
+
+        reworded = replace(records[1], prompt="همان سوال با متنی تازه")
+        added = replace(records[0], id="r09", prompt="سوال ۹", answer=["9"])
+        return [records[0], reworded, *records[2:], added]
+
+    def test_only_the_missing_questions_are_asked(self):
+        records = _records(4)
+        result = _run(records, EchoBackend())
+        later = self._later(records)
+        self.assertEqual([record.id for record in missing_records(result, later)], ["r01", "r09"])
+
+        backend = EchoBackend()
+        merged = top_up_result(result, later, backend=backend)
+        self.assertEqual(sorted(backend.calls), ["r01", "r09"])
+        self.assertEqual([s["id"] for s in merged["samples"]], [r.id for r in later])
+        self.assertEqual(
+            [s["prompt_hash"] for s in merged["samples"]], [prompt_hash(r) for r in later]
+        )
+        self.assertEqual(merged["overall_score"], 1.0)
+        self.assertEqual(merged["task_scores"]["math"]["n"], 3)
+        # The run is still the same run; the file says what was added to it and when.
+        for key in ("model_id", "backend", "run_config", "timestamp"):
+            self.assertEqual(merged[key], result[key])
+        [added] = merged["top_ups"]
+        self.assertEqual((added["items"], added["cost_usd"]), (2, 0.002))
+        self.assertEqual(merged["usage"]["calls"], 5)
+        self.assertAlmostEqual(merged["usage"]["cost_usd"], 0.005)
+        self.assertEqual(missing_records(merged, later), [])
+        self.assertIs(top_up_result(merged, later, backend=EchoBackend(fail_on="r00")), merged)
+
+    def test_an_answer_to_the_new_wording_replaces_the_outdated_one(self):
+        records = _records(3)
+        result = _run(records, EchoBackend())
+        later = self._later(records)
+        with tempfile.TemporaryDirectory() as tmp:
+            data = _write_dataset(Path(tmp) / "data.jsonl", later)
+            rescored = rescore_result(result, data_paths=[data])
+        self.assertEqual([s["id"] for s in rescored["outdated_samples"]], ["r01"])
+        merged = top_up_result(rescored, later, backend=EchoBackend())
+        self.assertNotIn("outdated_samples", merged)
+        self.assertEqual(len(merged["samples"]), 4)
+
+    def test_failed_calls_are_asked_again_and_unknown_hashes_stay_unknown(self):
+        records = _records(3)
+        flagged = APIError("OpenRouter API error 403: flagged", status=403)
+        result = _run(records, EchoBackend(fail_on="r02", error=flagged), max_item_errors=1)
+        del result["samples"][0]["prompt_hash"]  # A run from before answers carried one.
+        backend = EchoBackend()
+        merged = top_up_result(result, records, backend=backend)
+        self.assertEqual(backend.calls, ["r02"])
+        self.assertEqual(merged["overall_score"], 1.0)
+        self.assertNotIn("prompt_hash", merged["samples"][0])
+        self.assertEqual(merged["usage"]["item_errors"], 0)
+
+    def test_a_question_that_left_the_dataset_is_recorded_as_dropped(self):
+        records = _records(3)
+        result = _run(records, EchoBackend())
+        later = [
+            records[0],
+            records[2],
+            replace(records[0], id="r09", prompt="سوال ۹", answer=["9"]),
+        ]
+        merged = top_up_result(result, later, backend=EchoBackend())
+        self.assertEqual([sample["id"] for sample in merged["samples"]], ["r00", "r02", "r09"])
+        self.assertEqual(merged["dropped_samples"], ["r01"])
+
+    def test_totals_are_not_made_up_for_a_run_that_recorded_none(self):
+        class Plain(BaseBackend):
+            name = "plain"
+
+            def generate(self, record):
+                return str(int(record.id[1:]))
+
+        records = _records(2)
+        result = _run(records, Plain())
+        merged = top_up_result(result, self._later(records), backend=EchoBackend())
+        self.assertNotIn("usage", merged)
+        self.assertEqual(merged["top_ups"][0]["cost_usd"], 0.002)
+
+    def test_cli_top_up_reads_the_settings_from_the_result(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            records = _records(4)
+            data = _write_dataset(Path(tmp) / "data.jsonl", records)
+            output = Path(tmp) / "smoke.json"
+            run = ["run", "--model", "smoke", "--backend", "mock", "--data", str(data)]
+            self.assertEqual(main([*run, "--output", str(output), "--max-new-tokens", "64"]), 0)
+            self.assertEqual(main(["top-up", str(output)]), 0)
+            self.assertNotIn("top_ups", load_result(output))
+
+            _write_dataset(data, self._later(records))
+            before = output.read_text(encoding="utf-8")
+            self.assertEqual(main(["top-up", str(output), "--dry-run"]), 0)
+            self.assertEqual(output.read_text(encoding="utf-8"), before)
+            self.assertEqual(main(["top-up", str(output)]), 0)
+            result = load_result(output)
+            self.assertEqual(len(result["samples"]), 5)
+            self.assertEqual(result["top_ups"][0]["items"], 2)
+            self.assertEqual(result["run_config"]["max_new_tokens"], 64)
+            self.assertFalse(Path(f"{output}.partial.jsonl").exists())
+
+            pilot = Path(tmp) / "pilot.json"
+            self.assertEqual(main([*run, "--output", str(pilot), "--max-items", "2"]), 0)
+            with self.assertRaisesRegex(ValueError, "pilot"):
+                run_records_of(load_result(pilot))
+            self.assertEqual(main(["top-up", str(pilot)]), 0)
+            self.assertEqual(len(load_result(pilot)["samples"]), 2)
+
+            # Without its answers nothing says what a run was asked, so it is left alone.
+            bare = Path(tmp) / "bare.json"
+            self.assertEqual(main([*run, "--output", str(bare), "--no-samples"]), 0)
+            with self.assertRaisesRegex(ValueError, "without its answers"):
+                run_records_of(load_result(bare))
+
+    def test_a_run_that_cannot_be_reached_does_not_stop_the_others(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            records = _records(3)
+            data = _write_dataset(Path(tmp) / "data.jsonl", records)
+            run = ["run", "--model", "smoke", "--backend", "mock", "--data", str(data)]
+            first, second = Path(tmp) / "a.json", Path(tmp) / "b.json"
+            for output in (first, second):
+                self.assertEqual(main([*run, "--output", str(output)]), 0)
+            # As if the first run had come from an API this machine has no key for.
+            unreachable = json.loads(first.read_text(encoding="utf-8"))
+            unreachable["backend"] = "openai-compatible"
+            first.write_text(json.dumps(unreachable), encoding="utf-8")
+            _write_dataset(data, self._later(records))
+            with mock.patch.dict(os.environ, {"OPENAI_API_KEY": ""}):
+                self.assertEqual(main(["top-up", str(first), str(second)]), 1)
+            self.assertNotIn("top_ups", load_result(first))
+            self.assertEqual(load_result(second)["top_ups"][0]["items"], 2)
+
+
+class EnvFileTests(unittest.TestCase):
+    def test_keys_are_read_from_a_local_env_file(self):
+        lines = [
+            "# keys for the benchmark",
+            "PEVAL_TEST_PLAIN=abc123",
+            'export PEVAL_TEST_QUOTED="with space"',
+            "PEVAL_TEST_ALREADY_SET=from-file",
+            "PEVAL_TEST_EMPTY_IN_SHELL=from-file",
+            "not a variable line",
+            "9BAD=1",
+        ]
+        shell = {"PEVAL_TEST_ALREADY_SET": "from-shell", "PEVAL_TEST_EMPTY_IN_SHELL": ""}
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.dict(os.environ, shell):
+            path = Path(tmp) / ".env"
+            path.write_text("\n".join(lines), encoding="utf-8")
+            loaded = load_env_file(path)
+            self.assertEqual(
+                loaded, ["PEVAL_TEST_PLAIN", "PEVAL_TEST_QUOTED", "PEVAL_TEST_EMPTY_IN_SHELL"]
+            )
+            self.assertEqual(os.environ["PEVAL_TEST_PLAIN"], "abc123")
+            self.assertEqual(os.environ["PEVAL_TEST_QUOTED"], "with space")
+            self.assertEqual(os.environ["PEVAL_TEST_ALREADY_SET"], "from-shell")
+            self.assertEqual(os.environ["PEVAL_TEST_EMPTY_IN_SHELL"], "from-file")
+            self.assertEqual(load_env_file(Path(tmp) / "missing.env"), [])
+
+    def test_only_a_command_run_reads_the_file(self):
+        # Code and tests that call main() with arguments keep the environment they were given.
+        with mock.patch("persian_eval.cli.load_env_file") as load:
+            main(["validate", "--dataset", str(ROOT / "data" / "persian_eval_v1.dev.jsonl")])
+            load.assert_not_called()
+            with mock.patch(
+                "sys.argv",
+                ["persian-eval", "leakage", str(ROOT / "data" / "persian_eval_v1.dev.jsonl")],
+            ):
+                main()
+            load.assert_called_once_with()
 
 
 class CliRunTests(unittest.TestCase):

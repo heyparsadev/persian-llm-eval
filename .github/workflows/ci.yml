@@ -25,13 +25,13 @@ jobs:
       - name: Type check (mypy)
         run: mypy persian_eval
       - name: Validate seed datasets
-        run: persian-eval validate --dataset data/persian_eval_v1.dev.jsonl data/persian_eval_v1.public_eval.jsonl data/persian_eval_v1.hard.jsonl data/persian_eval_v1.practical.jsonl data/persian_eval_v1.challenge.jsonl
+        run: persian-eval validate --dataset data/persian_eval_v1.dev.jsonl data/persian_eval_v1.public_eval.jsonl data/persian_eval_v1.hard.jsonl data/persian_eval_v1.practical.jsonl data/persian_eval_v1.challenge.jsonl data/persian_eval_v1.kucheh.jsonl
       - name: Run duplicate prompt check
-        run: persian-eval leakage data/persian_eval_v1.dev.jsonl data/persian_eval_v1.public_eval.jsonl data/persian_eval_v1.hard.jsonl data/persian_eval_v1.practical.jsonl data/persian_eval_v1.challenge.jsonl
+        run: persian-eval leakage data/persian_eval_v1.dev.jsonl data/persian_eval_v1.public_eval.jsonl data/persian_eval_v1.hard.jsonl data/persian_eval_v1.practical.jsonl data/persian_eval_v1.challenge.jsonl data/persian_eval_v1.kucheh.jsonl
       - name: Validate dataset quality
-        run: python scripts/validate_dataset.py --strict-min-count data/persian_eval_v1.dev.jsonl data/persian_eval_v1.public_eval.jsonl data/persian_eval_v1.hard.jsonl data/persian_eval_v1.practical.jsonl data/persian_eval_v1.challenge.jsonl
+        run: python scripts/validate_dataset.py --strict-min-count data/persian_eval_v1.dev.jsonl data/persian_eval_v1.public_eval.jsonl data/persian_eval_v1.hard.jsonl data/persian_eval_v1.practical.jsonl data/persian_eval_v1.challenge.jsonl data/persian_eval_v1.kucheh.jsonl
       - name: Check generated splits match their builders
-        run: python scripts/build_practical_items.py --check && python scripts/build_challenge_items.py --check
+        run: python scripts/build_practical_items.py --check && python scripts/build_challenge_items.py --check && python scripts/build_kucheh_items.py --check
       - name: Check the tables in the docs match the results
         run: python scripts/build_tables.py --check
       - name: Run tests with coverage
@@ -42,3 +42,5 @@ jobs:
         run: persian-eval validate /tmp/smoke.json
       - name: Smoke run on the practical and challenge splits
         run: persian-eval run --model smoke --backend mock --concurrency 4 --data data/persian_eval_v1.practical.jsonl data/persian_eval_v1.challenge.jsonl --output /tmp/smoke-new.json && persian-eval validate /tmp/smoke-new.json
+      - name: Smoke run on the kucheh split, scored by the mock judges
+        run: persian-eval run --model smoke --backend mock --data data/persian_eval_v1.kucheh.jsonl --output /tmp/smoke-kucheh.json && persian-eval judge /tmp/smoke-kucheh.json --panel mock && persian-eval validate /tmp/smoke-kucheh.json

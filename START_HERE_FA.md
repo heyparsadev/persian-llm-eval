@@ -26,8 +26,9 @@ RUN_ME.command
 
 ۲۳ اجرا از مدل‌های Claude 4.x و GPT-5/5.5 روی splitهای عمومی و سخت، و از
 مهر ۱۴۰۵، ۲۸ اجرای Claude Opus 5.5 و Sonnet 5.5 روی هر چهار split منتشر
-شده‌اند. خلاصه‌ی فارسی نتایج در [`README_FA.md`](README_FA.md) است و جدول کامل
-اینجا:
+شده‌اند. در دی ۱۴۰۵، ۱۰۵ اجرای Fable 5.2، Opus 5.6، Sonnet 5.6 و Haiku 5.5 در
+همه‌ی سطح‌های فکرشان، روی هر پنج split، اضافه شد. خلاصه‌ی فارسی نتایج در
+[`README_FA.md`](README_FA.md) است و جدول کامل اینجا:
 
 - [`docs/BENCHMARK_REPORT.md`](docs/BENCHMARK_REPORT.md) — گزارش کامل
   با per-track و bootstrap CI.
@@ -60,19 +61,35 @@ RUN_ME.command
 فارسی‌زبان آن‌ها را بازبینی کند. جزئیات، تخمین هزینه و برنامه‌ی بعدی در
 [`docs/ROADMAP_FA.md`](docs/ROADMAP_FA.md).
 
+## کلیدهای API
+
+برای اجرای مدل‌های واقعی کلید لازم است. ساده‌ترین راه این است که در پوشه‌ی
+پروژه فایلی به نام `.env` بسازی و کلیدها را در آن بگذاری، هر کدام در یک خط:
+
+```text
+ANTHROPIC_API_KEY=...
+OPENROUTER_API_KEY=...
+```
+
+برنامه خودش این فایل را می‌خواند. فایل `.env` وارد گیت نمی‌شود؛ کلید را جای
+دیگری (چت، ایمیل، کد) نگذار. راه دیگر `export` در ترمینال است که در مثال‌های
+پایین آمده.
+
 ## اجرای مدل‌ها با OpenRouter (پیشنهادی)
 
-با یک کلید OpenRouter به همه‌ی مدل‌ها دسترسی داری (Claude Fable 5.1 و
-Opus 5.5، GPT-6 Astra و Sol و Luna، Gemini، Grok، DeepSeek و …):
+با یک کلید OpenRouter به مدل‌های شرکت‌های مختلف دسترسی داری (GPT-6 Astra و Sol
+و Luna، Gemini، Grok، DeepSeek، Qwen و …). مدل‌های Claude را با API خود
+Anthropic اجرا کن که در بخش بعد آمده و نصف قیمت تمام می‌شود:
 
 ```bash
 pip install -e .
 export OPENROUTER_API_KEY=sk-or-...
 
 # یک مدل روی split کاربردی
-persian-eval run --model anthropic/claude-opus-5.5 --backend openrouter \
-  --data data/persian_eval_v1.practical.jsonl --max-new-tokens 4096 \
-  --concurrency 6 --output results/claude-opus-5.5.practical.json
+persian-eval run --model openai/gpt-6.2-sol --backend openrouter \
+  --reasoning-effort none --max-new-tokens 4096 --concurrency 6 \
+  --data data/persian_eval_v1.practical.jsonl \
+  --output results/gpt-6.2-sol.practical.json
 
 # کل ماتریس مدل‌ها (configs/openrouter_models.json)
 python scripts/run_matrix.py --estimate  # تخمین هزینه، بدون کلید
@@ -88,8 +105,10 @@ python scripts/run_matrix.py
 
 ماتریس [`configs/anthropic_models.json`](configs/anthropic_models.json)
 در مرحله‌ی اول Opus 5.5 را در سطح‌های فکر low، medium و high و Sonnet 5.5 را
-بدون فکر و در همین سه سطح اجرا می‌کند؛ سطح max برای مرحله‌ی بعد مانده است. هر اجرا یک Message Batch است که نصف قیمت حساب
-می‌شود:
+بدون فکر و در همین سه سطح اجرا می‌کند. در دی ۱۴۰۵ Fable 5.2، Opus 5.6،
+Sonnet 5.6 و Haiku 5.5 هم اضافه شدند و در همه‌ی سطح‌های فکر، از low تا max، اجرا
+شدند (جواب‌های ۲۱ ردیف روی هر پنج split روی هم ۴۲٫۱۲ دلار، بدون هزینه‌ی داوری
+«کوچه»). هر اجرا یک Message Batch است که نصف قیمت حساب می‌شود:
 
 ```bash
 export ANTHROPIC_API_KEY=...

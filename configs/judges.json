@@ -1,0 +1,21 @@
+{
+  "_notes": [
+    "The judges of `persian-eval judge`: they decide the checklist of every answer to a rubric item (the kucheh split). A check is met when more than half of the judges that answered say yes.",
+    "Three judges from three companies, so that no model family is scored only by its own kind. The judges never see which model wrote a reply.",
+    "label names the judge in result files; changing a judge's model under the same label would mix verdicts, so give a new judge a new label. Every run of a split has to be judged by the same panel before a leaderboard can rank it.",
+    "backend and model are those of `persian-eval run`. batch: true (anthropic only) asks in one Message Batch at half price; the batch is submitted first and collected after the other judges have answered.",
+    "A verdict is asked for once and stored next to the answer. It stays valid while the question, the checklist, the reply, and the instructions to the judge (persian_eval/rubric.py) all read the same.",
+    "Use --dry-run to see how many answers each judge would be asked about, before paying for it.",
+    "This panel needs an Anthropic key and an OpenRouter key. With an Anthropic key alone, configs/judges_claude.json gives provisional scores from Claude judges only."
+  ],
+  "defaults": {
+    "max_new_tokens": 3000,
+    "concurrency": 6,
+    "reasoning_effort": "low"
+  },
+  "judges": [
+    {"label": "claude-sonnet-5.6", "backend": "anthropic", "model": "claude-sonnet-5-6", "batch": true},
+    {"label": "gpt-6.2-sol", "backend": "openrouter", "model": "openai/gpt-6.2-sol"},
+    {"label": "gemini-helium", "backend": "openrouter", "model": "google/gemini-helium"}
+  ]
+}

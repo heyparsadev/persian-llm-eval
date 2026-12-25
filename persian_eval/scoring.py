@@ -352,6 +352,8 @@ def score_instruction(record: DatasetRecord, prediction: str) -> tuple[float, di
     return strict_score, {"checks": checks, "constraint_score": constraint_score, **details}
 
 
+# «جمله: …» or «**جمله:** …»: the label is formatting, like bold or quotation marks.
+SENTENCE_LABEL_RE = re.compile(r"[\s*_#>-]*(?:جمله|عبارت|متن|پاسخ|جواب)[\s*_]*[:：][\s*_]*(\S.*)")
 BOLD_LINE_RE = re.compile(r"\*\*([^*]+)\*\*[.!]?")
 QUOTED_LINE_RE = re.compile(r"[«\"“]([^«»\"“”]+)[»\"”][.!]?")
 EXPLANATION_RE = re.compile(r"\W*(?:بررسی|توضیح|یادداشت)")
@@ -366,10 +368,14 @@ def answer_sentence(text: str) -> str:
 
     sentences: dict[str, str] = {}
     for line in text.splitlines():
-        bold = BOLD_LINE_RE.fullmatch(line.strip())
-        content = bold.group(1).strip() if bold else line.strip()
+        labelled = SENTENCE_LABEL_RE.fullmatch(line.strip())
+        bold = None if labelled else BOLD_LINE_RE.fullmatch(line.strip())
+        if labelled:
+            content = labelled.group(1).rstrip("*_ ")
+        else:
+            content = bold.group(1).strip() if bold else line.strip()
         quoted = QUOTED_LINE_RE.fullmatch(content)
-        if (bold or quoted) and not content.endswith(":"):
+        if (labelled or bold or quoted) and not content.endswith(":"):
             sentence = quoted.group(1) if quoted else content
             sentences[strip_punctuation(sentence)] = sentence
     if len(sentences) == 1:
@@ -674,10 +680,17 @@ def extract_choice_index(prediction: str, choices: list[str], labels: list[str])
             if label_token in labels:
                 return labels.index(label_token)
 
+    texts = {index: strip_punctuation(choice) for index, choice in enumerate(choices)}
+    found = [index for index, text in texts.items() if text and text in normalized]
+    # An option whose text is part of a longer option («ده» in «پانزده») is only named where it
+    # also stands outside that longer text, so «پانزده» names one option and «ده یا پانزده» two.
     matched: list[int] = []
-    for index, choice in enumerate(choices):
-        normalized_choice = strip_punctuation(choice)
-        if normalized_choice and normalized_choice in normalized:
+    for index in found:
+        rest = normalized
+        for other in found:
+            if other != index and texts[index] in texts[other]:
+                rest = rest.replace(texts[other], " ")
+        if texts[index] in rest:
             matched.append(index)
     if len(matched) == 1:
         return matched[0]

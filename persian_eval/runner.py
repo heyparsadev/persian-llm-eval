@@ -8,13 +8,15 @@ import sys
 import threading
 import time
 from collections import Counter
+from collections.abc import Sequence
 from concurrent.futures import FIRST_EXCEPTION, ThreadPoolExecutor, wait
 from pathlib import Path
 from typing import Any
 
 from .backends import AnthropicBackend, APIError, BaseBackend, prompt_hash
 from .dataset import DATASET_VERSION, DatasetRecord, load_records
-from .results import summarize_scores, utc_now
+from .results import count_unjudged, summarize_scores, utc_now
+from .rubric import score_rubric
 from .scoring import SCORING_VERSION, score_record
 
 BATCH_POLL_SECONDS = 60
@@ -62,10 +64,15 @@ def run_records(
     price) and records its id in the checkpoint, so a resumed run collects the
     same batch rather than submitting another. With ``wait_for_batch=False`` a
     batch that has not ended raises ``BatchPending`` instead of polling.
+
+    Answers to checklist (``rubric``) items come back without a score: the result counts
+    them in ``unjudged`` until ``persian-eval judge`` has put them to the judges.
     """
 
     if concurrency < 1:
         raise ValueError("concurrency must be at least 1")
+    if not include_samples and any(r.metadata.get("scoring") == "rubric" for r in records):
+        raise ValueError("checklist items are judged from their saved answers; keep the samples")
     if batch and checkpoint_path is None:
         raise ValueError("batch runs need a checkpoint to hold the batch id")
     done: dict[str, dict[str, Any]] = {}
@@ -103,7 +110,7 @@ def run_records(
             max_item_errors=max_item_errors,
         )
 
-    samples = [_score_sample(record, done[record.id]) for record in records]
+    samples = [score_sample(record, done[record.id]) for record in records]
     task_scores, overall_score = summarize_scores(samples)
     result: dict[str, Any] = {
         "model_id": model_id,
@@ -123,14 +130,28 @@ def run_records(
     )
     if usage:
         result["usage"] = usage
+    if count_unjudged(samples):
+        result["unjudged"] = count_unjudged(samples)
     if include_samples:
         result["samples"] = samples
     return result
 
 
-def _score_sample(record: DatasetRecord, saved: dict[str, Any]) -> dict[str, Any]:
+def score_sample(
+    record: DatasetRecord, saved: dict[str, Any], panel: Sequence[str] = ()
+) -> dict[str, Any]:
+    """A result sample for ``record``, scored from a saved prediction.
+
+    A checklist item is scored from the verdicts saved with the prediction, and its score is
+    None while a judge of ``panel`` has not given one for this exact reply.
+    """
+
     prediction = saved.get("prediction") or ""
-    score, details = score_record(record, prediction)
+    score: float | None
+    if record.metadata.get("scoring") == "rubric":
+        score, details = score_rubric(record, prediction, saved.get("judgements") or {}, panel)
+    else:
+        score, details = score_record(record, prediction)
     sample = {
         "id": record.id,
         "track": record.track,
@@ -139,8 +160,9 @@ def _score_sample(record: DatasetRecord, saved: dict[str, Any]) -> dict[str, Any
         "score": score,
         "details": details,
     }
-    if saved.get("meta"):
-        sample["meta"] = saved["meta"]
+    for key in ("meta", "judgements"):
+        if saved.get(key):
+            sample[key] = saved[key]
     return sample
 
 
@@ -462,23 +484,13 @@ def rescore_result(
     if not samples:
         raise ValueError("result has no samples; cannot rescore")
 
-    paths = data_paths or [
-        str(default_dataset_path().parent / name)
-        for name in (
-            "persian_eval_v1.dev.jsonl",
-            "persian_eval_v1.public_eval.jsonl",
-            "persian_eval_v1.hard.jsonl",
-            "persian_eval_v1.practical.jsonl",
-            "persian_eval_v1.challenge.jsonl",
-        )
-    ]
-    paths = [path for path in paths if Path(path).exists()]
-    records = {record.id: record for record in load_records(paths)}
+    records = load_dataset(data_paths)
     position = {record_id: index for index, record_id in enumerate(records)}
 
     current: list[dict[str, Any]] = []
     outdated: list[dict[str, Any]] = []
     dropped: list[str] = list(result.get("dropped_samples") or [])
+    panel = list(result.get("judges") or {})
     for sample in sorted(samples, key=lambda item: position.get(item["id"], len(position))):
         record = records.get(sample["id"])
         if record is None:
@@ -486,7 +498,7 @@ def rescore_result(
             # Drop it from the rescored result rather than aborting the pass.
             dropped.append(sample["id"])
         elif sample.get("prompt_hash", prompt_hash(record)) == prompt_hash(record):
-            new_sample = _score_sample(record, sample)
+            new_sample = score_sample(record, sample, panel)
             if "prompt_hash" not in sample:  # Older results do not say which text was asked.
                 del new_sample["prompt_hash"]
             current.append(new_sample)
@@ -501,11 +513,141 @@ def rescore_result(
     rescored["dataset_version"] = DATASET_VERSION
     rescored["rescored_at"] = utc_now()
     rescored["samples"] = current
-    for key, value in (("outdated_samples", outdated), ("dropped_samples", dropped)):
+    kept: list[tuple[str, Any]] = [
+        ("outdated_samples", outdated),
+        ("dropped_samples", dropped),
+        ("unjudged", count_unjudged(current)),
+    ]
+    for key, value in kept:
         rescored.pop(key, None)
         if value:
             rescored[key] = value
     return rescored
+
+
+def load_dataset(data_paths: list[str | Path] | None = None) -> dict[str, DatasetRecord]:
+    """Records by id from ``data_paths``, or from every split in data/ that exists."""
+
+    paths = data_paths or [
+        str(default_dataset_path().parent / name)
+        for name in (
+            "persian_eval_v1.dev.jsonl",
+            "persian_eval_v1.public_eval.jsonl",
+            "persian_eval_v1.hard.jsonl",
+            "persian_eval_v1.practical.jsonl",
+            "persian_eval_v1.challenge.jsonl",
+            "persian_eval_v1.kucheh.jsonl",
+        )
+    ]
+    return {record.id: record for record in load_records(p for p in paths if Path(p).exists())}
+
+
+def run_records_of(result: dict[str, Any]) -> list[DatasetRecord]:
+    """The questions a saved run was given, as they read today."""
+
+    config = result.get("run_config") or {}
+    if config.get("max_items") is not None:
+        raise ValueError("a pilot run covers a sample of the questions and is not topped up")
+    if not result.get("samples"):
+        raise ValueError("it was saved without its answers, so every question would be new")
+    paths = []
+    for name in config.get("data") or []:
+        # Paths are saved relative to the repository; fall back to its data folder.
+        path = Path(name)
+        paths.append(path if path.exists() else default_dataset_path().parent / path.name)
+    tasks = config.get("tasks")
+    return load_records(
+        paths, split=config.get("split"), tasks=None if tasks in (None, "all") else set(tasks)
+    )
+
+
+def missing_records(result: dict[str, Any], records: list[DatasetRecord]) -> list[DatasetRecord]:
+    """Questions that ``result`` holds no usable answer to: new, reworded since, or failed."""
+
+    answered = set()
+    for sample in result.get("samples") or []:
+        failed = bool((sample.get("meta") or {}).get("error"))
+        answered.update([] if failed else [(sample["id"], sample.get("prompt_hash"))])
+    return [
+        record
+        for record in records
+        if not {(record.id, prompt_hash(record)), (record.id, None)} & answered
+    ]
+
+
+def top_up_result(
+    result: dict[str, Any],
+    records: list[DatasetRecord],
+    *,
+    backend: BaseBackend,
+    concurrency: int = 1,
+    checkpoint_path: str | Path | None = None,
+    max_item_errors: int = 0,
+    batch: bool = False,
+    wait_for_batch: bool = True,
+) -> dict[str, Any]:
+    """Ask only the questions that ``result`` lacks an answer to, with the run's own settings.
+
+    The answers it already holds are kept and scored again; an answer to an older wording
+    gives way to the new one. ``top_ups`` records when questions were added, and how many.
+    """
+
+    missing = missing_records(result, records)
+    if not missing:
+        return result
+    fresh = run_records(
+        missing,
+        backend=backend,
+        model_id=result["model_id"],
+        model_type=result["model_type"],
+        revision=result["revision"],
+        run_config=result["run_config"],
+        concurrency=concurrency,
+        checkpoint_path=checkpoint_path,
+        resume=True,
+        max_item_errors=max_item_errors,
+        batch=batch,
+        wait_for_batch=wait_for_batch,
+    )
+    panel = list(result.get("judges") or {})
+    asked = {sample["id"]: sample for sample in fresh["samples"]}
+    kept = {sample["id"]: sample for sample in result.get("samples") or []}
+    samples = []
+    for record in records:
+        sample = asked.get(record.id)
+        if sample is None:
+            sample = score_sample(record, kept[record.id], panel)
+            if "prompt_hash" not in kept[record.id]:  # As in a rescore: not known, not claimed.
+                del sample["prompt_hash"]
+        samples.append(sample)
+    merged = dict(result)
+    merged["samples"] = samples
+    merged["task_scores"], merged["overall_score"] = summarize_scores(samples)
+    merged["scoring_version"] = SCORING_VERSION
+    merged["dataset_version"] = DATASET_VERSION
+    entry: dict[str, Any] = {"timestamp": fresh["timestamp"], "items": len(missing)}
+    cost = (fresh.get("usage") or {}).get("cost_usd")
+    if cost is not None:
+        entry["cost_usd"] = cost
+    merged["top_ups"] = [*(result.get("top_ups") or []), entry]
+    metas = [sample.get("meta") or {} for sample in samples]
+    if all(metas):  # Otherwise the totals would cover only the questions asked now.
+        usage = summarize_usage(metas, [sample["prediction"] for sample in samples])
+        if usage:
+            merged["usage"] = usage
+    outdated = [s for s in result.get("outdated_samples") or [] if s["id"] not in asked]
+    known = {record.id for record in records}
+    gone = [sample_id for sample_id in kept if sample_id not in known]
+    kept_keys: list[tuple[str, Any]] = [
+        ("outdated_samples", outdated),
+        ("dropped_samples", [*(result.get("dropped_samples") or []), *gone]),
+        ("unjudged", count_unjudged(samples)),
+    ]
+    for key, value in kept_keys:
+        merged.pop(key, None)
+        if value:
+            merged[key] = value
+    return merged
 
 
 def default_dataset_path() -> Path:

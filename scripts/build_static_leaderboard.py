@@ -47,6 +47,7 @@ def render_table(rows: list[dict[str, object]]) -> str:
 SPLIT_TITLES = {
     "practical": "practical — کارهای روزمره",
     "challenge": "challenge — سوال‌های چالشی",
+    "kucheh": "kucheh — کوچه: سوال‌های روزمره با چک‌لیست و داور",
     "hard": "hard — سخت",
     "public_eval": "public_eval — عمومی",
 }

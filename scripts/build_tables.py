@@ -29,6 +29,10 @@ DOCS = ["README.md", "README_FA.md", "docs/BENCHMARK_REPORT.md"]
 TABLE_RE = re.compile(r"(<!-- table:([\w.-]+) -->\n).*?(<!-- /table -->)", re.DOTALL)
 SPLITS = ["practical", "challenge", "hard", "public_eval"]
 PERSIAN_DIGITS = str.maketrans("0123456789.", "۰۱۲۳۴۵۶۷۸۹٫")
+# claude-opus-5.6-high -> family, version, setting. Claude 4.x names (claude-opus-4-7) do not match.
+CLAUDE5_RE = re.compile(r"claude-(fable|opus|sonnet|haiku)-(5(?:\.\d+)?)-(.+)")
+FAMILIES = ["fable", "opus", "sonnet", "haiku"]
+EFFORTS = ["no-thinking", "low", "medium", "high", "xhigh", "max"]
 
 Results = dict[str, dict[str, dict[str, Any]]]  # run -> split -> result file
 
@@ -38,7 +42,8 @@ def load_results() -> Results:
     for path in sorted((ROOT / "results").glob("*.json")):
         result = json.loads(path.read_text(encoding="utf-8"))
         run, _, split = path.stem.rpartition(".")
-        if result["backend"] != "mock" and run:
+        # Checklist answers have no score until `persian-eval judge` has put them to the panel.
+        if result["backend"] != "mock" and run and not result.get("unjudged"):
             published[run, split] = result
     results: Results = {}
     for (run, split), result in zip(published, comparable_results(list(published.values()))):
@@ -55,8 +60,8 @@ def counted(result: dict[str, Any], track: str | None = None) -> int:
 def label(run: str) -> str:
     """claude-opus-5.5-low -> claude-opus-5.5 · low; gpt-5-thinking-medium -> gpt-5 + thinking (medium)."""
 
-    if match := re.fullmatch(r"(claude-[a-z]+-5\.5)-(.+)", run):
-        return f"{match[1]} · {match[2].replace('-', ' ')}"
+    if match := CLAUDE5_RE.fullmatch(run):
+        return f"claude-{match[1]}-{match[2]} · {match[3].replace('-', ' ')}"
     if match := re.fullmatch(r"(.+?)-thinking(?:-(\w+))?", run):
         # The first Opus 4.7 thinking run used low effort and has no suffix.
         return f"{match[1]} + thinking ({match[2] or 'low'})"
@@ -82,49 +87,87 @@ def render(header: list[str], align: list[str], rows: list[list[Any]]) -> str:
     return "\n".join(lines) + "\n"
 
 
-def claude_55(results: Results, *, tokens: bool = False) -> tuple[list[str], list[list[Any]]]:
-    """Every Claude 5.5 setting over the four splits, with cost and optional output tokens."""
+def table_claude_5_tokens(results: Results) -> str:
+    """Every Claude 5.x setting over the four older splits, with cost and output tokens.
 
+    Ordered by family, newest version first, then by how much the setting thinks.
+    """
+
+    found = []
+    for run, splits in results.items():
+        match = CLAUDE5_RE.fullmatch(run)
+        if match and match[3] in EFFORTS and all(split in splits for split in SPLITS):
+            family, version, effort = match.groups()
+            order = (FAMILIES.index(family), -float(version), EFFORTS.index(effort))
+            found.append((order, f"{family.title()} {version} · {effort.replace('-', ' ')}", splits))
     header, rows = [], []
-    for model in ("opus", "sonnet"):
-        for effort in ("no-thinking", "low", "medium", "high", "max"):
-            splits = results.get(f"claude-{model}-5.5-{effort}", {})
-            if not all(split in splits for split in SPLITS):
-                continue
-            scores = [splits[split]["overall_score"] for split in SPLITS]
-            usage = [splits[split]["usage"] for split in SPLITS]
-            row = [f"{model.title()} 5.5 · {effort.replace('-', ' ')}", *scores, sum(scores) / 4]
-            row.append(f"{sum(item['cost_usd'] for item in usage):.2f}")
-            if tokens:
-                per_item = sum(u["completion_tokens"] for u in usage) / sum(u["calls"] for u in usage)
-                row.append(f"{per_item:.0f}")
-            rows.append(row)
-            header = ["Setting", *(f"{split} ({counted(splits[split])})" for split in SPLITS), "mean"]
-            header += ["cost (USD)"] + (["output tokens / item"] if tokens else [])
-    return header, rows
-
-
-def table_claude_55(results: Results) -> str:
-    header, rows = claude_55(results)
-    return render(header, ["---"] + [":---:"] * 5 + ["---:"], rows)
-
-
-def table_claude_55_tokens(results: Results) -> str:
-    header, rows = claude_55(results, tokens=True)
+    for _, name, splits in sorted(found, key=lambda item: item[0]):
+        usage = [splits[split]["usage"] for split in SPLITS]
+        per_item = sum(u["completion_tokens"] for u in usage) / sum(u["calls"] for u in usage)
+        scores = [splits[split]["overall_score"] for split in SPLITS]
+        cost = f"{sum(item['cost_usd'] for item in usage):.2f}"
+        rows.append([name, *scores, older_mean(splits), cost, f"{per_item:.0f}"])
+        names = (f"{split} ({counted(splits[split])})" for split in SPLITS)
+        header = ["Setting", *names, "mean", "cost (USD)", "output tokens / item"]
     return render(header, ["---"] + [":---:"] * 5 + ["---:", "---:"], rows)
 
 
-def table_claude_55_fa(results: Results) -> str:
-    english, rows = claude_55(results)
-    counts = [name.partition(" ")[2] for name in english[1:5]]
-    names = [f"{name} {n}" for name, n in zip(["کاربردی", "چالشی", "سخت", "عمومی"], counts)]
-    header = ["تنظیم", *names, "میانگین", "هزینه (دلار)"]
-    table = render(header, ["---"] + [":---:"] * 5 + ["---:"], [["", *row[1:]] for row in rows])
-    lines = table.translate(PERSIAN_DIGITS).splitlines()
-    for index, row in enumerate(rows, start=2):  # Model names keep their Latin digits.
-        name = row[0].replace("no thinking", "بدون فکر")
-        lines[index] = lines[index].replace("|  |", f"| {name} |", 1)
-    return "\n".join(lines) + "\n"
+def older_mean(splits: dict[str, dict[str, Any]]) -> float | None:
+    """The mean score of the four older splits, or None for a run that lacks one of them."""
+
+    if any(split not in splits for split in SPLITS):
+        return None
+    return sum(splits[split]["overall_score"] for split in SPLITS) / len(SPLITS)
+
+
+def cost_per_thousand(splits: dict[str, dict[str, Any]]) -> float | None:
+    """What 1,000 answers to the four older splits cost, in USD at the price that was paid."""
+
+    if any(split not in splits for split in SPLITS):
+        return None
+    usage = [splits[split]["usage"] for split in SPLITS]
+    return 1000 * sum(item["cost_usd"] for item in usage) / sum(item["calls"] for item in usage)
+
+
+def levels_table(headings: tuple[str, str, str, str], *, persian: bool = False) -> Callable[[Results], str]:
+    """Claude 5.x models by thinking level, one row per model for each of three measures.
+
+    Read along a row: does more thinking raise the score, and what does it cost? Nothing is
+    in bold, because most differences in a row are smaller than the noise of a single run.
+    """
+
+    def table(results: Results) -> str:
+        models: dict[tuple[int, float, str], dict[str, dict[str, dict[str, Any]]]] = {}
+        for run, splits in results.items():
+            match = CLAUDE5_RE.fullmatch(run)
+            if match and match[3] in EFFORTS:
+                family, version, effort = match.groups()
+                key = (FAMILIES.index(family), -float(version), f"{family.title()} {version}")
+                models.setdefault(key, {})[effort] = splits
+        everyday = next(s["kucheh"] for by_level in models.values() for s in by_level.values() if "kucheh" in s)
+        model, older, kucheh, cost = headings
+        measures: list[tuple[str, Callable[[dict[str, dict[str, Any]]], float | None], int]] = [
+            (older, older_mean, 3),
+            (kucheh.format(n=counted(everyday)), lambda s: s["kucheh"]["overall_score"] if "kucheh" in s else None, 3),
+            (cost, cost_per_thousand, 2),
+        ]
+        names = [effort.replace("-", " ") for effort in EFFORTS]
+        if persian:
+            names[0] = "بدون فکر"
+        lines = ["| " + " | ".join([model, *names]) + " |", "|---|" + ":---:|" * len(EFFORTS)]
+        for title, measure, decimals in measures:
+            title = title.translate(PERSIAN_DIGITS) if persian else title
+            lines.append(f"| **{title}** |" + " |" * len(EFFORTS))
+            for key in sorted(models):
+                values = [measure(models[key].get(effort, {})) for effort in EFFORTS]
+                if any(value is not None for value in values):
+                    cells = ["–" if value is None else f"{value:.{decimals}f}" for value in values]
+                    if persian:
+                        cells = [cell.translate(PERSIAN_DIGITS) for cell in cells]
+                    lines.append("| " + " | ".join([key[2], *cells]) + " |")
+        return "\n".join(lines) + "\n"
+
+    return table
 
 
 def table_all_models(results: Results) -> str:
@@ -144,6 +187,34 @@ def table_all_models(results: Results) -> str:
     return render(header, [":---:", "---", ":---:", ":---:", ":---:"], ranked)
 
 
+def table_models(results: Results) -> str:
+    """One row per model over both older splits: how many settings ran, and the range they span."""
+
+    models: dict[str, list[tuple[float, float]]] = {}
+    header: list[str] = []
+    for run, splits in results.items():
+        if "public_eval" not in splits or "hard" not in splits:
+            continue
+        match = CLAUDE5_RE.fullmatch(run)
+        model = f"claude-{match[1]}-{match[2]}" if match else re.sub(r"-thinking(-\w+)?$", "", run)
+        both = [splits["public_eval"], splits["hard"]]
+        models.setdefault(model, []).append((both[0]["overall_score"], both[1]["overall_score"]))
+        names = (f"{name} ({counted(result)})" for name, result in zip(("public_eval", "hard"), both))
+        header = ["Model", "settings", *names, "combined"]
+
+    def span(values: list[float]) -> str:
+        low, high = f"{min(values):.3f}", f"{max(values):.3f}"
+        return low if low == high else f"{low} to {high}"
+
+    rows = []
+    for model, scores in models.items():
+        combined = [(public + hard) / 2 for public, hard in scores]
+        order = (-round(max(combined), 3), -round(min(combined), 3), model)
+        cells = [model, len(scores), span([s[0] for s in scores]), span([s[1] for s in scores]), span(combined)]
+        rows.append((order, cells))
+    return render(header, ["---", ":---:", ":---:", ":---:", ":---:"], [cells for _, cells in sorted(rows)])
+
+
 def tracks_table(split: str) -> Callable[[Results], str]:
     def table(results: Results) -> str:
         runs = [(run, splits[split]) for run, splits in results.items() if split in splits]
@@ -161,11 +232,27 @@ def tracks_table(split: str) -> Callable[[Results], str]:
 
 
 TABLES: dict[str, Callable[[Results], str]] = {
-    "claude-5.5": table_claude_55,
-    "claude-5.5-tokens": table_claude_55_tokens,
-    "claude-5.5-fa": table_claude_55_fa,
+    "claude-5-tokens": table_claude_5_tokens,
+    "levels": levels_table(
+        (
+            "Model",
+            "Mean score, four older splits",
+            "Score, everyday questions (`kucheh`, {n})",
+            "Cost of 1,000 answers, older splits (USD, batch price)",
+        )
+    ),
+    "levels-fa": levels_table(
+        (
+            "مدل",
+            "میانگین نمره‌ی چهار split قدیمی‌تر",
+            "نمره‌ی سوال‌های روزمره («کوچه»، {n} سوال)",
+            "هزینه‌ی هزار جواب در splitهای قدیمی‌تر (دلار، قیمت Batch)",
+        ),
+        persian=True,
+    ),
     "all-models": table_all_models,
-    **{f"tracks-{split}": tracks_table(split) for split in SPLITS},
+    "models": table_models,
+    **{f"tracks-{split}": tracks_table(split) for split in [*SPLITS, "kucheh"]},
 }
 
 

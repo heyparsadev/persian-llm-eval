@@ -8,13 +8,18 @@ language models on **Iranian Persian**. The repo ships a CLI, a JSONL dataset
 (544 scored items across four splits and twenty-one tracks, plus a dev set),
 deterministic scoring with bootstrap confidence intervals, and pluggable
 backends for the major API families, OpenRouter, and local Hugging Face models.
+A fifth split of 120 everyday questions, scored against hidden checklists by a
+panel of judge models, is written and has provisional scores.
 
 > **Status:** dataset v1.2. Two newer splits still await a full native-speaker
 > review: **`practical`** (150 everyday-use and creative items) and
-> **`challenge`** (100 items built to be hard for frontier models). Results: 23 runs
-> of May 2026 (Claude Opus/Sonnet/Haiku 4.x, GPT‑5 / 5.5) and 28 of October 2026:
-> Claude Opus 5.5 and Sonnet 5.5 at several thinking efforts over all four
-> splits. See [`docs/BENCHMARK_REPORT.md`](docs/BENCHMARK_REPORT.md)
+> **`challenge`** (100 items built to be hard for frontier models). A fifth split,
+> **`kucheh`** (120 everyday questions), is written and awaits the same review;
+> 21 Claude rows have provisional scores on it. Results: 23 runs of May 2026
+> (Claude Opus/Sonnet/Haiku 4.x, GPT‑5 / 5.5), 28 of October 2026 (Claude Opus 5.5
+> and Sonnet 5.5 at several thinking levels over all four splits), and 105 of
+> December 2026 (Claude Fable 5.2, Opus 5.6, Sonnet 5.6, and Haiku 5.5 at every
+> thinking level over all five). See [`docs/BENCHMARK_REPORT.md`](docs/BENCHMARK_REPORT.md)
 > for the methodology and findings, and [`docs/ROADMAP_FA.md`](docs/ROADMAP_FA.md)
 > (Persian) for the plan and cost estimates.
 
@@ -27,52 +32,106 @@ v1.2** and scoring version 2 (December 2026); what changed and why is in the
 number after a split is how many of its questions are compared: a question that
 was reworded after some of the runs is left out until those models run again.
 
-### Claude Opus 5.5 and Sonnet 5.5 on all four splits (October 2026)
+### How much does thinking help? Claude 5.x by thinking level
 
-<!-- table:claude-5.5 -->
-| Setting | practical (144) | challenge (87) | hard (116) | public_eval (124) | mean | cost (USD) |
-|---|:---:|:---:|:---:|:---:|:---:|---:|
-| Opus 5.5 · low | **1.000** | **0.990** | **1.000** | **1.000** | **0.998** | 0.91 |
-| Opus 5.5 · medium | 0.993 | 0.980 | **1.000** | **1.000** | 0.993 | 1.10 |
-| Opus 5.5 · high | 0.987 | **0.990** | 0.992 | 0.991 | 0.990 | 1.17 |
-| Sonnet 5.5 · no thinking | 0.898 | 0.868 | 0.985 | 0.983 | 0.933 | 0.31 |
-| Sonnet 5.5 · low | 0.938 | 0.940 | **1.000** | 0.974 | 0.963 | 0.37 |
-| Sonnet 5.5 · medium | 0.909 | 0.950 | **1.000** | 0.983 | 0.961 | 0.38 |
-| Sonnet 5.5 · high | 0.991 | 0.980 | 0.991 | **1.000** | 0.991 | 0.59 |
+<!-- table:levels -->
+| Model | no thinking | low | medium | high | xhigh | max |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|
+| **Mean score, four older splits** | | | | | | |
+| Fable 5.2 | – | 0.992 | 0.991 | 0.992 | 0.998 | 1.000 |
+| Opus 5.6 | – | 0.972 | 0.989 | 0.988 | 0.995 | 1.000 |
+| Opus 5.5 | – | 0.998 | 0.993 | 0.990 | – | – |
+| Sonnet 5.6 | – | 0.991 | 0.997 | 0.998 | 0.998 | 1.000 |
+| Sonnet 5.5 | 0.915 | 0.948 | 0.941 | 0.989 | – | – |
+| Haiku 5.5 | 0.840 | 0.896 | 0.942 | 0.970 | 0.981 | 0.996 |
+| **Score, everyday questions (`kucheh`, 120)** | | | | | | |
+| Fable 5.2 | – | 0.977 | 0.992 | 0.991 | 0.991 | 0.990 |
+| Opus 5.6 | – | 0.997 | 0.993 | 0.995 | 0.995 | 0.993 |
+| Sonnet 5.6 | – | 0.996 | 0.994 | 0.995 | 0.989 | 0.990 |
+| Haiku 5.5 | 0.747 | 0.863 | 0.937 | 0.946 | 0.963 | 0.965 |
+| **Cost of 1,000 answers, older splits (USD, batch price)** | | | | | | |
+| Fable 5.2 | – | 2.15 | 2.50 | 3.61 | 4.76 | 7.39 |
+| Opus 5.6 | – | 0.97 | 1.01 | 1.10 | 1.50 | 2.97 |
+| Opus 5.5 | – | 1.64 | 1.99 | 2.11 | – | – |
+| Sonnet 5.6 | – | 0.54 | 0.61 | 0.84 | 1.49 | 3.24 |
+| Sonnet 5.5 | 0.54 | 0.64 | 0.66 | 1.05 | – | – |
+| Haiku 5.5 | 0.02 | 0.04 | 0.05 | 0.08 | 0.11 | 0.48 |
 <!-- /table -->
 
-Batch prices for all 544 items; the whole phase cost $4.83. `max` effort is
-planned for phase 2.
+Read along a row: the same model, told to think more. The 5.5 rows were run in
+October 2026 and the others in December, each level once. The default level is
+`high` for Fable 5.2 and Sonnet 5.5 and `medium` for the others. The cost is
+what the 544 answers to the four older splits cost, scaled to 1,000.
+
+- **Haiku 5.5 gains the most.** Its mean on the older splits rises at every step,
+  from 0.840 without thinking to 0.942 at its default and 0.996 at `max`. At `max` it writes eleven
+  times as many tokens as at its default, and 1,000 answers still cost $0.48,
+  less than Sonnet 5.6 at its default.
+- **The strong models gain little, because little is left to gain.** Over Fable
+  5.2, Opus 5.6, and Sonnet 5.6 together, `max` is 0.7 pp above the default (95%
+  interval 0.4 to 1.2), for two to five times the price. At `max` each of the
+  three answers all 544 questions right; no run had done that before.
+- **What thinking buys is mostly checking.** A model that thinks can count its
+  words before it answers. At `low`, Opus 5.6 runs over a stated word limit ten
+  times in 544 answers, nearly always by one to three words; at `max` it never
+  does. That is why `low` costs it 1.6 pp (0.2 to 3.2). Fable 5.2 and Sonnet 5.6
+  lose nothing measurable at `low`.
+- **On everyday questions more thinking does not help the strong models.** On
+  `kucheh` the three together are −0.2 pp at `max` against their defaults (95%
+  interval −0.6 to 0.2), no measurable difference. Half of what they lose there
+  is a sentence that nobody asked for, and thinking longer does not take it out.
+  Haiku 5.5 rises from 0.747 without thinking to 0.937 at its default; above
+  that (0.965 at `max`) the gain is too small to measure with 120 questions.
 
 ### All models on public_eval and hard
 
-<!-- table:all-models -->
-| Rank | Run | public_eval (124) | hard (116) | combined |
-|:---:|---|:---:|:---:|:---:|
-| 1 | claude-opus-5.5 · low | **1.000** | **1.000** | **1.000** |
-| 1 | claude-opus-5.5 · medium | **1.000** | **1.000** | **1.000** |
-| 1 | gpt-5 | **1.000** | **1.000** | **1.000** |
-| 1 | gpt-5 + thinking (medium) | **1.000** | **1.000** | **1.000** |
-| 1 | gpt-5.5 | **1.000** | **1.000** | **1.000** |
-| 1 | gpt-5.5 + thinking (high) | **1.000** | **1.000** | **1.000** |
-| 1 | gpt-5.5 + thinking (medium) | **1.000** | **1.000** | **1.000** |
-| 8 | claude-sonnet-5.5 · high | **1.000** | 0.991 | 0.996 |
-| 8 | gpt-5-mini | **1.000** | 0.992 | 0.996 |
-| 10 | claude-opus-5.5 · high | 0.991 | 0.992 | 0.992 |
-| 11 | claude-sonnet-5.5 · medium | 0.983 | **1.000** | 0.991 |
-| 12 | claude-opus-4-7 | 0.991 | 0.982 | 0.987 |
-| 12 | claude-sonnet-5.5 · low | 0.974 | **1.000** | 0.987 |
-| 14 | claude-sonnet-5.5 · no thinking | 0.983 | 0.985 | 0.984 |
-| 15 | claude-sonnet-4-6 | 0.991 | 0.975 | 0.983 |
-| 16 | gpt-5-nano | 0.986 | 0.943 | 0.965 |
-| 17 | claude-haiku-4-5 | 0.940 | 0.885 | 0.912 |
+<!-- table:models -->
+| Model | settings | public_eval (128) | hard (116) | combined |
+|---|:---:|:---:|:---:|:---:|
+| gpt-5 | 2 | 1.000 | 1.000 | 1.000 |
+| gpt-5.5 | 3 | 1.000 | 1.000 | 1.000 |
+| claude-fable-5.2 | 5 | 0.991 to 1.000 | 1.000 | 0.996 to 1.000 |
+| claude-opus-5.5 | 3 | 0.992 to 1.000 | 0.992 to 1.000 | 0.992 to 1.000 |
+| claude-opus-5.6 | 5 | 0.991 to 1.000 | 0.991 to 1.000 | 0.991 to 1.000 |
+| claude-sonnet-5.6 | 5 | 1.000 | 0.976 to 1.000 | 0.988 to 1.000 |
+| claude-haiku-5.5 | 6 | 0.941 to 1.000 | 0.907 to 1.000 | 0.933 to 1.000 |
+| gpt-5-mini | 1 | 1.000 | 0.992 | 0.996 |
+| claude-sonnet-5.5 | 4 | 0.974 to 1.000 | 0.985 to 1.000 | 0.984 to 0.996 |
+| claude-opus-4-7 | 1 | 0.991 | 0.982 | 0.987 |
+| claude-sonnet-4-6 | 1 | 0.991 | 0.975 | 0.983 |
+| gpt-5-nano | 1 | 0.986 | 0.943 | 0.965 |
+| claude-haiku-4-5 | 1 | 0.941 | 0.885 | 0.913 |
 <!-- /table -->
 
-**These two splits are too easy for strong models.** Seven of the 17 runs get
-all 240 compared questions right, so they cannot be ranked here. The gaps
+One row per model, with the lowest and highest score over its settings. Every
+run has its own row in the
+[benchmark report](docs/BENCHMARK_REPORT.md#all-models-on-public_eval-and-hard).
+
+**These two splits are too easy for strong models.** Eighteen of the 38 runs get
+all 244 compared questions right, so they cannot be ranked here. The gaps
 published before December 2026 came from the scorer and from broken questions.
-Small models do fall behind: gpt-5-nano by 3.5 pp (95% interval 1.3 to 6.1) and
-claude-haiku-4-5 by 8.8 pp (5.6 to 12.5).
+Small models do fall behind at their default settings: gpt-5-nano by 3.5 pp (95%
+interval 1.4 to 6.0), claude-haiku-5.5 by 3.8 pp (1.7 to 6.4), and
+claude-haiku-4-5 by 8.7 pp (5.2 to 12.3).
+
+### Everyday questions (`kucheh`): provisional scores
+
+The second block of the first table. Each reply to the 120 questions was judged
+against its hidden checklist by Claude Fable 5.2, Opus 5.6, and Sonnet 5.6
+([`configs/judges_claude.json`](configs/judges_claude.json)). The judges belong
+to the same family as the models they score, so these numbers are provisional
+until the three-company panel has judged the same answers. Scores per track are
+in the [benchmark report](docs/BENCHMARK_REPORT.md#everyday-questions-kucheh-provisional-scores).
+
+The strong models are near the ceiling here too: 0.977 to 0.997 at every thinking
+level, and their 15 rows together meet every check on 93 of the 120 questions.
+What does catch them is what they add: an ad that calls the sofa «تمیز» when the
+seller only said «سالم» (14 of the 15 rows), a letter to an embassy that mentions
+enclosed documents nobody spoke of (12 of 15), a leave request that still has a
+date to fill in. In the first count `max` came out slightly lower than the
+default; that came from two checks that failed good answers, and the
+[report](docs/BENCHMARK_REPORT.md#everyday-questions-kucheh-provisional-scores)
+tells how they were found.
 
 ## Quickstart
 
@@ -105,8 +164,13 @@ or on macOS, double-click [`RUN_ME.command`](RUN_ME.command).
 | `hf` | Any Hugging Face causal LM, optionally 4/8-bit quantised | install with `.[hf]` |
 | `openai-compatible` | GPT-4.x, GPT-5 family, and any OpenAI-compatible Chat Completions endpoint | `OPENAI_API_KEY`, optional `OPENAI_BASE_URL` |
 | `openai-responses` | GPT-5 family Responses API with `--reasoning-effort` | `OPENAI_API_KEY` |
-| `anthropic` | Claude 3.x and 4.x, and the Claude 5.x family (Opus 5.5, Sonnet 5.5, Fable 5.1) with adaptive thinking via `--reasoning-effort`; `--batch` uses the Message Batches API at half price | `ANTHROPIC_API_KEY`, optional `ANTHROPIC_BASE_URL` |
+| `anthropic` | Claude 3.x and 4.x, and the Claude 5.x family (Fable, Opus, Sonnet, and Haiku 5.x) with adaptive thinking via `--reasoning-effort`; `--batch` uses the Message Batches API at half price | `ANTHROPIC_API_KEY`, optional `ANTHROPIC_BASE_URL` |
 | `openrouter` | Any model on OpenRouter (Claude, GPT, Gemini, Grok, DeepSeek, Qwen, …) through one key, with unified reasoning control, provider pinning, and per-call cost tracking | `OPENROUTER_API_KEY`, optional `OPENROUTER_BASE_URL` |
+
+Keys can be exported in the shell, as below, or kept in a file named `.env` in
+the repository root, one `NAME=value` per line. `persian-eval` and
+`scripts/run_matrix.py` read that file when they start; a variable that is
+already set in the shell wins. The file is gitignored.
 
 ```bash
 # Anthropic — Claude Sonnet 4.6
@@ -146,8 +210,9 @@ persian-eval run --model PartAI/Dorna2-Llama3.1-8B-Instruct --backend hf \
 thinking with `output_config.effort` (`low` to `max`), never a temperature, and
 adds an effort-scaled `max_tokens` headroom (4K/8K/16K, 64K for `xhigh` and
 `max`); requests above about 21K tokens are streamed. `none` turns thinking off
-only where the model allows it (Sonnet 5.5, sent as `between_tools`); Opus 5.5
-and Fable 5.1 always think. Claude 4.7 keeps its earlier mapping to
+only where the model allows it (Sonnet 5.5, sent as `between_tools`, and Haiku
+5.5); Opus 5.5, Opus 5.6, Sonnet 5.6, and the Fable models always think. Claude
+4.7 keeps its earlier mapping to
 `low`/`medium`/`high`. The OpenAI Responses backend forwards the effort to the
 API directly.
 
@@ -177,13 +242,14 @@ python scripts/run_matrix.py
 
 `--estimate` prices the planned runs from the real prompt sizes, measured
 Persian characters-per-token ratios, and an assumed thinking length per
-reasoning effort. For the default matrix (12 rows x 4 splits, 544 items per
-row) it comes to about **$102** (roughly $58–$190 depending on how long the
-models actually think); the two new splits alone are about $45. Claude
-Fable 5.1 and Opus 5.5 cannot turn thinking off, so their rows always set an
-effort. Running only the Claude models on Anthropic's own API costs the same
-per token, and half that through the Batch API; see
-[`docs/ROADMAP_FA.md`](docs/ROADMAP_FA.md) for the per-row tables.
+reasoning effort. For the matrix of December 2026 (ten rows of GPT-6, Gemini,
+Grok, DeepSeek, and Qwen models x 4 splits, 544 items per row) it comes to about
+**$55** (roughly $29–$105 depending on how long the models actually think). The
+only run so far came in far below its estimate ($4.83 against $55 for Claude
+5.5), so run a pilot (`--max-items`) to see the real output tokens per item
+before a full matrix. Claude models are not in this matrix: on Anthropic's own
+API they cost the same per token, and half that as Message Batches (next
+section).
 
 - `--reasoning-effort` maps to OpenRouter's `reasoning.effort` (`none` turns
   thinking off where the model allows it; GPT-6 Astra does not). Thinking
@@ -205,9 +271,13 @@ per token, and half that through the Batch API; see
 [`configs/anthropic_models.json`](configs/anthropic_models.json) runs Claude
 Opus 5.5 at `low`, `medium`, `high`, and `max` effort and Claude Sonnet 5.5
 without thinking and at the same four levels. Phase 1 leaves out `max`: the
-two `max` rows and the Fable 5.1 rows are disabled until a later phase. Every run is one Message Batch: half price, most batches finish
-within an hour, none takes more than 24. The script submits all batches first
-and then collects them.
+two `max` rows and the Fable 5.1 rows are disabled until a later phase. Rows for
+Fable 5.2, Opus 5.6, Sonnet 5.6, and Haiku 5.5 were added and run in December
+2026 (30 batches over all five splits, $6.22), each model at one or two thinking
+levels. The other levels, `low` to `max`, followed a day later (15 rows, $33.55,
+and 2.5 cents per `kucheh` answer for the judges). Every run is one Message
+Batch: half price, most batches finish within an hour, none takes more than 24.
+The script submits all batches first and then collects them.
 
 ```bash
 export ANTHROPIC_API_KEY=...
@@ -243,6 +313,9 @@ real output tokens per item, which replace the assumed thinking lengths.
 ```bash
 persian-eval run        --model <id> --backend <name> --data <jsonl ...> --output <out.json>
 persian-eval rescore    <result.json ...> --in-place | --output <rescored.json>
+persian-eval top-up     <result.json ...> [--dry-run] [--batch]
+persian-eval judge      <result.json ...> [--panel configs/judges.json] [--dry-run]
+persian-eval judge      --calibrate <jsonl ...> [--output data/kucheh_calibration.json]
 persian-eval validate   <result.json | --dataset <jsonl ...>>
 persian-eval leakage    <jsonl ...>
 persian-eval leaderboard build <result.json ...> --output <out.json> [--csv <out.csv>]
@@ -266,6 +339,37 @@ persian-eval leaderboard build <result.json ...> --output <out.json> [--csv <out
   bash scripts/build_leaderboard.sh   # leaderboards and the tables in the docs
   ```
 
+- **`top-up`** asks a saved run only the questions it has no answer to in their
+  current wording: new questions, reworded ones, and calls that failed. The
+  model, backend, and settings come from the result file, so the added answers
+  are comparable with the ones it holds; `top_ups` in the file records when
+  questions were added, how many, and at what cost. `--dry-run` only counts
+  them. `--batch` sends each Anthropic run's questions as one Message Batch.
+
+  ```bash
+  persian-eval top-up results/claude-*.json --dry-run
+  persian-eval top-up results/claude-*.json --batch
+  ```
+
+- **`judge`** scores the answers to checklist (`rubric`) items, which `run`
+  leaves unscored: every judge of the panel decides each check of each answer,
+  and the verdicts are stored in the result file next to the answer. Run it on
+  all result files of a split together; `--dry-run` shows how many answers each
+  judge would be asked about. With `--calibrate` and a dataset file it judges
+  each item's reference answer and deliberately flawed answer instead, which
+  tests the checklists before any model is run on them, and says for each judge
+  how many checks of the reference answers it failed and how many planted flaws
+  it missed. `--panel mock` is a smoke test that calls no API, and
+  `--panel configs/judges_claude.json` is a panel of Claude models for when only
+  an Anthropic key is at hand; its scores are provisional, because Claude
+  answers are then judged by their own family.
+
+  ```bash
+  persian-eval judge --calibrate data/persian_eval_v1.kucheh.jsonl --dry-run
+  persian-eval judge results/*.kucheh.json --dry-run
+  persian-eval judge results/*.kucheh.json
+  ```
+
 - **`validate`** type-checks a result JSON or a dataset JSONL.
 - **`leakage`** flags duplicate prompts across the provided JSONLs.
 - **`leaderboard build`** aggregates result files, sorts by overall score,
@@ -286,6 +390,7 @@ persian-eval leaderboard build <result.json ...> --output <out.json> [--csv <out
 | `persian_eval_v1.hard.jsonl` | 145 | Harder public split |
 | `persian_eval_v1.practical.jsonl` | 150 | Everyday use and creative writing (new, `pending_review`) |
 | `persian_eval_v1.challenge.jsonl` | 100 | Hard knowledge, awareness, and word play (new, `pending_review`) |
+| `persian_eval_v1.kucheh.jsonl` | 120 | Everyday questions scored against checklists (`pending_review`; not part of v1.2) |
 
 `public_eval` and `hard` carry five tracks at ~30 items each. `public_eval`
 covers `knowledge`, `short_qa`, `reading`, `instruction`, `culture`. `hard`
@@ -316,7 +421,41 @@ reward awareness, not recall, five tracks x 20 items:
 | `challenge_multihop` | Chained facts on Iranian literature, history, and geography; Persian kinship terms (جاری، باجناق، پسرخاله) | `exact`, `instruction` |
 | `challenge_wordplay` | Word and letter palindromes, rhopalic sentences, acrostic + rhyme / lipogram combinations, per-line word counts, letter and dot counting in Persian script | `instruction`, `exact` |
 
-Both new splits are generated by scripts
+The **`kucheh`** split («کوچه»: the Persian of the street) asks the way people
+type to an assistant, and says nothing about how the reply will be checked. It
+has 120 items, six tracks x 20:
+
+| Track | What it asks for |
+|---|---|
+| `kucheh_message` | A message, email, or ad for a real situation: a leave request that must not mention the wedding, a firm but polite note to a landlord, an SMS that has to fit into 70 characters, an apology with no excuses in it |
+| `kucheh_rewrite` | The user's own text, changed the way they ask: softer, shorter, spelling only, without their personal details, every «تو» turned into «شما», a list put in Persian alphabetical order |
+| `kucheh_summary` | What a busy family chat, a school notice, or a voice message comes down to: decisions that were reversed later, two times that nobody settled, what a notice does not say |
+| `kucheh_translate` | Persian <-> English for a purpose: a message to a host, a medicine label, an invoice with its date converted, a relative whose gender the Persian does not give |
+| `kucheh_hesab` | Everyday sums: splitting a bill, instalments, stacked discounts, days until a cheque is due, petrol at three prices, a total the user added up wrongly |
+| `kucheh_advice` | What to do now: a smell of gas, a phishing SMS, a lost bank card, a morning plan that does not fit, a contract that ends on a day the calendar does not have |
+
+The second ten items of each track were written after the first runs, around
+the checks that had caught a model: restraint (add nothing the person did not
+say) and exactness (a limit, a date, the last state of a plan).
+
+Each item keeps a checklist of four to eight yes-or-no checks that the model
+never sees («does not mention the wedding», «says each of the other three owes
+765,000 tomans»). Three judge models from three companies decide every check
+for a reply, a check is met when most of them say yes, and the score is the
+share of checks met; failing a check marked `must` scores the item 0. The
+question is sent alone, without the benchmark's short-answer system prompt.
+Every item also carries a reference answer and a deliberately flawed answer;
+`persian-eval judge --calibrate` puts both before the judges, so an unclear
+check shows up before any model is run. Judges read well and count badly, so
+for an item with a stated limit (one SMS, a bio of 150 characters, a box of 50
+words) they are also given the length of every line of the reply, counted by
+program. So far the checklists have been calibrated, and the answers judged, by
+Claude judges only ([`configs/judges_claude.json`](configs/judges_claude.json)),
+which makes those verdicts provisional. The split is generated by
+[`build_kucheh_items.py`](scripts/build_kucheh_items.py), which computes every
+amount and date it uses.
+
+The practical and challenge splits are generated by scripts
 ([`build_practical_items.py`](scripts/build_practical_items.py),
 [`build_challenge_items.py`](scripts/build_challenge_items.py)): computable
 answers (calendar conversion, number words, keyboard mapping, abjad, letter
@@ -378,6 +517,14 @@ Supported `metadata.scoring` values:
   the gold object; the score is the fraction of fields right. Numbers compare
   numerically (`"8,500,000"` = `8500000`), a list of gold values means "any
   of these", and a gold `null` is satisfied by null or a missing key.
+- `rubric` — for everyday questions (the kucheh split). `answer.checks` lists
+  yes-or-no checks, each with an `id` and a `text`; judge models decide them
+  (`persian-eval judge`), and the score is the share of checks that most judges
+  say the reply meets. A check with `"must": true` is one the reply cannot do
+  without: failing it scores 0. Until the judges have seen an answer it has no
+  score, and its run cannot be ranked. An item with `metadata.line_counts` has
+  a stated limit; its judges also get the words and characters of every line of
+  the reply, counted by program.
 
 Contributing items, the authoring checklist, and the review rubric are in
 [`CONTRIBUTING_DATASET.md`](CONTRIBUTING_DATASET.md). Mechanical checks are
@@ -440,7 +587,14 @@ Notes:
 (`openrouter` and `anthropic`). `timestamp` is when the model ran;
 `rescored_at` appears once the scores have been recomputed. `outdated_samples`
 holds answers to questions that have been reworded since; they are kept but not
-scored.
+scored. `top_ups` lists the times `persian-eval top-up` added answers to the run.
+
+A run on checklist items also has `unjudged` (how many answers still wait for
+the judges; absent when none do), `judges` (the panel that scored it), and
+`judging_cost_usd`. Each of its samples keeps the verdicts under `judgements`,
+one entry per judge: `{"hash": "...", "verdicts": {"<check id>": true},
+"evidence": {"<check id>": "..."}}`. The hash ties a verdict to the question,
+checklist, reply, and judge instructions it was given on.
 
 Sample-level predictions are included by default and are what makes
 `persian-eval rescore` possible. Use `--no-samples` only when running the
@@ -464,7 +618,8 @@ Running the full Claude + GPT matrix used in this report came in under $25.
 ## Repository tour
 
 - [`persian_eval/`](persian_eval) — dep-free runtime package: CLI, backends,
-  dataset loading, scoring, leaderboard, normalisation.
+  dataset loading, scoring, checklist scoring and judging, leaderboard,
+  normalisation.
 - [`data/`](data) — JSONL splits plus
   [`data/external_sources.yml`](data/external_sources.yml) referencing PerMMLU,
   Persian IFEval, ParsiNLU, PerCul, and FarsEval-PKBETS.
@@ -482,6 +637,10 @@ Running the full Claude + GPT matrix used in this report came in under $25.
   [`configs/anthropic_models.json`](configs/anthropic_models.json) — the
   OpenRouter and Claude-only model matrices run by
   [`scripts/run_matrix.py`](scripts/run_matrix.py).
+- [`configs/judges.json`](configs/judges.json) — the three judge models of
+  `persian-eval judge`, from three companies;
+  [`configs/judges_claude.json`](configs/judges_claude.json) — Claude judges only,
+  for provisional scores when only an Anthropic key is at hand.
 - [`spaces/leaderboard/`](spaces/leaderboard) — Gradio HF Space template.
 
 ## Hidden official split

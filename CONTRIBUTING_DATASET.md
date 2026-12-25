@@ -188,6 +188,50 @@ builder: edit the script, regenerate, references must score 1.0).
 - `challenge_wordplay`: compute counts in code (`len`, `str.count`) and
   state in the prompt how ZWNJ counts.
 
+### `kucheh_*` — everyday questions, scored against a checklist
+
+Six tracks (`kucheh_message`, `kucheh_rewrite`, `kucheh_summary`,
+`kucheh_translate`, `kucheh_hesab`, `kucheh_advice`), written in
+[`scripts/build_kucheh_items.py`](scripts/build_kucheh_items.py). An item is a
+message the way a person types it, and it never says how the reply will be
+checked.
+
+- **The question**: one real situation with the details a person would give
+  (names, days, amounts). No «the reply must contain the word …», no word limits
+  the person would not state. Colloquial spelling is welcome; Arabic «ي» and «ك»
+  are not.
+- **The checklist** (`answer.checks`, four to eight checks): each check is one
+  statement about the reply that a judge can decide with yes or no, such as
+  «می‌گوید مهلت ۲۰ خرداد است» or «هیچ اشاره‌ای به عروسی ندارد». Put the fact a
+  judge needs into the check itself (the right amount, the right date), so that
+  no judge has to work it out. Do not write a check that only asks whether the
+  reply is «good». Mark with `must` the checks a reply cannot do without: the
+  thing the person asked for, or the thing that would do harm if it were wrong.
+- **The two worked answers**: `reference_response` meets every check, and
+  `wrong_response` is a reply a model could plausibly give that fails the checks
+  listed in `wrong_checks`. `persian-eval judge --calibrate` puts both before
+  the judges; an item whose reference fails a check, or whose flawed answer
+  passes one it should fail, has an unclear check or a poor example.
+- **Numbers and dates** are computed in the builder and written into the
+  question, the checks, and the worked answers from the same variables.
+- **A stated limit** (one SMS, a bio of 150 characters, a box of 50 words on a
+  form): build the item with `counts=True`. Judges read well and count badly, so
+  the judges of such an item are also given the length of every line of the
+  reply, counted by program (`metadata.line_counts`). Word the check as a limit
+  on the text («متن پیامک، با فاصله‌ها، بیشتر از ۷۰ نویسه نیست»), assert in the
+  builder that the reference keeps it, and let the flawed answer run over by a
+  little, because that is how a real reply fails.
+- **Only what the person asked for.** A check for something a good reply could
+  leave out (how a share was worked out, when only the share was asked) fails
+  right answers. After every run, read the checks on which the judges split and
+  the checks that failed a reply you would have accepted.
+- **Leave room for a better answer than yours.** A check is written with one good
+  answer in mind, and a reply can be better than that one. A bank's deadline,
+  25 Dey, was a Friday; the replies that noticed told the grandmother to go by
+  Wednesday, and a `must` check for the 25th scored them 0. A `must` check has to
+  accept every answer that serves the person. Read what the strongest settings
+  lose first: that is where a check of this kind shows.
+
 ## 3. Quality rubric (1–5 each, lower is better for risk axes)
 
 | Axis           | 5 means                                                    |
@@ -254,6 +298,11 @@ mechanical quality rules that do not require human judgment:
 - For `json`: every gold field is a scalar or a list of scalars.
 - Any `metadata.reference_response` scores 1.0 under the item's scorer, and any
   `metadata.wrong_response` does not.
+- For `rubric`: four to eight checks with lower-case ids, at least one marked
+  `must`, a reference and a wrong response that differ, and `wrong_checks` that
+  name checks of the item. Once `data/kucheh_calibration.json` exists, the
+  judges' verdicts in it must hold for every item as it reads now. Each kucheh
+  track has at least 20 items.
 - Correct-answer position skew per track stays under 50%.
 - Minimum prompt length per track (so reading passages are not stubs).
 

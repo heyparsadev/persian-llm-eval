@@ -11,6 +11,7 @@ It enforces rules described in CONTRIBUTING_DATASET.md section 6.
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import sys
 from collections import Counter, defaultdict
@@ -20,9 +21,19 @@ from pathlib import Path
 # Allow `python scripts/validate_dataset.py …` without an editable install.
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from persian_eval.dataset import DatasetRecord, content_hash, load_records  # noqa: E402
+from persian_eval.dataset import (  # noqa: E402
+    DatasetRecord,
+    content_hash,
+    load_records,
+    rubric_checks,
+)
 from persian_eval.normalize import normalize_persian, strip_punctuation, tokenize  # noqa: E402
+from persian_eval.rubric import calibration_problems  # noqa: E402
 from persian_eval.scoring import score_record  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[1]
+# Written by `persian-eval judge --calibrate`: what the judges said about the worked answers.
+CALIBRATION = ROOT / "data" / "kucheh_calibration.json"
 
 PUBLIC_TRACKS = {"knowledge", "short_qa", "reading", "instruction", "culture"}
 HARD_TRACKS = {
@@ -49,8 +60,16 @@ CHALLENGE_TRACKS = {
     "challenge_multihop",
     "challenge_wordplay",
 }
+KUCHEH_TRACKS = {
+    "kucheh_message",
+    "kucheh_rewrite",
+    "kucheh_summary",
+    "kucheh_translate",
+    "kucheh_hesab",
+    "kucheh_advice",
+}
 # Splits whose track names are `<split>_<id token>`.
-PREFIXED_SPLITS = {"practical", "challenge"}
+PREFIXED_SPLITS = {"practical", "challenge", "kucheh"}
 
 PER_SPLIT_TRACKS: dict[str, set[str]] = {
     "dev": DEV_TRACKS,
@@ -58,6 +77,7 @@ PER_SPLIT_TRACKS: dict[str, set[str]] = {
     "hard": HARD_TRACKS,
     "practical": PRACTICAL_TRACKS,
     "challenge": CHALLENGE_TRACKS,
+    "kucheh": KUCHEH_TRACKS,
 }
 
 # Minimum number of items per (split, track). dev is intentionally tiny;
@@ -69,6 +89,7 @@ PER_TRACK_MIN: dict[str, int] = {
     "hard": 20,
     "practical": 20,
     "challenge": 20,
+    "kucheh": 20,
 }
 
 # Minimum prompt length per track (in characters of the normalized prompt).
@@ -94,9 +115,12 @@ PROMPT_MIN_CHARS: dict[str, int] = {
     "challenge_ambiguity": 25,
     "challenge_multihop": 25,
     "challenge_wordplay": 25,
+    **dict.fromkeys(KUCHEH_TRACKS, 40),
 }
 
-ID_PATTERN = re.compile(r"^peval-(dev|public|hard|practical|challenge)-([a-z]+)-(\d{3,})$")
+ID_PATTERN = re.compile(
+    r"^peval-(dev|public|hard|practical|challenge|kucheh)-([a-z]+)-(\d{3,})$"
+)
 # Some legacy IDs spell tracks without an underscore (e.g. `shortqa` for
 # `short_qa`). The mapping below is the source of truth for id-token →
 # canonical track name within a split.
@@ -166,8 +190,12 @@ def main(argv: list[str] | None = None) -> int:
     errors.extend(check_reading_scoring(records))
     errors.extend(check_review_still_applies(records))
     errors.extend(check_json_structure(records))
+    errors.extend(check_rubric_items(records))
     errors.extend(check_reference_responses(records))
     errors.extend(check_prompt_lengths(records))
+    calibration_errors, calibration_warnings = check_rubric_calibration(records)
+    errors.extend(calibration_errors)
+    warnings.extend(calibration_warnings)
 
     count_messages = check_per_track_counts(records)
     if args.strict_min_count:
@@ -204,6 +232,7 @@ def check_id_format(records: Iterable[DatasetRecord]) -> list[str]:
             "hard": "hard",
             "practical": "practical",
             "challenge": "challenge",
+            "kucheh": "kucheh",
         }[split_token]
         if record.split != expected_split:
             errors.append(
@@ -526,6 +555,73 @@ def check_json_structure(records: Iterable[DatasetRecord]) -> list[str]:
     return errors
 
 
+RUBRIC_CHECK_ID_RE = re.compile(r"[a-z][a-z0-9_]*")
+RUBRIC_MIN_CHECKS, RUBRIC_MAX_CHECKS = 4, 8
+
+
+def check_rubric_items(records: Iterable[DatasetRecord]) -> list[str]:
+    """A checklist item can be judged, and comes with the two answers that test its checklist.
+
+    The reference answer is meant to meet every check and the flawed one to fail the checks
+    named in ``wrong_checks``. Whether they do is for the judges to say (see
+    ``check_rubric_calibration``); this only makes sure there is something to put to them.
+    """
+
+    errors: list[str] = []
+    for record in records:
+        if record.track in KUCHEH_TRACKS and record.metadata.get("scoring") != "rubric":
+            errors.append(f"{record.id}: kucheh items use rubric scoring")
+        if record.metadata.get("scoring") != "rubric":
+            continue
+        checks = rubric_checks(record)
+        ids = [check["id"] for check in checks]
+        if not RUBRIC_MIN_CHECKS <= len(checks) <= RUBRIC_MAX_CHECKS:
+            errors.append(
+                f"{record.id}: a checklist has {RUBRIC_MIN_CHECKS} to {RUBRIC_MAX_CHECKS} "
+                f"checks, not {len(checks)}"
+            )
+        if not all(RUBRIC_CHECK_ID_RE.fullmatch(check_id) for check_id in ids):
+            errors.append(f"{record.id}: check ids are lower-case words such as no_invent")
+        if not any(check.get("must") for check in checks):
+            errors.append(f"{record.id}: no check says what the reply cannot do without (must)")
+        if any(ARABIC_LETTER_RE.search(check["text"]) for check in checks):
+            errors.append(f"{record.id}: a check contains an Arabic letter (use Persian ی/ک/ه)")
+        answers = [record.metadata.get(f"{name}_response") for name in ("reference", "wrong")]
+        if not all(isinstance(answer, str) and answer.strip() for answer in answers):
+            errors.append(f"{record.id}: needs a reference_response and a wrong_response")
+        elif answers[0] == answers[1]:
+            errors.append(f"{record.id}: the wrong_response is the reference_response")
+        wrong_checks = record.metadata.get("wrong_checks")
+        if not isinstance(wrong_checks, list) or not wrong_checks or set(wrong_checks) - set(ids):
+            errors.append(
+                f"{record.id}: wrong_checks names the checks that the wrong_response fails"
+            )
+    return errors
+
+
+def check_rubric_calibration(
+    records: Iterable[DatasetRecord], path: Path = CALIBRATION
+) -> tuple[list[str], list[str]]:
+    """Errors and warnings from the judges' verdicts on the worked answers of checklist items.
+
+    Until the judges have been asked (no file yet) this only warns. From then on every item
+    has to pass: its reference answer meets each check, its flawed answer fails the named
+    ones, and both were judged as they read now.
+    """
+
+    rubric = [record for record in records if record.metadata.get("scoring") == "rubric"]
+    if not rubric:
+        return [], []
+    if not path.exists():
+        warning = (
+            f"{len(rubric)} checklist items have not been put before the judges yet; "
+            "run `persian-eval judge --calibrate` on their file"
+        )
+        return [], [warning]
+    calibration = json.loads(path.read_text(encoding="utf-8"))
+    return calibration_problems(rubric, calibration), []
+
+
 def check_reference_responses(records: Iterable[DatasetRecord]) -> list[str]:
     """A reference response gets a perfect score, and a wrong response does not.
 
@@ -535,6 +631,8 @@ def check_reference_responses(records: Iterable[DatasetRecord]) -> list[str]:
 
     errors: list[str] = []
     for record in records:
+        if record.metadata.get("scoring") == "rubric":
+            continue  # Its worked answers are put before the judges, not a scorer.
         reference = record.metadata.get("reference_response")
         if reference is not None:
             score, details = score_record(record, str(reference))

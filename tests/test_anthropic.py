@@ -94,9 +94,35 @@ class Claude5PayloadTests(unittest.TestCase):
         self.assertEqual(payload["output_config"], {"effort": "medium"})
 
     def test_models_that_always_think_reject_none(self):
-        for model in ("claude-opus-5-5", "claude-fable-5-1"):
+        always = ("claude-opus-5-5", "claude-fable-5-1", "claude-fable-5-2")
+        for model in (*always, "claude-opus-5-6", "claude-sonnet-5-6"):
             with self.assertRaisesRegex(ValueError, "cannot turn thinking off"):
                 _backend(model, reasoning_effort="none")
+
+    def test_the_5_6_models_default_to_medium_effort(self):
+        for model in ("claude-opus-5-6", "claude-sonnet-5-6"):
+            payload = _backend(model).build_payload(RECORD)
+            self.assertNotIn("output_config", payload)
+            self.assertEqual(payload["max_tokens"], 512 + 8192)
+        high = _backend("claude-fable-5-2", reasoning_effort="high").build_payload(RECORD)
+        self.assertEqual(high["output_config"], {"effort": "high"})
+        self.assertEqual(high["max_tokens"], 512 + 16384)
+
+    def test_haiku_5_5_can_stop_thinking(self):
+        payload = _backend("claude-haiku-5-5", reasoning_effort="none").build_payload(RECORD)
+        self.assertEqual(payload["thinking"], {"type": "disabled"})
+        self.assertEqual(payload["max_tokens"], 512)
+
+    def test_an_everyday_question_goes_out_without_a_system_prompt(self):
+        self.assertIn("system", _backend().build_payload(RECORD))
+        everyday = dataclasses.replace(
+            RECORD,
+            answer={"checks": [{"id": "city", "text": "می‌گوید تهران."}]},
+            metadata={"scoring": "rubric"},
+        )
+        payload = _backend().build_payload(everyday)
+        self.assertNotIn("system", payload)
+        self.assertEqual(payload["messages"], [{"role": "user", "content": RECORD.prompt}])
 
     def test_unsupported_effort_and_budget_are_rejected(self):
         with self.assertRaisesRegex(ValueError, "takes --reasoning-effort"):
@@ -145,10 +171,28 @@ class AnthropicResponseTests(unittest.TestCase):
         self.assertEqual(usage["refusals"], 1)
 
     def test_max_tokens_counts_as_truncated_and_unknown_models_have_no_cost(self):
-        backend = _backend("claude-sonnet-4-6")
-        _, meta = backend.parse_message(_message("claude-sonnet-4-6", stop_reason="max_tokens"))
+        backend = _backend("claude-3-haiku-20240307")
+        message = _message("claude-3-haiku-20240307", stop_reason="max_tokens")
+        _, meta = backend.parse_message(message)
         self.assertNotIn("cost_usd", meta)
         self.assertEqual(summarize_usage([meta], ["x"])["truncated"], 1)
+
+    def test_each_model_is_priced_by_its_longest_matching_name(self):
+        prices = {
+            "claude-fable-5-1": (10, 50),
+            "claude-fable-5-2": (8, 40),
+            "claude-opus-5": (5, 25),
+            "claude-opus-5-6": (4, 20),
+            "claude-sonnet-5-6": (2, 10),
+            "claude-haiku-5-5": (0.1, 0.5),
+            "claude-opus-4-7": (5, 25),
+            "claude-sonnet-4-6": (3, 15),
+            "claude-haiku-4-5": (1, 5),
+        }
+        for model, (price_in, price_out) in prices.items():
+            _, meta = _backend(model).parse_message(_message(model))
+            expected = (1000 * price_in + 500 * price_out) / 1_000_000
+            self.assertAlmostEqual(meta["cost_usd"], expected, msg=model)
 
     def test_stream_is_assembled_into_a_message(self):
         events = [
@@ -453,6 +497,32 @@ class AnthropicEndToEndTests(unittest.TestCase):
         self.assertEqual(failed["score"], 0.0)
         self.assertIn("api_error", failed["meta"]["error"])
 
+    def test_top_up_sends_only_the_missing_questions_as_one_batch(self):
+        rows = Path(DEV).read_text(encoding="utf-8").splitlines()
+        data = Path(self.tmp.name) / "data.jsonl"
+        data.write_text("\n".join(rows[:6]) + "\n", encoding="utf-8")
+        run = ["run", "--model", "claude-opus-5-5", "--backend", "anthropic", "--data", str(data)]
+        run += ["--output", str(self.output), "--max-new-tokens", "1024"]
+        self.assertEqual(cli_main([*run, "--reasoning-effort", "low"]), 0)
+        self.assertEqual(len(FakeAnthropic.messages), 6)
+
+        data.write_text("\n".join(rows) + "\n", encoding="utf-8")  # Four questions were added.
+        self.assertEqual(cli_main(["top-up", str(self.output), "--batch"]), 0)
+        self.assertEqual(len(FakeAnthropic.messages), 6)
+        [batch] = FakeAnthropic.batches.values()
+        self.assertEqual(len(batch["requests"]), 4)
+        # The run's own settings, read from the result file.
+        params = batch["requests"][0]["params"]
+        self.assertEqual(params["output_config"], {"effort": "low"})
+        self.assertEqual(params["max_tokens"], 1024 + 4096)
+        result = load_result(self.output)
+        self.assertEqual(len(result["samples"]), 10)
+        self.assertEqual(result["top_ups"][0]["items"], 4)
+        self.assertAlmostEqual(result["top_ups"][0]["cost_usd"], 4 * 0.007)
+        self.assertFalse(Path(f"{self.output}.partial.jsonl").exists())
+        self.assertEqual(cli_main(["top-up", str(self.output), "--batch"]), 0)
+        self.assertEqual(len(FakeAnthropic.batches), 1)
+
     def test_batch_needs_the_anthropic_backend(self):
         code = cli_main(
             [
@@ -516,8 +586,20 @@ class AnthropicMatrixConfigTests(unittest.TestCase):
         config = json.loads(path.read_text(encoding="utf-8"))
         prices = config["prices_usd_per_million"]
         _, enabled = self.matrix.load_config(path)
-        self.assertEqual(len(enabled), 7)  # Phase 1: no max rows, no Fable.
-        self.assertFalse(any(model["reasoning_effort"] == "max" for model in enabled))
+        # Seven rows of Opus 5.5 and Sonnet 5.5, and every thinking level of the four models
+        # that came after them: five each, and six for Haiku 5.5, which can stop thinking.
+        self.assertEqual(len(enabled), 28)
+        efforts = {}
+        for model in enabled:
+            efforts.setdefault(model["slug"], []).append(model["reasoning_effort"])
+        every_level = ["low", "medium", "high", "xhigh", "max"]
+        for slug in ("claude-fable-5-2", "claude-opus-5-6", "claude-sonnet-5-6"):
+            self.assertEqual(efforts[slug], every_level)
+        self.assertEqual(efforts["claude-haiku-5-5"], ["none", *every_level])
+        for slug in ("claude-opus-5-5", "claude-sonnet-5-5"):
+            self.assertNotIn("max", efforts[slug])
+        self.assertNotIn("claude-fable-5-1", efforts)
+        self.assertEqual(len({model["label"] for model in config["models"]}), len(config["models"]))
         for row in config["models"]:  # Disabled rows too, so phase 2 starts clean.
             model = {**config["defaults"], **row}
             self.assertEqual(self.matrix.backend_of(model), "anthropic")

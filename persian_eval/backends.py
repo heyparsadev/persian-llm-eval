@@ -6,6 +6,7 @@ import hashlib
 import http.client
 import json
 import os
+import re
 import time
 import urllib.error
 import urllib.request
@@ -27,8 +28,10 @@ CLAUDE5_FAMILIES: dict[str, tuple[dict[str, str] | None, str]] = {
     "claude-mythos-5": (None, "high"),
     "claude-opus-5": ({"type": "disabled"}, "high"),
     "claude-opus-5-5": (None, "medium"),
+    "claude-opus-5-6": (None, "medium"),
     "claude-sonnet-5": ({"type": "disabled"}, "high"),
     "claude-sonnet-5-5": ({"type": "between_tools"}, "high"),
+    "claude-sonnet-5-6": (None, "medium"),
     "claude-haiku-5-5": ({"type": "disabled"}, "medium"),
 }
 CLAUDE5_EFFORTS = ("low", "medium", "high", "xhigh", "max")
@@ -40,13 +43,23 @@ CLAUDE5_THINKING_HEADROOM = {
     "xhigh": 65536,
     "max": 65536,
 }
-# List prices in USD per million input/output tokens (October 2026). The
-# Messages API returns no cost, so cost_usd is computed from these; the Message
-# Batches API charges half.
+# List prices in USD per million input/output tokens (December 2026); the longest
+# prefix wins. The Messages API returns no cost, so cost_usd is computed from these;
+# the Message Batches API charges half. Claude Haiku 5.5 costs more above 100K prompt
+# tokens, which no benchmark question comes near.
 CLAUDE_PRICES_USD_PER_MILLION = {
     "claude-fable-5": (10.0, 50.0),
+    "claude-fable-5-2": (8.0, 40.0),
+    "claude-opus-5": (5.0, 25.0),
     "claude-opus-5-5": (4.0, 20.0),
-    "claude-sonnet-5-5": (2.0, 10.0),
+    "claude-opus-5-6": (4.0, 20.0),
+    "claude-sonnet-5": (2.0, 10.0),
+    "claude-haiku-5-5": (0.1, 0.5),
+    "claude-opus-4-6": (5.0, 25.0),
+    "claude-opus-4-7": (5.0, 25.0),
+    "claude-opus-4-8": (5.0, 25.0),
+    "claude-sonnet-4-6": (3.0, 15.0),
+    "claude-haiku-4-5": (1.0, 5.0),
 }
 # A non-streaming request that may run past ten minutes can lose its idle
 # connection, so larger requests are streamed (the SDKs use the same cut-off).
@@ -83,6 +96,26 @@ def format_prompt(record: DatasetRecord) -> str:
     return record.prompt
 
 
+def system_prompt(record: DatasetRecord) -> str | None:
+    """The system prompt sent with ``record``, or None when its message goes out alone.
+
+    Everyday questions (``rubric`` scoring) are sent the way a person sends them, without the
+    benchmark's short-answer prompt. ``metadata.system_prompt`` overrides either default.
+    """
+
+    if "system_prompt" in record.metadata:
+        return str(record.metadata["system_prompt"] or "") or None
+    return None if record.metadata.get("scoring") == "rubric" else SYSTEM_PROMPT
+
+
+def chat_messages(record: DatasetRecord) -> list[dict[str, str]]:
+    """The system message, if any, and the user message for ``record``."""
+
+    system = system_prompt(record)
+    messages = [{"role": "system", "content": system}] if system else []
+    return [*messages, {"role": "user", "content": format_prompt(record)}]
+
+
 def prompt_hash(record: DatasetRecord) -> str:
     """Identifies the exact text a model is sent for ``record``.
 
@@ -90,7 +123,11 @@ def prompt_hash(record: DatasetRecord) -> str:
     reads the same.
     """
 
-    return hashlib.sha256(format_prompt(record).encode("utf-8")).hexdigest()[:16]
+    text = format_prompt(record)
+    system = system_prompt(record)
+    if system != SYSTEM_PROMPT:  # Every answer before this rule had the same system prompt.
+        text = f"{system or ''}\n\n{text}"
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
 
 
 @dataclass
@@ -126,6 +163,11 @@ class MockBackend(BaseBackend):
     name = "mock"
 
     def generate(self, record: DatasetRecord) -> str:
+        if record.track == "judge":
+            # As a smoke-test judge it fails every check without reading the reply, so
+            # that made-up answers never look like a good score.
+            check_ids = re.findall(r"\[id: ([^\]]+)\]", record.prompt)
+            return json.dumps({"checks": [{"id": name, "pass": False} for name in check_ids]})
         if record.metadata.get("scoring") == "mcq":
             return "الف"
         if record.metadata.get("scoring") == "instruction":
@@ -186,12 +228,8 @@ class HFBackend(BaseBackend):
         raise ValueError(f"Unsupported dtype: {dtype_name}")
 
     def generate(self, record: DatasetRecord) -> str:
-        prompt = format_prompt(record)
+        messages = chat_messages(record)
         if getattr(self.tokenizer, "chat_template", None):
-            messages = [
-                {"role": "system", "content": SYSTEM_PROMPT},
-                {"role": "user", "content": prompt},
-            ]
             template_kwargs = {
                 "add_generation_prompt": True,
                 "return_tensors": "pt",
@@ -205,7 +243,8 @@ class HFBackend(BaseBackend):
                 template_kwargs.pop("enable_thinking", None)
                 encoded = self.tokenizer.apply_chat_template(messages, **template_kwargs)
         else:
-            encoded = self.tokenizer(f"{SYSTEM_PROMPT}\n\n{prompt}", return_tensors="pt")
+            plain = "\n\n".join(message["content"] for message in messages)
+            encoded = self.tokenizer(plain, return_tensors="pt")
 
         encoded = encoded.to(self.model.device)
         input_ids = encoded["input_ids"]
@@ -244,10 +283,7 @@ class OpenAICompatibleBackend(BaseBackend):
     def generate(self, record: DatasetRecord) -> str:
         payload: dict[str, Any] = {
             "model": self.model_id,
-            "messages": [
-                {"role": "system", "content": SYSTEM_PROMPT},
-                {"role": "user", "content": format_prompt(record)},
-            ],
+            "messages": chat_messages(record),
             "temperature": self.config.temperature,
             "max_tokens": self.config.max_new_tokens,
         }
@@ -311,11 +347,13 @@ class AnthropicBackend(BaseBackend):
         payload: dict[str, Any] = {
             "model": self.model_id,
             "max_tokens": self.config.max_new_tokens,
-            "system": SYSTEM_PROMPT,
             "messages": [
                 {"role": "user", "content": format_prompt(record)},
             ],
         }
+        system = system_prompt(record)
+        if system:
+            payload["system"] = system
         if self.claude5 is not None:
             payload.update(self._claude5_fields(*self.claude5))
             return payload
@@ -577,10 +615,7 @@ class OpenAIResponsesBackend(BaseBackend):
     def generate(self, record: DatasetRecord) -> str:
         payload: dict[str, Any] = {
             "model": self.model_id,
-            "input": [
-                {"role": "system", "content": SYSTEM_PROMPT},
-                {"role": "user", "content": format_prompt(record)},
-            ],
+            "input": chat_messages(record),
             "max_output_tokens": self.config.max_new_tokens,
         }
         if self.config.reasoning_effort:
@@ -635,10 +670,7 @@ class OpenRouterBackend(BaseBackend):
     def build_payload(self, record: DatasetRecord) -> dict[str, Any]:
         payload: dict[str, Any] = {
             "model": self.model_id,
-            "messages": [
-                {"role": "system", "content": SYSTEM_PROMPT},
-                {"role": "user", "content": format_prompt(record)},
-            ],
+            "messages": chat_messages(record),
             "max_tokens": self.config.max_new_tokens + self._reasoning_headroom(),
         }
         reasoning = self._reasoning()
