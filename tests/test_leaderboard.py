@@ -71,7 +71,7 @@ class LeaderboardTests(unittest.TestCase):
             self.assertEqual([row["run"] for row in board["main"]], ["smoke"])
 
     def test_runs_of_a_split_are_scored_on_the_same_questions(self):
-        def write(folder, run, scores, outdated=()):
+        def write(folder, run, scores, outdated=(), dataset="data/persian_eval_v1.hard.jsonl"):
             samples = [
                 {"id": key, "track": "hard_math", "prediction": "", "score": score}
                 for key, score in scores.items()
@@ -84,7 +84,7 @@ class LeaderboardTests(unittest.TestCase):
                 "backend": "anthropic",
                 "task_scores": task_scores,
                 "overall_score": overall,
-                "run_config": {"data": ["data/persian_eval_v1.hard.jsonl"]},
+                "run_config": {"data": [dataset]},
                 "timestamp": "2026-05-01T00:00:00+00:00",
                 "samples": samples,
                 "outdated_samples": [{"id": key, "track": "hard_math"} for key in outdated],
@@ -94,11 +94,18 @@ class LeaderboardTests(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as tmp:
             # Question c was reworded after the older run, so only a and b can be compared.
-            older = write(Path(tmp), "older", {"a": 1.0, "b": 0.0}, outdated=["c"])
+            older = write(
+                Path(tmp),
+                "older",
+                {"a": 1.0, "b": 0.0},
+                outdated=["c"],
+                dataset=r"data\persian_eval_v1.hard.jsonl",
+            )
             newer = write(Path(tmp), "newer", {"a": 1.0, "b": 0.0, "c": 1.0})
             rows = build_leaderboard([older, newer], bootstrap_iterations=10)["reference"]
             self.assertEqual([(r["overall_score"], r["items"]) for r in rows], [(0.5, 2)] * 2)
             self.assertEqual([r["hard_math_n"] for r in rows], [2, 2])
+            self.assertEqual([r["split"] for r in rows], ["hard", "hard"])
             # On its own, the newer run keeps every question it answered.
             [row] = build_leaderboard([newer], bootstrap_iterations=10)["reference"]
             self.assertEqual((row["overall_score"], row["items"]), (0.666667, 3))
@@ -136,8 +143,12 @@ class LeaderboardTests(unittest.TestCase):
     def test_split_comes_from_the_single_dataset_path(self):
         from persian_eval.leaderboard import result_split  # noqa: PLC0415
 
-        config = {"data": ["data/persian_eval_v1.challenge.jsonl"]}
-        self.assertEqual(result_split({"run_config": config}), "challenge")
+        for path in (
+            "data/persian_eval_v1.challenge.jsonl",
+            r"C:\data\persian_eval_v1.challenge.jsonl",
+        ):
+            with self.subTest(path=path):
+                self.assertEqual(result_split({"run_config": {"data": [path]}}), "challenge")
         two = {"data": ["data/persian_eval_v1.hard.jsonl", "data/persian_eval_v1.dev.jsonl"]}
         self.assertIsNone(result_split({"run_config": two}))
 
