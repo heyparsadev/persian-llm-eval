@@ -8,7 +8,7 @@ import math
 import random
 import re
 from collections import defaultdict
-from pathlib import Path
+from pathlib import Path, PurePosixPath, PureWindowsPath
 from typing import Any
 
 from .results import load_result, summarize_scores, utc_now
@@ -161,7 +161,10 @@ def result_split(result: dict[str, Any]) -> str | None:
     data = result.get("run_config", {}).get("data")
     if not isinstance(data, list) or len(data) != 1:
         return None
-    match = re.fullmatch(r"persian_eval_v1\.(\w+)\.jsonl", Path(str(data[0])).name)
+    # Windows treats a POSIX path like //data/file.jsonl as a UNC share root.
+    path = str(data[0])
+    name = PureWindowsPath(path).name or PurePosixPath(path).name
+    match = re.fullmatch(r"persian_eval_v1\.(\w+)\.jsonl", name)
     return match.group(1) if match else None
 
 
