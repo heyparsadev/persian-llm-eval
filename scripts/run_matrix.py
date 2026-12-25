@@ -42,7 +42,8 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from persian_eval.backends import SYSTEM_PROMPT, format_prompt  # noqa: E402
+from persian_eval.backends import format_prompt, system_prompt  # noqa: E402
+from persian_eval.cli import load_env_file  # noqa: E402
 from persian_eval.cli import main as persian_eval  # noqa: E402
 from persian_eval.dataset import load_records  # noqa: E402
 
@@ -106,7 +107,9 @@ def split_profile(split: str, max_items: int | None = None) -> dict[str, float]:
     """Item count plus prompt and expected-answer characters for one split."""
 
     records = load_records([ROOT / "data" / f"persian_eval_v1.{split}.jsonl"])
-    prompt_chars = sum(len(SYSTEM_PROMPT) + len(format_prompt(record)) for record in records)
+    prompt_chars = sum(
+        len(system_prompt(record) or "") + len(format_prompt(record)) for record in records
+    )
     answer_chars = sum(
         len(str(record.metadata.get("reference_response") or ""))
         or ANSWER_CHARS.get(str(record.metadata.get("scoring")), 80)
@@ -263,7 +266,8 @@ def summarize(paths: list[Path]) -> None:
         rows.append(
             (
                 path.stem,
-                result["overall_score"],
+                # A run whose checklist answers have not been judged has no score yet.
+                None if result.get("unjudged") else result["overall_score"],
                 usage.get("cost_usd"),
                 round(tokens_out / calls) if calls and tokens_out else None,
                 usage.get("empty_predictions", 0),
@@ -276,13 +280,20 @@ def summarize(paths: list[Path]) -> None:
     print("\n| run | overall | cost (USD) | output tokens/item | empty | truncated | errors |")
     print("|---|:---:|:---:|:---:|:---:|:---:|:---:|")
     for name, overall, cost, per_item, empty, truncated, errors in sorted(
-        rows, key=lambda row: -row[1]
+        rows, key=lambda row: -1.0 if row[1] is None else -row[1]
     ):
+        overall_text = "not judged" if overall is None else f"{overall:.4f}"
         cost_text = f"{cost:.3f}" if isinstance(cost, (int, float)) else "-"
         per_item_text = str(per_item) if per_item is not None else "-"
         print(
-            f"| {name} | {overall:.4f} | {cost_text} | {per_item_text} | {empty} | "
+            f"| {name} | {overall_text} | {cost_text} | {per_item_text} | {empty} | "
             f"{truncated} | {errors} |"
+        )
+    waiting = sorted(name for name, overall, *_ in rows if overall is None)
+    if waiting:
+        print(
+            f"\n{len(waiting)} run(s) have checklist answers without a score. "
+            "See what judging them takes with `persian-eval judge <files> --dry-run`."
         )
 
 
@@ -360,6 +371,8 @@ def main(argv: list[str] | None = None) -> int:
         help="pilot: run N items per split, spread over its tracks (use another --results-dir)",
     )
     args = parser.parse_args(argv)
+    if argv is None:  # Run as a command: API keys may live in the repository's .env file.
+        load_env_file(ROOT / ".env")
     config_path = args.config.resolve()
     results_dir = args.results_dir.resolve()
     # Dataset paths are recorded in each result's run_config; keep them repo-relative.

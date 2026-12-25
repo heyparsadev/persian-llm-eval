@@ -1,0 +1,20 @@
+{
+  "_notes": [
+    "A panel for `persian-eval judge --panel configs/judges_claude.json` when only an Anthropic key is at hand.",
+    "Every judge here is a Claude model, so answers written by Claude models are scored by their own family. Scores from this panel are provisional: they can compare Claude models with each other, and before models of different companies are ranked together the same runs have to be judged with configs/judges.json (three companies). A judge that is in both panels keeps its label, so its verdicts are reused and nothing is paid twice.",
+    "Chosen by the calibration of 24 December 2026 (60 items, 120 worked answers, data/kucheh_calibration.json). All four candidates accepted every check of the reference answers and caught every planted flaw, so that part did not tell them apart. On the remaining decisions Haiku 5.5 stood alone against the other three 10 times in 702, 8 of them by passing what they failed; Opus 5.6 did so twice, Sonnet 5.6 and Fable 5.2 never. Haiku 5.5 is therefore disabled.",
+    "Three judges, so that a check cannot tie. All of them answer in Message Batches at half price; the batches are submitted together and collected one after the other."
+  ],
+  "defaults": {
+    "backend": "anthropic",
+    "batch": true,
+    "max_new_tokens": 3000,
+    "reasoning_effort": "low"
+  },
+  "judges": [
+    {"label": "claude-fable-5.2", "model": "claude-fable-5-2"},
+    {"label": "claude-opus-5.6", "model": "claude-opus-5-6"},
+    {"label": "claude-sonnet-5.6", "model": "claude-sonnet-5-6"},
+    {"label": "claude-haiku-5.5", "model": "claude-haiku-5-5", "enabled": false, "note": "Too lenient on borderline checks; see the notes above."}
+  ]
+}

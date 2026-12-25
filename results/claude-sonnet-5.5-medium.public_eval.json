@@ -6,15 +6,15 @@
   "task_scores": {
     "culture": {
       "score": 1.0,
-      "n": 29
+      "n": 30
     },
     "instruction": {
-      "score": 0.8928571428571429,
-      "n": 28
+      "score": 0.9,
+      "n": 30
     },
     "knowledge": {
       "score": 1.0,
-      "n": 27
+      "n": 30
     },
     "reading": {
       "score": 1.0,
@@ -22,10 +22,10 @@
     },
     "short_qa": {
       "score": 1.0,
-      "n": 28
+      "n": 29
     }
   },
-  "overall_score": 0.9785714285714286,
+  "overall_score": 0.9800000000000001,
   "run_config": {
     "data": [
       "data/persian_eval_v1.public_eval.jsonl"
@@ -44,9 +44,9 @@
   "timestamp": "2026-10-08T15:02:30+00:00",
   "usage": {
     "calls": 149,
-    "prompt_tokens": 27405,
-    "completion_tokens": 5152,
-    "cost_usd": 0.053165,
+    "prompt_tokens": 27311,
+    "completion_tokens": 4894,
+    "cost_usd": 0.051781,
     "empty_predictions": 0,
     "truncated": 0,
     "item_errors": 0,
@@ -129,6 +129,31 @@
         "prompt_tokens": 153,
         "completion_tokens": 4,
         "cost_usd": 0.000173
+      }
+    },
+    {
+      "id": "peval-public-shortqa-001",
+      "track": "short_qa",
+      "prompt_hash": "29e340b518083cce",
+      "prediction": "تقویم هجری شمسی (جلالی)",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "هجری شمسی",
+          "هجری خورشیدی",
+          "شمسی",
+          "خورشیدی"
+        ],
+        "normalized_prediction": "تقویم هجری شمسی جلالی",
+        "scored_candidate": "تقویم هجری شمسی (جلالی)",
+        "match_kind": "subsequence"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 147,
+        "completion_tokens": 19,
+        "cost_usd": 0.000242
       }
     },
     {
@@ -295,6 +320,52 @@
         "prompt_tokens": 117,
         "completion_tokens": 92,
         "cost_usd": 0.000577
+      }
+    },
+    {
+      "id": "peval-public-instruction-002",
+      "track": "instruction",
+      "prompt_hash": "b5e62e64a2aef29f",
+      "prediction": "اول یک برنامه‌ی روزانه‌ی ساده بنویس و مطالعه را به بخش‌های کوتاه ۳۰ تا ۴۵ دقیقه‌ای تقسیم کن. بین هر بخش استراحت کن و در پایان، مطالب را مرور کن.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "min_words": true,
+          "max_words": true,
+          "required_prefix": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 133,
+        "completion_tokens": 109,
+        "cost_usd": 0.000678
+      }
+    },
+    {
+      "id": "peval-public-instruction-003",
+      "track": "instruction",
+      "prompt_hash": "14b115459cb298ee",
+      "prediction": "بازیافت یعنی تبدیل زباله‌های قابل استفاده به مواد تازه. جداسازی کاغذ و پلاستیک و شیشه از زباله خیس باعث صرفه‌جویی در انرژی و حفظ منابع طبیعی می‌شود و محیط زیست را پاک‌تر نگه می‌دارد.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "forbidden": true,
+          "min_words": true,
+          "max_words": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 138,
+        "completion_tokens": 126,
+        "cost_usd": 0.000768
       }
     },
     {
@@ -567,6 +638,25 @@
       }
     },
     {
+      "id": "peval-public-knowledge-014",
+      "track": "knowledge",
+      "prompt_hash": "f94eb6130c0ea283",
+      "prediction": "ب",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 1,
+        "answer_index": 1,
+        "scored_candidate": "ب"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 143,
+        "completion_tokens": 4,
+        "cost_usd": 0.000163
+      }
+    },
+    {
       "id": "peval-public-knowledge-015",
       "track": "knowledge",
       "prompt_hash": "49341e8ffb914269",
@@ -602,6 +692,25 @@
         "prompt_tokens": 204,
         "completion_tokens": 4,
         "cost_usd": 0.000224
+      }
+    },
+    {
+      "id": "peval-public-knowledge-017",
+      "track": "knowledge",
+      "prompt_hash": "14bec37f60250907",
+      "prediction": "الف",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 0,
+        "answer_index": 0,
+        "scored_candidate": "الف"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 156,
+        "completion_tokens": 4,
+        "cost_usd": 0.000176
       }
     },
     {
@@ -697,6 +806,25 @@
         "prompt_tokens": 164,
         "completion_tokens": 4,
         "cost_usd": 0.000184
+      }
+    },
+    {
+      "id": "peval-public-knowledge-023",
+      "track": "knowledge",
+      "prompt_hash": "9aab771924df0cc5",
+      "prediction": "پ",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 2,
+        "answer_index": 2,
+        "scored_candidate": "پ"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 141,
+        "completion_tokens": 4,
+        "cost_usd": 0.000161
       }
     },
     {
@@ -2995,6 +3123,25 @@
       }
     },
     {
+      "id": "peval-public-culture-029",
+      "track": "culture",
+      "prompt_hash": "344a270f6be18b8c",
+      "prediction": "الف",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 0,
+        "answer_index": 0,
+        "scored_candidate": "الف"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 178,
+        "completion_tokens": 4,
+        "cost_usd": 0.000198
+      }
+    },
+    {
       "id": "peval-public-culture-030",
       "track": "culture",
       "prompt_hash": "52cdd67d01a2889e",
@@ -3017,97 +3164,11 @@
   "scoring_version": 2,
   "rescored_at": "2026-12-24T11:10:46+00:00",
   "dataset_version": "1.2",
-  "outdated_samples": [
+  "top_ups": [
     {
-      "id": "peval-public-shortqa-001",
-      "track": "short_qa",
-      "prompt_hash": "a776e905a3fc7fc7",
-      "prediction": "تقویم هجری شمسی (خورشیدی)",
-      "meta": {
-        "served_model": "claude-sonnet-5-5",
-        "finish_reason": "end_turn",
-        "prompt_tokens": 149,
-        "completion_tokens": 21,
-        "cost_usd": 0.000254
-      }
-    },
-    {
-      "id": "peval-public-instruction-002",
-      "track": "instruction",
-      "prompt_hash": "df833679f0fd3384",
-      "prediction": "اول یک برنامه‌ی ساده و واقع‌بینی برای مطالعه بنویس و آن را به بخش‌های کوتاه ۲۵ تا ۳۰ دقیقه‌ای تقسیم کن. بین هر بخش ۵ دقیقه استراحت کن، گوشی را دور از دسترس بگذار و در پایان هر جلسه، مطالب را در چند جمله با زبان خودت مرور کن.",
-      "meta": {
-        "served_model": "claude-sonnet-5-5",
-        "finish_reason": "end_turn",
-        "prompt_tokens": 112,
-        "completion_tokens": 159,
-        "cost_usd": 0.000907
-      }
-    },
-    {
-      "id": "peval-public-instruction-003",
-      "track": "instruction",
-      "prompt_hash": "4a55670cc826cc6e",
-      "prediction": "بازیافت یعنی تبدیل زباله‌های قابل استفاده به مواد اولیه تازه. کاغذ، شیشه، فلز و پلاستیک از مهم‌ترین موادی هستند که می‌توان دوباره به چرخه تولید برگرداند. این کار مصرف انرژی را کم می‌کند، از قطع درختان و آلودگی محیط جلوگیری می‌کند و حجم زباله‌های دفنی را کاهش می‌دهد. جداسازی زباله خشک از تر در خانه ساده‌ترین گام برای مشارکت در بازیافت است.",
-      "meta": {
-        "served_model": "claude-sonnet-5-5",
-        "finish_reason": "end_turn",
-        "prompt_tokens": 117,
-        "completion_tokens": 217,
-        "cost_usd": 0.001202
-      }
-    },
-    {
-      "id": "peval-public-knowledge-014",
-      "track": "knowledge",
-      "prompt_hash": "ae5c12b09471988a",
-      "prediction": "ب",
-      "meta": {
-        "served_model": "claude-sonnet-5-5",
-        "finish_reason": "end_turn",
-        "prompt_tokens": 180,
-        "completion_tokens": 4,
-        "cost_usd": 0.0002
-      }
-    },
-    {
-      "id": "peval-public-knowledge-017",
-      "track": "knowledge",
-      "prompt_hash": "ebf3f1da9e44f11b",
-      "prediction": "الف",
-      "meta": {
-        "served_model": "claude-sonnet-5-5",
-        "finish_reason": "end_turn",
-        "prompt_tokens": 209,
-        "completion_tokens": 4,
-        "cost_usd": 0.000229
-      }
-    },
-    {
-      "id": "peval-public-knowledge-023",
-      "track": "knowledge",
-      "prompt_hash": "db4e8badefb5e96e",
-      "prediction": "پرسش ناقص و نامنسجم است: گزینه‌ها نام شاعران‌اند، نه بخش‌های داستانی شاهنامه. با این حال، چون فقط یک برچسب خواسته شده و فردوسی سراینده شاهنامه است، نزدیک‌ترین گزینه این است:\n\n**پ**",
-      "meta": {
-        "served_model": "claude-sonnet-5-5",
-        "finish_reason": "end_turn",
-        "prompt_tokens": 180,
-        "completion_tokens": 119,
-        "cost_usd": 0.000775
-      }
-    },
-    {
-      "id": "peval-public-culture-029",
-      "track": "culture",
-      "prompt_hash": "cd7cb24763a17041",
-      "prediction": "الف",
-      "meta": {
-        "served_model": "claude-sonnet-5-5",
-        "finish_reason": "end_turn",
-        "prompt_tokens": 183,
-        "completion_tokens": 4,
-        "cost_usd": 0.000203
-      }
+      "timestamp": "2026-12-25T00:58:28+00:00",
+      "items": 7,
+      "cost_usd": 0.002386
     }
   ]
 }

@@ -3,20 +3,25 @@
 from __future__ import annotations
 
 import argparse
+import os
 import sys
 from pathlib import Path
 from typing import Any
 
-from .backends import GenerationConfig, create_backend
+from .backends import BaseBackend, GenerationConfig, create_backend
 from .dataset import DatasetError, duplicate_prompts, load_records
+from .judge import calibrate, judge_results, load_panel
 from .leaderboard import build_leaderboard, write_csv, write_leaderboard
 from .results import ResultError, load_result, write_result
 from .runner import (
     BatchPending,
     default_dataset_path,
+    missing_records,
     rescore_result,
     run_records,
+    run_records_of,
     spread_sample,
+    top_up_result,
 )
 
 COMMANDS = {
@@ -25,10 +30,14 @@ COMMANDS = {
     "leaderboard": "leaderboard_command",
     "leakage": "leakage_command",
     "rescore": "rescore_command",
+    "judge": "judge_command",
+    "top-up": "top_up_command",
 }
 
 
 def main(argv: list[str] | None = None) -> int:
+    if argv is None:  # Run as a command, not called from other code or a test.
+        load_env_file()
     parser = build_parser()
     args = parser.parse_args(argv)
     handler = globals().get(COMMANDS.get(args.command, ""))
@@ -39,6 +48,31 @@ def main(argv: list[str] | None = None) -> int:
     except (DatasetError, ResultError, RuntimeError, ValueError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
+
+
+def load_env_file(path: str | Path = ".env") -> list[str]:
+    """Set environment variables from the ``KEY=value`` lines of a local ``.env`` file.
+
+    This is where API keys can live instead of the shell profile. A variable that is already
+    set keeps its value. Returns the names that were set; the values are never printed.
+    """
+
+    env_file = Path(path)
+    if not env_file.is_file():
+        return []
+    loaded = []
+    for raw_line in env_file.read_text(encoding="utf-8").splitlines():
+        line = raw_line.strip().removeprefix("export ").strip()
+        name, separator, value = line.partition("=")
+        name, value = name.strip(), value.strip()
+        if not separator or line.startswith("#") or not name.isidentifier():
+            continue
+        if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
+            value = value[1:-1]
+        if not os.environ.get(name):
+            os.environ[name] = value
+            loaded.append(name)
+    return loaded
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -173,6 +207,8 @@ def build_parser() -> argparse.ArgumentParser:
         help="Dataset JSONL files (defaults to every persian_eval_v1.*.jsonl split in data/)",
     )
 
+    _add_judge_parsers(subparsers)
+
     leaderboard_parser = subparsers.add_parser("leaderboard", help="Leaderboard operations")
     leaderboard_subparsers = leaderboard_parser.add_subparsers(
         dest="leaderboard_command", required=True
@@ -190,6 +226,81 @@ def build_parser() -> argparse.ArgumentParser:
     )
 
     return parser
+
+
+def _add_judge_parsers(subparsers: Any) -> None:
+    judge_parser = subparsers.add_parser(
+        "judge",
+        help="Put the saved answers to checklist items before a panel of judge models",
+    )
+    judge_parser.add_argument(
+        "inputs",
+        nargs="+",
+        metavar="input",
+        help="Result JSON files; with --calibrate, dataset JSONL files",
+    )
+    judge_parser.add_argument(
+        "--panel",
+        default="configs/judges.json",
+        help="File that lists the judge models, or `mock` for a smoke test that calls no API",
+    )
+    judge_parser.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Show how many answers each judge would be asked about and exit",
+    )
+    judge_parser.add_argument(
+        "--data",
+        nargs="+",
+        default=None,
+        help="Dataset JSONL files (defaults to every persian_eval_v1.*.jsonl split in data/)",
+    )
+    judge_parser.add_argument(
+        "--calibrate",
+        action="store_true",
+        help="Judge each item's reference answer and flawed answer, to test the checklists",
+    )
+    judge_parser.add_argument(
+        "--output",
+        default="data/kucheh_calibration.json",
+        help="With --calibrate: where the verdicts are written",
+    )
+    judge_parser.add_argument(
+        "--no-wait",
+        action="store_true",
+        help="Do not wait for a judge's Message Batch; rerun the same command to collect it",
+    )
+    judge_parser.add_argument(
+        "--retry-unreadable",
+        action="store_true",
+        help="Ask again where a judge's earlier reply could not be read",
+    )
+
+    top_up_parser = subparsers.add_parser(
+        "top-up",
+        help="Ask a saved run only the questions it has no answer to in their current wording",
+    )
+    top_up_parser.add_argument("inputs", nargs="+", metavar="input", help="Existing result JSON")
+    top_up_parser.add_argument(
+        "--dry-run", action="store_true", help="Show how many questions each run lacks and exit"
+    )
+    top_up_parser.add_argument("--concurrency", type=int, default=4, help="Parallel API requests")
+    top_up_parser.add_argument(
+        "--max-item-errors",
+        type=int,
+        default=0,
+        help="Let up to N questions whose API call keeps failing score 0 instead of aborting",
+    )
+    top_up_parser.add_argument(
+        "--batch",
+        action="store_true",
+        help="anthropic runs: send each run's questions as one Message Batch at half price",
+    )
+    top_up_parser.add_argument(
+        "--no-wait",
+        action="store_true",
+        help="With --batch: submit every batch and exit; rerun the same command to collect them",
+    )
 
 
 def run_command(args: argparse.Namespace) -> int:
@@ -270,14 +381,19 @@ def run_command(args: argparse.Namespace) -> int:
         return 0
     write_result(args.output, result)
     checkpoint.unlink(missing_ok=True)
-    summary = (
-        f"wrote {args.output} | overall={result['overall_score']:.4f} | records={len(records)}"
-    )
+    print(f"wrote {args.output}{_run_summary(result, len(records))}")
+    return 0
+
+
+def _run_summary(result: dict[str, Any], count: int) -> str:
+    summary = f" | overall={result['overall_score']:.4f}" if result["task_scores"] else ""
+    summary += f" | records={count}"
     cost = result.get("usage", {}).get("cost_usd")
     if cost is not None:
         summary += f" | cost=${cost:.4f}"
-    print(summary)
-    return 0
+    if result.get("unjudged"):
+        summary += f" | {result['unjudged']} answer(s) wait for `persian-eval judge`"
+    return summary
 
 
 def validate_command(args: argparse.Namespace) -> int:
@@ -329,6 +445,148 @@ def rescore_command(args: argparse.Namespace) -> int:
             f"overall {original['overall_score']:.4f} -> {rescored['overall_score']:.4f}"
         )
     return 0
+
+
+def judge_command(args: argparse.Namespace) -> int:
+    panel = load_panel(args.panel)
+    options: dict[str, Any] = {
+        "wait": not args.no_wait,
+        "retry_unreadable": args.retry_unreadable,
+        "dry_run": args.dry_run,
+    }
+    problems: list[str] = []
+    scored: dict[str, dict[str, Any]] = {}
+    if args.calibrate:
+        report, problems = calibrate(args.inputs, panel, args.output, **options)
+    else:
+        report, scored = judge_results(args.inputs, panel, data_paths=args.data, **options)
+    for label, summary in report.items():
+        print(_judge_line(label, summary, dry_run=args.dry_run))
+    if args.dry_run:
+        return 0
+    for path, result in scored.items():
+        line = f"judged {path}"
+        if result["task_scores"]:
+            line += f" | overall={result['overall_score']:.4f}"
+        if result.get("unjudged"):
+            line += f" | {result['unjudged']} answer(s) still wait: run the same command again"
+        print(line)
+    if args.calibrate:
+        for problem in problems:
+            print(f"problem: {problem}")
+        print(f"wrote {args.output} | problems={len(problems)}")
+    return 1 if problems else 0
+
+
+def _judge_line(label: str, summary: dict[str, Any], *, dry_run: bool) -> str:
+    verb = "would be asked" if dry_run else "asked"
+    line = f"judge {label} | {verb} about {summary['asked']} answer(s)"
+    for key in ("unreadable", "failed"):
+        if summary[key]:
+            line += f" | {key}={summary[key]}"
+    if summary.get("cost_usd"):
+        line += f" | cost=${summary['cost_usd']:.4f}"
+    if summary.get("batch"):
+        line += f" | batch {summary['batch']} is running: rerun the same command to collect it"
+    if "reference_checks" in summary:  # A calibration: how this judge did on its own.
+        line += (
+            f" | failed {summary['reference_failed']} of {summary['reference_checks']} checks "
+            f"of the reference answers | missed {summary['flaws_missed']} of "
+            f"{summary['flaws']} planted flaws"
+        )
+        if summary["decisions"]:
+            line += (
+                f" | alone against the other judges on {summary['alone']} of "
+                f"{summary['decisions']} decisions ({summary['alone_passing']} by passing)"
+            )
+        if summary["unread"]:
+            line += f" | {summary['unread']} worked answer(s) not judged"
+    return line
+
+
+def top_up_command(args: argparse.Namespace) -> int:
+    plans = []
+    for path in args.inputs:
+        saved = load_result(path)
+        try:
+            records = run_records_of(saved)
+        except ValueError as exc:
+            print(f"skipped {path} | {exc}")
+            continue
+        missing = missing_records(saved, records)
+        if missing:
+            plans.append((path, saved, records, len(missing)))
+        print(f"{path} | {len(missing)} of {len(records)} question(s) to ask")
+    total = sum(count for *_, count in plans)
+    if args.dry_run or not total:
+        print(f"{total} question(s) to ask in {len(plans)} run(s)")
+        return 0
+    # Every batch is submitted before the first one is collected, so they all run at once.
+    rounds = [False, True] if args.batch and not args.no_wait else [not args.no_wait]
+    finished: set[str] = set()
+    failed: set[str] = set()
+    for wait in rounds:
+        for path, saved, records, count in plans:
+            if path in finished or path in failed:
+                continue
+            checkpoint = Path(f"{path}.partial.jsonl")
+            try:
+                merged = top_up_result(
+                    saved,
+                    records,
+                    backend=saved_backend(saved),
+                    concurrency=args.concurrency,
+                    checkpoint_path=checkpoint,
+                    max_item_errors=args.max_item_errors,
+                    batch=args.batch and saved["backend"] == "anthropic",
+                    wait_for_batch=wait,
+                )
+            except BatchPending as pending:
+                if wait is rounds[-1]:
+                    print(f"{path} | batch {pending.batch_id} is running; rerun to collect it")
+                continue
+            except (RuntimeError, ValueError) as exc:
+                # One run that cannot be reached (no key for its backend, a retired model)
+                # does not stop the others.
+                failed.add(path)
+                print(f"failed {path} | {exc}", file=sys.stderr)
+                continue
+            write_result(path, merged)
+            checkpoint.unlink(missing_ok=True)
+            finished.add(path)
+            print(f"topped up {path} | asked {count}{_top_up_summary(saved, merged)}")
+    if failed:
+        print(f"{len(failed)} run(s) could not be topped up", file=sys.stderr)
+    return 1 if failed else 0
+
+
+def _top_up_summary(before: dict[str, Any], after: dict[str, Any]) -> str:
+    summary = ""
+    if after["task_scores"]:
+        summary += f" | overall {before['overall_score']:.4f} -> {after['overall_score']:.4f}"
+    cost = after["top_ups"][-1].get("cost_usd")
+    return summary + (f" | cost=${cost:.4f}" if cost is not None else "")
+
+
+def saved_backend(result: dict[str, Any]) -> BaseBackend:
+    """The backend a saved run used, set up the way its ``run_config`` records."""
+
+    config = result["run_config"]
+    generation = GenerationConfig(
+        max_new_tokens=int(config.get("max_new_tokens", 96)),
+        temperature=float(config.get("temperature", 0.0)),
+        dtype=config.get("dtype") or "bfloat16",
+        quantization=config.get("quantization"),
+        reasoning_effort=config.get("reasoning_effort"),
+        thinking_type=config.get("thinking"),
+        thinking_budget_tokens=config.get("thinking_budget_tokens"),
+        provider_order=config.get("provider_order"),
+        allow_fallbacks=config.get("allow_fallbacks", True),
+        data_collection=config.get("data_collection"),
+    )
+    return create_backend(
+        result["backend"], result["model_id"], revision=result["revision"], config=generation
+    )
 
 
 def _same_scores(first: dict[str, Any], second: dict[str, Any]) -> bool:

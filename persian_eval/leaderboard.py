@@ -31,15 +31,20 @@ def build_leaderboard(
     """Rank result files, which must all carry scores of the same versions.
 
     Runs of one split are scored on the same questions (see ``comparable_results``). Smoke
-    tests of the mock backend are left out unless asked for.
+    tests of the mock backend are left out unless asked for. A run whose checklist answers
+    still wait for their judges cannot be ranked.
     """
 
     loaded = {str(path): load_result(path) for path in result_paths}
     listed = {
-        path: result
-        for path, result in loaded.items()
-        if include_mock or result["backend"] != "mock"
+        path: result for path, result in loaded.items() if include_mock or not is_mock(result)
     }
+    waiting = [path for path, result in listed.items() if result.get("unjudged")]
+    if waiting:
+        raise ValueError(
+            f"{len(waiting)} result(s) have answers that the judges have not seen yet "
+            f"(first: {waiting[0]}); run `persian-eval judge` on them"
+        )
     rows: list[dict[str, Any]] = []
     for path, result in zip(listed, comparable_results(list(listed.values())), strict=True):
         row = {
@@ -56,6 +61,8 @@ def build_leaderboard(
             "timestamp": result["timestamp"],
             "artifact": path,
         }
+        if result.get("judges"):
+            row["judges"] = ", ".join(result["judges"])
         for track, score_data in result["task_scores"].items():
             row[f"{track}_score"] = round(float(score_data["score"]), 6)
             row[f"{track}_n"] = int(score_data["n"])
@@ -77,6 +84,7 @@ def build_leaderboard(
         rows.append(row)
 
     _require_same_versions(rows)
+    _require_same_judges(rows)
     rows.sort(key=lambda item: item["overall_score"], reverse=True)
     main = [
         row for row in rows if row["model_type"] != "api" and row["backend"] != "openai-compatible"
@@ -85,6 +93,13 @@ def build_leaderboard(
         row for row in rows if row["model_type"] == "api" or row["backend"] == "openai-compatible"
     ]
     return {"generated_at": utc_now(), "main": main, "reference": reference}
+
+
+def is_mock(result: dict[str, Any]) -> bool:
+    """A smoke test: made-up answers, or real answers scored by the made-up judge."""
+
+    judges = (result.get("judges") or {}).values()
+    return result["backend"] == "mock" or any(judge.get("backend") == "mock" for judge in judges)
 
 
 def comparable_results(results: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -124,6 +139,19 @@ def _require_same_versions(rows: list[dict[str, Any]]) -> None:
             f"{newest['scoring_version']} and dataset version {newest['dataset_version']}, and "
             f"cannot be ranked with the rest (first: {outdated[0]}); update them with "
             "`persian-eval rescore <files> --in-place`"
+        )
+
+
+def _require_same_judges(rows: list[dict[str, Any]]) -> None:
+    panels: dict[str | None, set[str]] = defaultdict(set)
+    for row in rows:
+        if row.get("judges"):
+            panels[row["split"]].add(row["judges"])
+    mixed = sorted(str(split) for split, seen in panels.items() if len(seen) > 1)
+    if mixed:
+        raise ValueError(
+            f"runs of the {mixed[0]} split were scored by different judges and cannot be ranked "
+            "together; run `persian-eval judge` on all of them with one panel"
         )
 
 

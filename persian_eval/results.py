@@ -21,11 +21,15 @@ def utc_now() -> str:
 def summarize_scores(
     samples: list[dict[str, Any]],
 ) -> tuple[dict[str, dict[str, Any]], float]:
-    """Mean score per track, and their unweighted mean as the overall score."""
+    """Mean score per track, and their unweighted mean as the overall score.
+
+    An answer that still waits for its judges (score None) is left out.
+    """
 
     by_track: dict[str, list[float]] = defaultdict(list)
     for sample in samples:
-        by_track[sample["track"]].append(sample["score"])
+        if sample["score"] is not None:
+            by_track[sample["track"]].append(sample["score"])
     task_scores = {
         track: {"score": sum(scores) / len(scores), "n": len(scores)}
         for track, scores in sorted(by_track.items())
@@ -33,6 +37,12 @@ def summarize_scores(
     if not task_scores:
         return {}, 0.0
     return task_scores, sum(item["score"] for item in task_scores.values()) / len(task_scores)
+
+
+def count_unjudged(samples: list[dict[str, Any]]) -> int:
+    """How many answers to checklist items have no score yet (see ``persian-eval judge``)."""
+
+    return sum(1 for sample in samples if sample.get("score") is None)
 
 
 def validate_result(data: dict[str, Any]) -> None:
@@ -55,13 +65,23 @@ def validate_result(data: dict[str, Any]) -> None:
         raise ResultError("model_type must be open-weight, open-source, api, mock, or other")
     if not isinstance(data["backend"], str) or not data["backend"]:
         raise ResultError("backend must be a non-empty string")
-    if not isinstance(data["task_scores"], dict) or not data["task_scores"]:
+    if not isinstance(data["task_scores"], dict):
         raise ResultError("task_scores must be a non-empty object")
     if not isinstance(data["overall_score"], (int, float)):
         raise ResultError("overall_score must be numeric")
     if not isinstance(data["run_config"], dict):
         raise ResultError("run_config must be an object")
     _validate_versions(data)
+    _validate_task_scores(data)
+
+
+def _validate_task_scores(data: dict[str, Any]) -> None:
+    unjudged = data.get("unjudged", 0)
+    if not isinstance(unjudged, int) or isinstance(unjudged, bool) or unjudged < 0:
+        raise ResultError("unjudged must be a non-negative integer")
+    # Only a run whose answers all wait for their judges has no track score yet.
+    if not (data["task_scores"] or unjudged):
+        raise ResultError("task_scores must be a non-empty object")
     for track, score_data in data["task_scores"].items():
         if not isinstance(score_data, dict):
             raise ResultError(f"task_scores.{track} must be an object")

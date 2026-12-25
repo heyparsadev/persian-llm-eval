@@ -1,0 +1,3161 @@
+{
+  "model_id": "claude-haiku-5-5",
+  "model_type": "api",
+  "revision": null,
+  "backend": "anthropic",
+  "task_scores": {
+    "hard_culture": {
+      "score": 0.9642857142857143,
+      "n": 28
+    },
+    "hard_instruction": {
+      "score": 1.0,
+      "n": 30
+    },
+    "hard_math": {
+      "score": 1.0,
+      "n": 29
+    },
+    "hard_reading": {
+      "score": 1.0,
+      "n": 29
+    },
+    "hard_reasoning": {
+      "score": 1.0,
+      "n": 29
+    }
+  },
+  "overall_score": 0.9928571428571429,
+  "scoring_version": 2,
+  "dataset_version": "1.2",
+  "run_config": {
+    "data": [
+      "data/persian_eval_v1.hard.jsonl"
+    ],
+    "tasks": "all",
+    "split": null,
+    "max_new_tokens": 4096,
+    "temperature": 0.0,
+    "dtype": "bfloat16",
+    "quantization": null,
+    "reasoning_effort": "xhigh",
+    "thinking": null,
+    "thinking_budget_tokens": null,
+    "batch": true
+  },
+  "timestamp": "2026-12-25T13:38:20+00:00",
+  "usage": {
+    "calls": 145,
+    "prompt_tokens": 34086,
+    "completion_tokens": 44443,
+    "cost_usd": 0.012815,
+    "empty_predictions": 0,
+    "truncated": 0,
+    "item_errors": 0,
+    "served_models": {
+      "claude-haiku-5-5": 145
+    }
+  },
+  "samples": [
+    {
+      "id": "peval-hard-reasoning-001",
+      "track": "hard_reasoning",
+      "prompt_hash": "e0dcd5446020ea89",
+      "prediction": "**الف**",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 0,
+        "answer_index": 0,
+        "scored_candidate": "**الف**"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 273,
+        "completion_tokens": 491,
+        "cost_usd": 0.0001364
+      }
+    },
+    {
+      "id": "peval-hard-reasoning-002",
+      "track": "hard_reasoning",
+      "prompt_hash": "adacd6d2e548172c",
+      "prediction": "الف",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 0,
+        "answer_index": 0,
+        "scored_candidate": "الف"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 271,
+        "completion_tokens": 148,
+        "cost_usd": 5.055e-05
+      }
+    },
+    {
+      "id": "peval-hard-reasoning-003",
+      "track": "hard_reasoning",
+      "prompt_hash": "aebd7186da730e27",
+      "prediction": "**الف**",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 0,
+        "answer_index": 0,
+        "scored_candidate": "**الف**"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 284,
+        "completion_tokens": 217,
+        "cost_usd": 6.845e-05
+      }
+    },
+    {
+      "id": "peval-hard-reasoning-004",
+      "track": "hard_reasoning",
+      "prompt_hash": "096f0117ed0a075b",
+      "prediction": "الف",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 0,
+        "answer_index": 0,
+        "scored_candidate": "الف"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 281,
+        "completion_tokens": 275,
+        "cost_usd": 8.28e-05
+      }
+    },
+    {
+      "id": "peval-hard-math-001",
+      "track": "hard_math",
+      "prompt_hash": "fb71bda40cc391ec",
+      "prediction": "۴ درصد کاهش",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "۴ درصد کاهش",
+          "4 درصد کاهش",
+          "کاهش ۴ درصد",
+          "کاهش 4 درصد",
+          "-4 درصد",
+          "منفی 4 درصد",
+          "کاهش ۴ درصدی"
+        ],
+        "normalized_prediction": "4 درصد کاهش",
+        "scored_candidate": "۴ درصد کاهش",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 244,
+        "completion_tokens": 169,
+        "cost_usd": 5.445e-05
+      }
+    },
+    {
+      "id": "peval-hard-math-002",
+      "track": "hard_math",
+      "prompt_hash": "45dc478bfb6f6202",
+      "prediction": "۲۰",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "۲۰",
+          "20"
+        ],
+        "normalized_prediction": "20",
+        "scored_candidate": "۲۰",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 215,
+        "completion_tokens": 129,
+        "cost_usd": 4.3e-05
+      }
+    },
+    {
+      "id": "peval-hard-math-003",
+      "track": "hard_math",
+      "prompt_hash": "cb92ca0d41609f12",
+      "prediction": "۵۰",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "۵۰",
+          "50"
+        ],
+        "normalized_prediction": "50",
+        "scored_candidate": "۵۰",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 258,
+        "completion_tokens": 168,
+        "cost_usd": 5.49e-05
+      }
+    },
+    {
+      "id": "peval-hard-math-004",
+      "track": "hard_math",
+      "prompt_hash": "8a32767f34e72a80",
+      "prediction": "**الف**",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 0,
+        "answer_index": 0,
+        "scored_candidate": "**الف**"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 218,
+        "completion_tokens": 149,
+        "cost_usd": 4.815e-05
+      }
+    },
+    {
+      "id": "peval-hard-reading-001",
+      "track": "hard_reading",
+      "prompt_hash": "40b6dbf227e4834e",
+      "prediction": "علت نهایی برگزار نشدن اردو، رزرو نشدن اتوبوس بود.",
+      "score": 1.0,
+      "details": {
+        "ideas": [
+          true,
+          true
+        ]
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 271,
+        "completion_tokens": 174,
+        "cost_usd": 5.705e-05
+      }
+    },
+    {
+      "id": "peval-hard-reading-002",
+      "track": "hard_reading",
+      "prompt_hash": "7c3c95b1f4159c1f",
+      "prediction": "دلیل تغییر تصمیم این بود که پروژه ب با همان هزینه ریسک کمتری داشت و زیرساخت بلندمدت می‌ساخت.",
+      "score": 1.0,
+      "details": {
+        "ideas": [
+          true,
+          true
+        ]
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 303,
+        "completion_tokens": 134,
+        "cost_usd": 4.865e-05
+      }
+    },
+    {
+      "id": "peval-hard-reading-003",
+      "track": "hard_reading",
+      "prompt_hash": "0b6782b86119281f",
+      "prediction": "طراحی فقط تعداد کلیک‌ها را کم کرد و به زمان کل انجام کار و انتظار بارگذاری بین صفحات توجهی نداشت.",
+      "score": 1.0,
+      "details": {
+        "ideas": [
+          true
+        ]
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 258,
+        "completion_tokens": 296,
+        "cost_usd": 8.69e-05
+      }
+    },
+    {
+      "id": "peval-hard-reading-004",
+      "track": "hard_reading",
+      "prompt_hash": "bc4b0482fad824df",
+      "prediction": "سطح درآمد و تحصیلات ساکنان شهرها، که هم بر تعداد کتابخانه‌ها و هم بر میزان مطالعه اثر دارد.",
+      "score": 1.0,
+      "details": {
+        "ideas": [
+          true,
+          true
+        ]
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 289,
+        "completion_tokens": 293,
+        "cost_usd": 8.77e-05
+      }
+    },
+    {
+      "id": "peval-hard-instruction-001",
+      "track": "hard_instruction",
+      "prompt_hash": "b75af6ecbfa71d5c",
+      "prediction": "نتیجه: مطالعه گروهی به یادگیری عمیق‌تر کمک می‌کند، زیرا دریافت بازخورد سریع از همکلاسی‌ها اشتباهات را زودتر آشکار می‌کند و حفظ تمرکز را در جلسات آسان‌تر می‌سازد.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "forbidden": true,
+          "min_words": true,
+          "max_words": true,
+          "required_prefix": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 182,
+        "completion_tokens": 554,
+        "cost_usd": 0.0001476
+      }
+    },
+    {
+      "id": "peval-hard-instruction-002",
+      "track": "hard_instruction",
+      "prompt_hash": "586c398df424481f",
+      "prediction": "درک می‌کنم که این موضوع شما را ناراحت کرده است و همکاران ما آن را با بیشترین سرعت پیگیری می‌کنند.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "forbidden": true,
+          "min_words": true,
+          "required_prefix": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 156,
+        "completion_tokens": 214,
+        "cost_usd": 6.13e-05
+      }
+    },
+    {
+      "id": "peval-hard-instruction-003",
+      "track": "hard_instruction",
+      "prompt_hash": "60507969623bb87d",
+      "prediction": "«رمز عبور» مهم‌ترین خط دفاعی در فرآیند «احراز هویت» است. رمز قوی باید طولانی و غیرقابل حدس باشد و ترکیبی از حروف بزرگ و کوچک و نمادهای خاص داشته باشد. استفاده از رمزهای تکراری در سرویس‌های مختلف خطرناک است؛ از مدیر رمز عبور کمک بگیرید.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "forbidden": true,
+          "min_words": true,
+          "max_words": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 153,
+        "completion_tokens": 2138,
+        "cost_usd": 0.00054215
+      }
+    },
+    {
+      "id": "peval-hard-instruction-004",
+      "track": "hard_instruction",
+      "prompt_hash": "2ba05790e82df854",
+      "prediction": "اگر هر روز صبح کارهایتان را بر اساس اولویت مرتب کنید، بهره‌وری‌تان بیشتر می‌شود.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "min_words": true,
+          "required_prefix": true,
+          "required_suffix": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 130,
+        "completion_tokens": 193,
+        "cost_usd": 5.475e-05
+      }
+    },
+    {
+      "id": "peval-hard-culture-001",
+      "track": "hard_culture",
+      "prompt_hash": "f0dc4dba778b4b22",
+      "prediction": "ب",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 1,
+        "answer_index": 1,
+        "scored_candidate": "ب"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 257,
+        "completion_tokens": 159,
+        "cost_usd": 5.26e-05
+      }
+    },
+    {
+      "id": "peval-hard-culture-002",
+      "track": "hard_culture",
+      "prompt_hash": "5a6bfee77dff9186",
+      "prediction": "پ",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 2,
+        "answer_index": 2,
+        "scored_candidate": "پ"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 273,
+        "completion_tokens": 4,
+        "cost_usd": 1.465e-05
+      }
+    },
+    {
+      "id": "peval-hard-culture-003",
+      "track": "hard_culture",
+      "prompt_hash": "a6a3f2695b36fef7",
+      "prediction": "ت",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 3,
+        "answer_index": 3,
+        "scored_candidate": "ت"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 216,
+        "completion_tokens": 113,
+        "cost_usd": 3.905e-05
+      }
+    },
+    {
+      "id": "peval-hard-culture-004",
+      "track": "hard_culture",
+      "prompt_hash": "267ce53c071a7394",
+      "prediction": "الف",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 0,
+        "answer_index": 0,
+        "scored_candidate": "الف"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 230,
+        "completion_tokens": 4,
+        "cost_usd": 1.25e-05
+      }
+    },
+    {
+      "id": "peval-hard-reasoning-005",
+      "track": "hard_reasoning",
+      "prompt_hash": "abde68d9d419c14e",
+      "prediction": "الف",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 0,
+        "answer_index": 0,
+        "scored_candidate": "الف"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 279,
+        "completion_tokens": 103,
+        "cost_usd": 3.97e-05
+      }
+    },
+    {
+      "id": "peval-hard-reasoning-006",
+      "track": "hard_reasoning",
+      "prompt_hash": "3698887404f3200e",
+      "prediction": "ب",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 1,
+        "answer_index": 1,
+        "scored_candidate": "ب"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 212,
+        "completion_tokens": 133,
+        "cost_usd": 4.385e-05
+      }
+    },
+    {
+      "id": "peval-hard-reasoning-007",
+      "track": "hard_reasoning",
+      "prompt_hash": "1a0992715fdb3689",
+      "prediction": "پ",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 2,
+        "answer_index": 2,
+        "scored_candidate": "پ"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 298,
+        "completion_tokens": 262,
+        "cost_usd": 8.04e-05
+      }
+    },
+    {
+      "id": "peval-hard-reasoning-008",
+      "track": "hard_reasoning",
+      "prompt_hash": "99fb7a0f346ed044",
+      "prediction": "ت",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 3,
+        "answer_index": 3,
+        "scored_candidate": "ت"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 258,
+        "completion_tokens": 280,
+        "cost_usd": 8.29e-05
+      }
+    },
+    {
+      "id": "peval-hard-reasoning-009",
+      "track": "hard_reasoning",
+      "prompt_hash": "21e3ef02da8c676c",
+      "prediction": "الف",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 0,
+        "answer_index": 0,
+        "scored_candidate": "الف"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 231,
+        "completion_tokens": 81,
+        "cost_usd": 3.18e-05
+      }
+    },
+    {
+      "id": "peval-hard-reasoning-010",
+      "track": "hard_reasoning",
+      "prompt_hash": "3f0190e9f6f0a565",
+      "prediction": "ب",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 1,
+        "answer_index": 1,
+        "scored_candidate": "ب"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 222,
+        "completion_tokens": 107,
+        "cost_usd": 3.785e-05
+      }
+    },
+    {
+      "id": "peval-hard-reasoning-011",
+      "track": "hard_reasoning",
+      "prompt_hash": "a067ab2cfbf35e89",
+      "prediction": "پ",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 2,
+        "answer_index": 2,
+        "scored_candidate": "پ"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 288,
+        "completion_tokens": 222,
+        "cost_usd": 6.99e-05
+      }
+    },
+    {
+      "id": "peval-hard-reasoning-012",
+      "track": "hard_reasoning",
+      "prompt_hash": "6dc127cf06df144a",
+      "prediction": "**پ**",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 2,
+        "answer_index": 2,
+        "scored_candidate": "**پ**"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 309,
+        "completion_tokens": 879,
+        "cost_usd": 0.0002352
+      }
+    },
+    {
+      "id": "peval-hard-reasoning-013",
+      "track": "hard_reasoning",
+      "prompt_hash": "eacae3e169cd997c",
+      "prediction": "الف",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 0,
+        "answer_index": 0,
+        "scored_candidate": "الف"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 260,
+        "completion_tokens": 336,
+        "cost_usd": 9.7e-05
+      }
+    },
+    {
+      "id": "peval-hard-reasoning-015",
+      "track": "hard_reasoning",
+      "prompt_hash": "c4c647232d2816f8",
+      "prediction": "الف",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 0,
+        "answer_index": 0,
+        "scored_candidate": "الف"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 319,
+        "completion_tokens": 148,
+        "cost_usd": 5.295e-05
+      }
+    },
+    {
+      "id": "peval-hard-reasoning-016",
+      "track": "hard_reasoning",
+      "prompt_hash": "3a213485ad026b9f",
+      "prediction": "ت",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 3,
+        "answer_index": 3,
+        "scored_candidate": "ت"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 241,
+        "completion_tokens": 168,
+        "cost_usd": 5.405e-05
+      }
+    },
+    {
+      "id": "peval-hard-reasoning-017",
+      "track": "hard_reasoning",
+      "prompt_hash": "05fbf9a8cd8e6910",
+      "prediction": "الف",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 0,
+        "answer_index": 0,
+        "scored_candidate": "الف"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 236,
+        "completion_tokens": 77,
+        "cost_usd": 3.105e-05
+      }
+    },
+    {
+      "id": "peval-hard-reasoning-018",
+      "track": "hard_reasoning",
+      "prompt_hash": "f5f1829ce136fa69",
+      "prediction": "ب",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 1,
+        "answer_index": 1,
+        "scored_candidate": "ب"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 257,
+        "completion_tokens": 208,
+        "cost_usd": 6.485e-05
+      }
+    },
+    {
+      "id": "peval-hard-reasoning-019",
+      "track": "hard_reasoning",
+      "prompt_hash": "7cca56ae1ef0c0d2",
+      "prediction": "پ",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 2,
+        "answer_index": 2,
+        "scored_candidate": "پ"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 218,
+        "completion_tokens": 198,
+        "cost_usd": 6.04e-05
+      }
+    },
+    {
+      "id": "peval-hard-reasoning-020",
+      "track": "hard_reasoning",
+      "prompt_hash": "67cb27480f3be4f7",
+      "prediction": "ت",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 3,
+        "answer_index": 3,
+        "scored_candidate": "ت"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 274,
+        "completion_tokens": 204,
+        "cost_usd": 6.47e-05
+      }
+    },
+    {
+      "id": "peval-hard-reasoning-021",
+      "track": "hard_reasoning",
+      "prompt_hash": "fb38ddc5929b1650",
+      "prediction": "ب",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 1,
+        "answer_index": 1,
+        "scored_candidate": "ب"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 275,
+        "completion_tokens": 452,
+        "cost_usd": 0.00012675
+      }
+    },
+    {
+      "id": "peval-hard-reasoning-022",
+      "track": "hard_reasoning",
+      "prompt_hash": "6612eb022e469b91",
+      "prediction": "ب",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 1,
+        "answer_index": 1,
+        "scored_candidate": "ب"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 296,
+        "completion_tokens": 121,
+        "cost_usd": 4.505e-05
+      }
+    },
+    {
+      "id": "peval-hard-reasoning-023",
+      "track": "hard_reasoning",
+      "prompt_hash": "80bd8be0a30acd1d",
+      "prediction": "پ",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 2,
+        "answer_index": 2,
+        "scored_candidate": "پ"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 272,
+        "completion_tokens": 64,
+        "cost_usd": 2.96e-05
+      }
+    },
+    {
+      "id": "peval-hard-reasoning-024",
+      "track": "hard_reasoning",
+      "prompt_hash": "e4df4303533ca997",
+      "prediction": "ت",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 3,
+        "answer_index": 3,
+        "scored_candidate": "ت"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 240,
+        "completion_tokens": 4,
+        "cost_usd": 1.3e-05
+      }
+    },
+    {
+      "id": "peval-hard-reasoning-025",
+      "track": "hard_reasoning",
+      "prompt_hash": "e495aa1565b34114",
+      "prediction": "الف",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 0,
+        "answer_index": 0,
+        "scored_candidate": "الف"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 200,
+        "completion_tokens": 61,
+        "cost_usd": 2.525e-05
+      }
+    },
+    {
+      "id": "peval-hard-reasoning-026",
+      "track": "hard_reasoning",
+      "prompt_hash": "36f60dfbb8c32e99",
+      "prediction": "ب",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 1,
+        "answer_index": 1,
+        "scored_candidate": "ب"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 243,
+        "completion_tokens": 155,
+        "cost_usd": 5.09e-05
+      }
+    },
+    {
+      "id": "peval-hard-reasoning-027",
+      "track": "hard_reasoning",
+      "prompt_hash": "fe876efb506b98c9",
+      "prediction": "پ",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 2,
+        "answer_index": 2,
+        "scored_candidate": "پ"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 229,
+        "completion_tokens": 105,
+        "cost_usd": 3.77e-05
+      }
+    },
+    {
+      "id": "peval-hard-reasoning-028",
+      "track": "hard_reasoning",
+      "prompt_hash": "832cfddc20ef93db",
+      "prediction": "ت",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 3,
+        "answer_index": 3,
+        "scored_candidate": "ت"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 246,
+        "completion_tokens": 226,
+        "cost_usd": 6.88e-05
+      }
+    },
+    {
+      "id": "peval-hard-reasoning-029",
+      "track": "hard_reasoning",
+      "prompt_hash": "93d94ca68b932ac2",
+      "prediction": "الف",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 0,
+        "answer_index": 0,
+        "scored_candidate": "الف"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 282,
+        "completion_tokens": 213,
+        "cost_usd": 6.735e-05
+      }
+    },
+    {
+      "id": "peval-hard-reasoning-030",
+      "track": "hard_reasoning",
+      "prompt_hash": "d401e761153d4c9e",
+      "prediction": "ب",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 1,
+        "answer_index": 1,
+        "scored_candidate": "ب"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 262,
+        "completion_tokens": 197,
+        "cost_usd": 6.235e-05
+      }
+    },
+    {
+      "id": "peval-hard-math-005",
+      "track": "hard_math",
+      "prompt_hash": "968949038fa6692a",
+      "prediction": "۲۲۰٬۰۰۰ تومان",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "۲۲۰۰۰۰",
+          "220000",
+          "۲۲۰ هزار",
+          "220 هزار",
+          "دویست و بیست هزار",
+          "۲۲۰،۰۰۰",
+          "220,000",
+          "دویست و بیست هزار تومان",
+          "۲۲۰ هزار تومان",
+          "220 هزار تومان",
+          "۲۲۰٬۰۰۰"
+        ],
+        "normalized_prediction": "220000 تومان",
+        "scored_candidate": "۲۲۰٬۰۰۰ تومان",
+        "match_kind": "subsequence"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 231,
+        "completion_tokens": 219,
+        "cost_usd": 6.63e-05
+      }
+    },
+    {
+      "id": "peval-hard-math-006",
+      "track": "hard_math",
+      "prompt_hash": "7635d4cc215c5f52",
+      "prediction": "۳۰",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "۳۰",
+          "30"
+        ],
+        "normalized_prediction": "30",
+        "scored_candidate": "۳۰",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 199,
+        "completion_tokens": 149,
+        "cost_usd": 4.72e-05
+      }
+    },
+    {
+      "id": "peval-hard-math-007",
+      "track": "hard_math",
+      "prompt_hash": "b4b1e26b0214a1d5",
+      "prediction": "۲ ساعت و ۴۰ دقیقه (معادل ۸/۳ ساعت)",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "۸/۳",
+          "8/3",
+          "۲ و ۲/۳",
+          "2 و 2/3",
+          "۲ ساعت و ۴۰ دقیقه",
+          "دو و دو سوم",
+          "۲.۶۷",
+          "2.67",
+          "۲ و ۲/۳ ساعت",
+          "2 و ۲/۳",
+          "دو و دوسوم",
+          "۲ و دو سوم",
+          "۲ و دوسوم"
+        ],
+        "normalized_prediction": "2 ساعت و 40 دقیقه معادل 8/3 ساعت",
+        "scored_candidate": "۲ ساعت و ۴۰ دقیقه (معادل ۸/۳ ساعت)",
+        "match_kind": "spacing"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 273,
+        "completion_tokens": 259,
+        "cost_usd": 7.84e-05
+      }
+    },
+    {
+      "id": "peval-hard-math-008",
+      "track": "hard_math",
+      "prompt_hash": "5e9619d8a21b4b2c",
+      "prediction": "حدود ۵۷٫۱۴ کیلومتر بر ساعت",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "۵۷.۱۴",
+          "۵۷.۱",
+          "57.1",
+          "57.14",
+          "حدود ۵۷",
+          "۴۰۰/۷",
+          "400/7",
+          "۵۷.۱۴۳",
+          "57.143",
+          "۵۷.۱۴۲۸"
+        ],
+        "normalized_prediction": "حدود 57.14 کیلومتر بر ساعت",
+        "scored_candidate": "حدود ۵۷٫۱۴ کیلومتر بر ساعت",
+        "match_kind": "subsequence"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 249,
+        "completion_tokens": 276,
+        "cost_usd": 8.145e-05
+      }
+    },
+    {
+      "id": "peval-hard-math-009",
+      "track": "hard_math",
+      "prompt_hash": "fb7ff24f07350818",
+      "prediction": "۶ سانتی‌متر مربع",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "۶",
+          "6",
+          "شش"
+        ],
+        "normalized_prediction": "6 سانتی متر مربع",
+        "scored_candidate": "۶ سانتی‌متر مربع",
+        "match_kind": "subsequence"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 193,
+        "completion_tokens": 107,
+        "cost_usd": 3.64e-05
+      }
+    },
+    {
+      "id": "peval-hard-math-010",
+      "track": "hard_math",
+      "prompt_hash": "fbed72d86e506af1",
+      "prediction": "۲/۱۵",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "۲/۱۵",
+          "2/15"
+        ],
+        "normalized_prediction": "2/15",
+        "scored_candidate": "۲/۱۵",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 234,
+        "completion_tokens": 148,
+        "cost_usd": 4.87e-05
+      }
+    },
+    {
+      "id": "peval-hard-math-011",
+      "track": "hard_math",
+      "prompt_hash": "9658dbf09364f3f5",
+      "prediction": "۵",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "۵",
+          "5",
+          "پنج"
+        ],
+        "normalized_prediction": "5",
+        "scored_candidate": "۵",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 157,
+        "completion_tokens": 115,
+        "cost_usd": 3.66e-05
+      }
+    },
+    {
+      "id": "peval-hard-math-012",
+      "track": "hard_math",
+      "prompt_hash": "30d331548fe19c2c",
+      "prediction": "۲۰ سانتی‌متر",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "۲۰",
+          "20",
+          "بیست",
+          "بیست سانتی‌متر",
+          "۲۰ سانتی‌متر",
+          "20 سانتی‌متر"
+        ],
+        "normalized_prediction": "20 سانتی متر",
+        "scored_candidate": "۲۰ سانتی‌متر",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 188,
+        "completion_tokens": 64,
+        "cost_usd": 2.54e-05
+      }
+    },
+    {
+      "id": "peval-hard-math-013",
+      "track": "hard_math",
+      "prompt_hash": "9cf04d1db7b3414e",
+      "prediction": "۲۵ سال دیگر",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "۲۵",
+          "25",
+          "بیست و پنج"
+        ],
+        "normalized_prediction": "25 سال دیگر",
+        "scored_candidate": "۲۵ سال دیگر",
+        "match_kind": "subsequence"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 186,
+        "completion_tokens": 90,
+        "cost_usd": 3.18e-05
+      }
+    },
+    {
+      "id": "peval-hard-math-014",
+      "track": "hard_math",
+      "prompt_hash": "3356634b2e47f0b1",
+      "prediction": "۱۶",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "۱۶",
+          "16",
+          "شانزده"
+        ],
+        "normalized_prediction": "16",
+        "scored_candidate": "۱۶",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 164,
+        "completion_tokens": 242,
+        "cost_usd": 6.87e-05
+      }
+    },
+    {
+      "id": "peval-hard-math-015",
+      "track": "hard_math",
+      "prompt_hash": "72dec74de3e5d45d",
+      "prediction": "قیمت اصلی کتاب ۱۰۰٬۰۰۰ تومان بود.",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "۱۰۰۰۰۰",
+          "100000",
+          "۱۰۰ هزار",
+          "100 هزار",
+          "صد هزار",
+          "۱۰۰،۰۰۰",
+          "100،000",
+          "یک صد هزار"
+        ],
+        "normalized_prediction": "قیمت اصلی کتاب 100000 تومان بود",
+        "scored_candidate": "قیمت اصلی کتاب ۱۰۰٬۰۰۰ تومان بود.",
+        "match_kind": "subsequence"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 209,
+        "completion_tokens": 200,
+        "cost_usd": 6.045e-05
+      }
+    },
+    {
+      "id": "peval-hard-math-016",
+      "track": "hard_math",
+      "prompt_hash": "97dfbeac268feae8",
+      "prediction": "۱۰۰۰۰۰ تومان",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "۱۰۰۰۰۰",
+          "100000",
+          "۱۰۰ هزار",
+          "100 هزار",
+          "صد هزار"
+        ],
+        "normalized_prediction": "100000 تومان",
+        "scored_candidate": "۱۰۰۰۰۰ تومان",
+        "match_kind": "subsequence"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 203,
+        "completion_tokens": 268,
+        "cost_usd": 7.715e-05
+      }
+    },
+    {
+      "id": "peval-hard-math-017",
+      "track": "hard_math",
+      "prompt_hash": "3b19fbea2d641329",
+      "prediction": "۶۵ سال",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "۶۵",
+          "65",
+          "شصت و پنج"
+        ],
+        "normalized_prediction": "65 سال",
+        "scored_candidate": "۶۵ سال",
+        "match_kind": "subsequence"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 214,
+        "completion_tokens": 130,
+        "cost_usd": 4.32e-05
+      }
+    },
+    {
+      "id": "peval-hard-math-018",
+      "track": "hard_math",
+      "prompt_hash": "5833aa4d140e1cdc",
+      "prediction": "154 سانتی‌متر مربع",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "۱۵۴",
+          "154",
+          "صد و پنجاه و چهار",
+          "۱۵۴ سانتی‌متر مربع",
+          "154 سانتی‌متر مربع"
+        ],
+        "normalized_prediction": "154 سانتی متر مربع",
+        "scored_candidate": "154 سانتی‌متر مربع",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 199,
+        "completion_tokens": 163,
+        "cost_usd": 5.07e-05
+      }
+    },
+    {
+      "id": "peval-hard-math-019",
+      "track": "hard_math",
+      "prompt_hash": "8e073df6c553b296",
+      "prediction": "۱/۶",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "۱/۶",
+          "1/6",
+          "یک ششم"
+        ],
+        "normalized_prediction": "1/6",
+        "scored_candidate": "۱/۶",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 242,
+        "completion_tokens": 252,
+        "cost_usd": 7.51e-05
+      }
+    },
+    {
+      "id": "peval-hard-math-020",
+      "track": "hard_math",
+      "prompt_hash": "ab212a388a48f35c",
+      "prediction": "۶",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "۶",
+          "6",
+          "شش",
+          "٦"
+        ],
+        "normalized_prediction": "6",
+        "scored_candidate": "۶",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 164,
+        "completion_tokens": 216,
+        "cost_usd": 6.22e-05
+      }
+    },
+    {
+      "id": "peval-hard-math-021",
+      "track": "hard_math",
+      "prompt_hash": "fba04254e054de47",
+      "prediction": "۳/۸",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "۳/۸",
+          "3/8",
+          "۰٫۳۷۵",
+          "0.375",
+          "3/۸",
+          "۳/8"
+        ],
+        "normalized_prediction": "3/8",
+        "scored_candidate": "۳/۸",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 237,
+        "completion_tokens": 202,
+        "cost_usd": 6.235e-05
+      }
+    },
+    {
+      "id": "peval-hard-math-022",
+      "track": "hard_math",
+      "prompt_hash": "31661622cd295404",
+      "prediction": "۲۱٫۲۵",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "۲۱.۲۵",
+          "21.25",
+          "بیست و یک و یک‌چهارم",
+          "۲۱ و یک‌چهارم",
+          "بیست‌ویک و یک چهارم"
+        ],
+        "normalized_prediction": "21.25",
+        "scored_candidate": "۲۱٫۲۵",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 201,
+        "completion_tokens": 121,
+        "cost_usd": 4.03e-05
+      }
+    },
+    {
+      "id": "peval-hard-math-023",
+      "track": "hard_math",
+      "prompt_hash": "52b659347bf5f9a1",
+      "prediction": "۱۲",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "۱۲",
+          "12",
+          "دوازده"
+        ],
+        "normalized_prediction": "12",
+        "scored_candidate": "۱۲",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 170,
+        "completion_tokens": 134,
+        "cost_usd": 4.2e-05
+      }
+    },
+    {
+      "id": "peval-hard-math-024",
+      "track": "hard_math",
+      "prompt_hash": "90668f0b97ff184c",
+      "prediction": "۳٫۶ ساعت",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "۱۸/۵",
+          "18/5",
+          "۳ و ۳/۵",
+          "3 و 3/5",
+          "۳.۶",
+          "3.6"
+        ],
+        "normalized_prediction": "3.6 ساعت",
+        "scored_candidate": "۳٫۶ ساعت",
+        "match_kind": "subsequence"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 232,
+        "completion_tokens": 146,
+        "cost_usd": 4.81e-05
+      }
+    },
+    {
+      "id": "peval-hard-math-025",
+      "track": "hard_math",
+      "prompt_hash": "fca13caa1f2e6667",
+      "prediction": "۲۵ متر",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "۲۵",
+          "25",
+          "بیست و پنج"
+        ],
+        "normalized_prediction": "25 متر",
+        "scored_candidate": "۲۵ متر",
+        "match_kind": "subsequence"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 177,
+        "completion_tokens": 91,
+        "cost_usd": 3.16e-05
+      }
+    },
+    {
+      "id": "peval-hard-math-026",
+      "track": "hard_math",
+      "prompt_hash": "735353fd58efddd1",
+      "prediction": "جمعه",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "جمعه"
+        ],
+        "normalized_prediction": "جمعه",
+        "scored_candidate": "جمعه",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 169,
+        "completion_tokens": 86,
+        "cost_usd": 2.995e-05
+      }
+    },
+    {
+      "id": "peval-hard-math-027",
+      "track": "hard_math",
+      "prompt_hash": "c50d30126a331ec9",
+      "prediction": "عدد اصلی ۳۶ است.",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "۳۶",
+          "36",
+          "سی و شش"
+        ],
+        "normalized_prediction": "عدد اصلی 36 است",
+        "scored_candidate": "عدد اصلی ۳۶ است.",
+        "match_kind": "subsequence"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 231,
+        "completion_tokens": 243,
+        "cost_usd": 7.23e-05
+      }
+    },
+    {
+      "id": "peval-hard-math-028",
+      "track": "hard_math",
+      "prompt_hash": "28af60e66ea0f27d",
+      "prediction": "۴٫۸ روز",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "۲۴/۵",
+          "24/5",
+          "۴.۸",
+          "4.8"
+        ],
+        "normalized_prediction": "4.8 روز",
+        "scored_candidate": "۴٫۸ روز",
+        "match_kind": "subsequence"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 223,
+        "completion_tokens": 130,
+        "cost_usd": 4.365e-05
+      }
+    },
+    {
+      "id": "peval-hard-math-030",
+      "track": "hard_math",
+      "prompt_hash": "f6774561e1219b57",
+      "prediction": "۱/۶",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "۱/۶",
+          "1/6",
+          "یک ششم"
+        ],
+        "normalized_prediction": "1/6",
+        "scored_candidate": "۱/۶",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 199,
+        "completion_tokens": 156,
+        "cost_usd": 4.895e-05
+      }
+    },
+    {
+      "id": "peval-hard-reading-005",
+      "track": "hard_reading",
+      "prompt_hash": "63d50dfb59edbd55",
+      "prediction": "چون کاربران در صفحه ساده در مرحله بعد بیشتر گم می‌شدند و کار را نیمه‌تمام رها می‌کردند، در حالی که صفحه پرانتخاب اگرچه در ابتدا کندتر بود، در نهایت بیشتر کاربران را به تکمیل کار رساند.",
+      "score": 1.0,
+      "details": {
+        "ideas": [
+          true
+        ]
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 354,
+        "completion_tokens": 387,
+        "cost_usd": 0.00011445
+      }
+    },
+    {
+      "id": "peval-hard-reading-006",
+      "track": "hard_reading",
+      "prompt_hash": "37f67f7fd7d1b1ab",
+      "prediction": "خواب زودهنگام شب و حمایت تحصیلی بیشتر خانواده، عواملی هستند که می‌توانند هم در صبحانه خوردن و هم در نمره‌های بهتر نقش داشته باشند و رابطهٔ مستقیم صبحانه با نمره را مشکوک می‌کنند.",
+      "score": 1.0,
+      "details": {
+        "ideas": [
+          true,
+          true
+        ]
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 336,
+        "completion_tokens": 325,
+        "cost_usd": 9.805e-05
+      }
+    },
+    {
+      "id": "peval-hard-reading-007",
+      "track": "hard_reading",
+      "prompt_hash": "4fb7f8a03b887ef0",
+      "prediction": "به این دلیل که خط الف نرخ خرابی بالاتری (هشت درصد) دارد و هزینه‌های تعمیر و پشتیبانی ناشی از آن نهایتاً سود را می‌بلعد، در حالی که خط ب با نرخ خرابی دو درصد هزینه‌های کمتری دارد.",
+      "score": 1.0,
+      "details": {
+        "ideas": [
+          true
+        ]
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 325,
+        "completion_tokens": 120,
+        "cost_usd": 4.625e-05
+      }
+    },
+    {
+      "id": "peval-hard-reading-008",
+      "track": "hard_reading",
+      "prompt_hash": "9c7ae0a437446828",
+      "prediction": "ضعف اصلی این است که پیشخدمت اول خودش فرم را پر می‌کرد، پس نتیجه می‌تواند سوگیری و دستکاری داشته باشد و قابل اعتماد نیست.",
+      "score": 1.0,
+      "details": {
+        "ideas": [
+          true
+        ]
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 332,
+        "completion_tokens": 81,
+        "cost_usd": 3.685e-05
+      }
+    },
+    {
+      "id": "peval-hard-reading-009",
+      "track": "hard_reading",
+      "prompt_hash": "54167c9a52d9712b",
+      "prediction": "دیر باز شدن قفل در ورودی پارک به مدت یک ساعت.",
+      "score": 1.0,
+      "details": {
+        "ideas": [
+          true,
+          true
+        ]
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 308,
+        "completion_tokens": 253,
+        "cost_usd": 7.865e-05
+      }
+    },
+    {
+      "id": "peval-hard-reading-010",
+      "track": "hard_reading",
+      "prompt_hash": "0340db5dbb0bdfb4",
+      "prediction": "محتمل‌ترین توضیح این است که آن سه چهارراه سهم کوچکی از کل تصادف‌های شهر داشتند، پس کاهش ۵۰٪ در آن‌ها روی عدد کل شهر اثر محدودی گذاشت.",
+      "score": 1.0,
+      "details": {
+        "ideas": [
+          true
+        ]
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 311,
+        "completion_tokens": 546,
+        "cost_usd": 0.00015205
+      }
+    },
+    {
+      "id": "peval-hard-reading-011",
+      "track": "hard_reading",
+      "prompt_hash": "d7e7b7a554d470ec",
+      "prediction": "هچ جلسه‌ای فاقد رسمیت بوده، زیرا فقط یک‌سوم اعضا حاضر بوده‌اند درحالی‌که آیین‌نامه حضور بیش از نیمی از اعضا را لازم می‌داند؛ بنابراین رد پروژه از نظر آیین‌نامه معتبر نیست.",
+      "score": 1.0,
+      "details": {
+        "ideas": [
+          true
+        ]
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 305,
+        "completion_tokens": 129,
+        "cost_usd": 4.75e-05
+      }
+    },
+    {
+      "id": "peval-hard-reading-012",
+      "track": "hard_reading",
+      "prompt_hash": "30bdd020113e4820",
+      "prediction": "نمونه روش ب فقط ۲۰ نفر بوده، در حالی که روش الف ۲۰۰ نفر داشته، پس تفاوت ۸۰ و ۹۰ درصد به‌احتمال زیاد تصادفی است و برتری روش ب اثبات نمی‌شود.",
+      "score": 1.0,
+      "details": {
+        "ideas": [
+          true,
+          true
+        ]
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 287,
+        "completion_tokens": 374,
+        "cost_usd": 0.00010785
+      }
+    },
+    {
+      "id": "peval-hard-reading-013",
+      "track": "hard_reading",
+      "prompt_hash": "cab01b81ab5b0b01",
+      "prediction": "به‌دلیل همزمانی کمپین تلویزیونی، نمی‌توان افزایش ۲٪ فروش را تنها به تغییر رنگ دکمه نسبت داد، چون عامل دیگری نیز در همان روز اثر گذاشته است.",
+      "score": 1.0,
+      "details": {
+        "ideas": [
+          true
+        ]
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 277,
+        "completion_tokens": 97,
+        "cost_usd": 3.81e-05
+      }
+    },
+    {
+      "id": "peval-hard-reading-014",
+      "track": "hard_reading",
+      "prompt_hash": "a4bc9d9496b324f7",
+      "prediction": "مغالطه علیت کاذب",
+      "score": 1.0,
+      "details": {
+        "ideas": [
+          true
+        ]
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 363,
+        "completion_tokens": 434,
+        "cost_usd": 0.00012665
+      }
+    },
+    {
+      "id": "peval-hard-reading-015",
+      "track": "hard_reading",
+      "prompt_hash": "7b6b72ace4eb6910",
+      "prediction": "علت اصلی تعمیر نشدن آسانسور این بود که قطعه یدکی آن در بازار موجود نبود.",
+      "score": 1.0,
+      "details": {
+        "ideas": [
+          true,
+          true
+        ]
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 276,
+        "completion_tokens": 262,
+        "cost_usd": 7.93e-05
+      }
+    },
+    {
+      "id": "peval-hard-reading-016",
+      "track": "hard_reading",
+      "prompt_hash": "d94e529740e5b67a",
+      "prediction": "دمای هوا (گرمای فصل تابستان)",
+      "score": 1.0,
+      "details": {
+        "ideas": [
+          true
+        ]
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 293,
+        "completion_tokens": 240,
+        "cost_usd": 7.465e-05
+      }
+    },
+    {
+      "id": "peval-hard-reading-017",
+      "track": "hard_reading",
+      "prompt_hash": "0fd1d4c8ad65757f",
+      "prediction": "نبودن دستور جلسه از قبل، که باعث زیاد شدن بحث‌های فرعی شد.",
+      "score": 1.0,
+      "details": {
+        "ideas": [
+          true,
+          true
+        ]
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 303,
+        "completion_tokens": 42,
+        "cost_usd": 2.565e-05
+      }
+    },
+    {
+      "id": "peval-hard-reading-018",
+      "track": "hard_reading",
+      "prompt_hash": "c49141590f8ae9a1",
+      "prediction": "سوگیری انتخاب (Selection Bias)",
+      "score": 1.0,
+      "details": {
+        "ideas": [
+          true
+        ]
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 266,
+        "completion_tokens": 184,
+        "cost_usd": 5.93e-05
+      }
+    },
+    {
+      "id": "peval-hard-reading-019",
+      "track": "hard_reading",
+      "prompt_hash": "e39d5dc285953787",
+      "prediction": "هنوز می‌شود... علت این بود که پس از تغییر نرخ قبولی، ضوابط جدیدی برای ارزیابی اضافه شد.\nعلت معرفی نشدن معلم برتر این بود که با وجود رسیدن نرخ قبولی به ۸۵٪، ضوابط جدیدی برای ارزیابی اضافه شد.",
+      "score": 1.0,
+      "details": {
+        "ideas": [
+          true,
+          true
+        ]
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 308,
+        "completion_tokens": 394,
+        "cost_usd": 0.0001139
+      }
+    },
+    {
+      "id": "peval-hard-reading-020",
+      "track": "hard_reading",
+      "prompt_hash": "6466ef3aab4ce4c8",
+      "prediction": "زیرا کلاس دخترانه دو برابر ساعت تدریس داشته، پس تفاوت نمره می‌تواند ناشی از زمان بیشتر آموزش باشد و لزوماً به تفاوت توانایی دختران و پسران ربطی ندارد.",
+      "score": 1.0,
+      "details": {
+        "ideas": [
+          true
+        ]
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 280,
+        "completion_tokens": 300,
+        "cost_usd": 8.9e-05
+      }
+    },
+    {
+      "id": "peval-hard-reading-021",
+      "track": "hard_reading",
+      "prompt_hash": "bd29772ba7aa9abc",
+      "prediction": "مغالطه‌ی قمارباز",
+      "score": 1.0,
+      "details": {
+        "ideas": [
+          true
+        ]
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 235,
+        "completion_tokens": 171,
+        "cost_usd": 5.45e-05
+      }
+    },
+    {
+      "id": "peval-hard-reading-022",
+      "track": "hard_reading",
+      "prompt_hash": "838f438e276a6f83",
+      "prediction": "نصف شدن قیمت محصول، چون همزمان با بزرگ شدن دکمه رخ داده و می‌تواند به‌تنهایی عامل اصلی افزایش کاربر باشد.",
+      "score": 1.0,
+      "details": {
+        "ideas": [
+          true,
+          true
+        ]
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 310,
+        "completion_tokens": 74,
+        "cost_usd": 3.4e-05
+      }
+    },
+    {
+      "id": "peval-hard-reading-023",
+      "track": "hard_reading",
+      "prompt_hash": "21b510780f09b612",
+      "prediction": "ضعف تصمیم این بود که مدیر فقط به نظر ده درصد شاکی توجه کرد و نظر ۹۰ درصد باقی‌مانده را نپرسید.",
+      "score": 1.0,
+      "details": {
+        "ideas": [
+          true
+        ]
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 264,
+        "completion_tokens": 390,
+        "cost_usd": 0.0001107
+      }
+    },
+    {
+      "id": "peval-hard-reading-024",
+      "track": "hard_reading",
+      "prompt_hash": "7b2ab10dbdc644d1",
+      "prediction": "به این دلیل که ساکنانی که شکایت می‌کردند، دیگر در محله نیستند و کاهش شکایت‌ها ممکن است به خاطر جابه‌جایی آن‌ها باشد، نه بهبود کیفیت زندگی.",
+      "score": 1.0,
+      "details": {
+        "ideas": [
+          true
+        ]
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 295,
+        "completion_tokens": 95,
+        "cost_usd": 3.85e-05
+      }
+    },
+    {
+      "id": "peval-hard-reading-025",
+      "track": "hard_reading",
+      "prompt_hash": "8b16a61db10804d8",
+      "prediction": "دلیل این است که رابطه قبلی همبستگی بود، نه علیت: احتمالاً عامل دیگری مثل نوع یا کیفیت محتوا هم در صفحه‌های با عنوان سوالی بیشتر بوده و تغییر دادن فقط عنوان آن عامل پنهان را تغییر نداد.",
+      "score": 1.0,
+      "details": {
+        "ideas": [
+          true
+        ]
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 342,
+        "completion_tokens": 500,
+        "cost_usd": 0.0001421
+      }
+    },
+    {
+      "id": "peval-hard-reading-026",
+      "track": "hard_reading",
+      "prompt_hash": "a830cd773d146d90",
+      "prediction": "بهینه‌سازی فقط صفحه پروفایل اقتصادی‌تر است، چون مشکل فقط در همان صفحه است و بازنویسی همه صفحات هزینه و زمان بسیار بیشتری دارد.",
+      "score": 1.0,
+      "details": {
+        "ideas": [
+          true
+        ]
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 247,
+        "completion_tokens": 229,
+        "cost_usd": 6.96e-05
+      }
+    },
+    {
+      "id": "peval-hard-reading-027",
+      "track": "hard_reading",
+      "prompt_hash": "4a94f3329724f8ee",
+      "prediction": "میانگین سن جمعیت شهرها",
+      "score": 1.0,
+      "details": {
+        "ideas": [
+          true
+        ]
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 257,
+        "completion_tokens": 202,
+        "cost_usd": 6.335e-05
+      }
+    },
+    {
+      "id": "peval-hard-reading-029",
+      "track": "hard_reading",
+      "prompt_hash": "bdd6454a9ee1ed15",
+      "prediction": "مدیر فقط به درآمد نگاه کرده، اما درآمد از ضرب قیمت در تعداد فروش به دست می‌آید؛ قیمت سه برابر شده و فروش به نصف رسیده، پس رشد درآمد بیشتر به افزایش قیمت برمی‌گردد و کاهش شدید فروش و احتمال از دست رفتن مشتری را نشان نمی‌دهد.",
+      "score": 1.0,
+      "details": {
+        "ideas": [
+          true
+        ]
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 279,
+        "completion_tokens": 513,
+        "cost_usd": 0.0001422
+      }
+    },
+    {
+      "id": "peval-hard-reading-030",
+      "track": "hard_reading",
+      "prompt_hash": "a81499752114e4ea",
+      "prediction": "این الگو می‌تواند ناشی از تفاوت قدرت حریفان در بازی‌های خانگی و خارج از خانه، یا تصادف در نمونه کوچک سه‌ماهه باشد.",
+      "score": 1.0,
+      "details": {
+        "ideas": [
+          true
+        ]
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 292,
+        "completion_tokens": 468,
+        "cost_usd": 0.0001316
+      }
+    },
+    {
+      "id": "peval-hard-instruction-005",
+      "track": "hard_instruction",
+      "prompt_hash": "8cf61830fc209cfb",
+      "prediction": "درک می‌کنم که قطعی اینترنت آزاردهنده است. موضوع را پیگیری می‌کنیم و راهکار مناسب را برای رفع مشکل شما ارائه می‌دهیم. از صبر و همراهی‌تان سپاسگزاریم.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "forbidden": true,
+          "min_words": true,
+          "max_words": true,
+          "required_prefix": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 182,
+        "completion_tokens": 1116,
+        "cost_usd": 0.0002881
+      }
+    },
+    {
+      "id": "peval-hard-instruction-006",
+      "track": "hard_instruction",
+      "prompt_hash": "49b78d25e84ab69a",
+      "prediction": "همکاری در تیم باعث می‌شود افراد با تکیه بر توانایی‌های یکدیگر کارها را سریع‌تر و دقیق‌تر انجام دهند. با دریافت بازخورد سازنده، اعضا می‌توانند مهارت‌های خود را بهبود دهند و با داشتن هدف مشترک، تلاش‌ها در یک مسیر متمرکز می‌شود.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "forbidden": true,
+          "min_words": true,
+          "max_words": true,
+          "required_prefix": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 187,
+        "completion_tokens": 724,
+        "cost_usd": 0.00019035
+      }
+    },
+    {
+      "id": "peval-hard-instruction-007",
+      "track": "hard_instruction",
+      "prompt_hash": "cc641603fac0a5f6",
+      "prediction": "از نظر امنیتی، رمز عبور قوی نخستین خط دفاع در برابر دسترسی غیرمجاز به حساب‌های کاربری است. رمز عبور طولانی و غیرقابل حدس، احتمال سوءاستفاده را کاهش می‌دهد. همچنین استفاده از احراز هویت دومرحله‌ای امنیت را به‌طور چشمگیری افزایش می‌دهد.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "forbidden": true,
+          "min_words": true,
+          "max_words": true,
+          "required_prefix": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 188,
+        "completion_tokens": 1270,
+        "cost_usd": 0.0003269
+      }
+    },
+    {
+      "id": "peval-hard-instruction-008",
+      "track": "hard_instruction",
+      "prompt_hash": "2d482a57f60a3507",
+      "prediction": "اگر دانشجو با تنظیم اولویت‌ها و برنامه‌ریزی در تقویم، زمان خود را مدیریت کند، از فشار امتحانات کاسته می‌شود",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "forbidden": true,
+          "min_words": true,
+          "max_words": true,
+          "required_prefix": true,
+          "required_suffix": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 181,
+        "completion_tokens": 879,
+        "cost_usd": 0.0002288
+      }
+    },
+    {
+      "id": "peval-hard-instruction-009",
+      "track": "hard_instruction",
+      "prompt_hash": "eac8ea8d417d67b1",
+      "prediction": "با سلام،\n\nاز پیشنهاد همکاری شما قدردانی می‌کنم. متأسفانه در حال حاضر امکان پذیرش این همکاری را ندارم، اما امیدوارم در فرصتی دیگر بتوانیم با هم کار کنیم.\n\nبا احترام",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "forbidden": true,
+          "min_words": true,
+          "max_words": true,
+          "required_prefix": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 186,
+        "completion_tokens": 953,
+        "cost_usd": 0.00024755
+      }
+    },
+    {
+      "id": "peval-hard-instruction-010",
+      "track": "hard_instruction",
+      "prompt_hash": "435f50ab8007621d",
+      "prediction": "درست می‌فرمایید، سفارش شما با تأخیر ارسال شد و بابت این ناراحتی عذرخواهی می‌کنیم. برای جبران این تأخیر، کد تخفیفی برای سفارش بعدی شما فعال شده است.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "forbidden": true,
+          "min_words": true,
+          "max_words": true,
+          "required_prefix": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 175,
+        "completion_tokens": 534,
+        "cost_usd": 0.00014225
+      }
+    },
+    {
+      "id": "peval-hard-instruction-011",
+      "track": "hard_instruction",
+      "prompt_hash": "79e672d3a5602c3e",
+      "prediction": "دعوت می‌کنیم در کارگاه آنلاین «مهارت‌های ارتباطی» که روز پنجشنبه برگزار می‌شود، شرکت کنید. برای ثبت‌نام، از لینک زیر استفاده کنید: https://example.com",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "forbidden": true,
+          "min_words": true,
+          "max_words": true,
+          "required_prefix": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 177,
+        "completion_tokens": 1139,
+        "cost_usd": 0.0002936
+      }
+    },
+    {
+      "id": "peval-hard-instruction-012",
+      "track": "hard_instruction",
+      "prompt_hash": "1056bee18cc67bd8",
+      "prediction": "به‌طور کلی، ورزش روزانه به سلامت قلب کمک می‌کند، فشار خون را بهتر کنترل می‌کند، خلق و انرژی را بالا می‌برد و به خواب بهتر و عمیق‌تر کمک می‌کند.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "forbidden": true,
+          "min_words": true,
+          "max_words": true,
+          "required_prefix": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 162,
+        "completion_tokens": 512,
+        "cost_usd": 0.0001361
+      }
+    },
+    {
+      "id": "peval-hard-instruction-013",
+      "track": "hard_instruction",
+      "prompt_hash": "723db9817eb77985",
+      "prediction": "از پیشنهاد شما برای تخفیف سپاسگزاریم. متأسفانه به دلیل سیاست شرکت امکان اعمال تخفیف برای این سفارش وجود ندارد. امیدواریم در خریدهای بعدی همراه ما باشید.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "forbidden": true,
+          "min_words": true,
+          "max_words": true,
+          "required_prefix": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 176,
+        "completion_tokens": 505,
+        "cost_usd": 0.00013505
+      }
+    },
+    {
+      "id": "peval-hard-instruction-014",
+      "track": "hard_instruction",
+      "prompt_hash": "f951606434ebd703",
+      "prediction": "مهندس نرم‌افزار جوان با تجربه در توسعه بک‌اند و طراحی سرویس‌های مقیاس‌پذیر. علاقه‌مند به یادگیری مداوم، کدنویسی تمیز و همکاری تیمی برای ساخت محصولات کاربردی و باکیفیت.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "forbidden": true,
+          "min_words": true,
+          "max_words": true,
+          "required_prefix": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 184,
+        "completion_tokens": 731,
+        "cost_usd": 0.00019195
+      }
+    },
+    {
+      "id": "peval-hard-instruction-015",
+      "track": "hard_instruction",
+      "prompt_hash": "6087f8eb6de38767",
+      "prediction": "استاد گرامی،\n\nاز راهنمایی‌های ارزشمند و صبورانه شما در طول این نیمسال صمیمانه سپاسگزارم. دانشی که در کلاس‌های شما کسب کردم، برایم بسیار ارزشمند بوده است. امیدوارم همواره سلامت و موفق باشید.\n\nارادتمند شما",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "forbidden": true,
+          "min_words": true,
+          "max_words": true,
+          "required_prefix": true,
+          "required_suffix": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 204,
+        "completion_tokens": 832,
+        "cost_usd": 0.0002182
+      }
+    },
+    {
+      "id": "peval-hard-instruction-016",
+      "track": "hard_instruction",
+      "prompt_hash": "c2e582d6330f9b42",
+      "prediction": "برای امنیت بیشتر، لطفاً مرورگر خود را به آخرین نسخه به‌روزرسانی کنید. مرورگرهای قدیمی در برابر تهدیدها و حملات اینترنتی آسیب‌پذیرترند.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "forbidden": true,
+          "min_words": true,
+          "max_words": true,
+          "required_prefix": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 194,
+        "completion_tokens": 520,
+        "cost_usd": 0.0001397
+      }
+    },
+    {
+      "id": "peval-hard-instruction-017",
+      "track": "hard_instruction",
+      "prompt_hash": "330fda46f15908d1",
+      "prediction": "در حال حاضر حجم درخواست‌ها بالاتر از معمول است و تیم پشتیبانی با نوبت‌بندی و اولویت‌بندی بر اساس فوریت، به همه موارد رسیدگی می‌کند. از صبر شما سپاسگزاریم.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "forbidden": true,
+          "min_words": true,
+          "max_words": true,
+          "required_prefix": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 200,
+        "completion_tokens": 920,
+        "cost_usd": 0.00024
+      }
+    },
+    {
+      "id": "peval-hard-instruction-018",
+      "track": "hard_instruction",
+      "prompt_hash": "8dba9508601e3b1e",
+      "prediction": "مسابقه عکاسی «نگاه شهر» با هدف ثبت لحظه‌های زیبای زندگی روزمره برگزار می‌شود. شرکت‌کنندگان می‌توانند تا پایان مهرماه آثار خود را ارسال کنند. داوری آثار توسط جمعی از عکاسان حرفه‌ای انجام خواهد شد. به برترین عکس‌ها جایزه نقدی و لوح تقدیر اهدا می‌شود.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "forbidden": true,
+          "min_words": true,
+          "max_words": true,
+          "required_prefix": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 176,
+        "completion_tokens": 1094,
+        "cost_usd": 0.0002823
+      }
+    },
+    {
+      "id": "peval-hard-instruction-019",
+      "track": "hard_instruction",
+      "prompt_hash": "c36a1ec92586b80f",
+      "prediction": "به اطلاع کارکنان محترم می‌رساند که از هفته آینده ساعت کاری جدید شرکت از ساعت ۸:۳۰ صبح تا ۴:۳۰ بعدازظهر خواهد بود. لطفاً برنامه‌ریزی خود را بر این اساس تنظیم کنید. با تشکر، واحد منابع انسانی",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "forbidden": true,
+          "min_words": true,
+          "max_words": true,
+          "required_prefix": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 180,
+        "completion_tokens": 801,
+        "cost_usd": 0.00020925
+      }
+    },
+    {
+      "id": "peval-hard-instruction-020",
+      "track": "hard_instruction",
+      "prompt_hash": "9a3b9b17d6c871d9",
+      "prediction": "مشتری گرامی، از اعتماد و وفاداری شما سپاسگزاریم. لطفاً با شرکت در این نظرسنجی کوتاه، نظر شما را با ما در میان بگذارید تا بتوانیم در جهت بهبود خدمات گام برداریم.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "forbidden": true,
+          "min_words": true,
+          "max_words": true,
+          "required_prefix": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 187,
+        "completion_tokens": 678,
+        "cost_usd": 0.00017885
+      }
+    },
+    {
+      "id": "peval-hard-instruction-021",
+      "track": "hard_instruction",
+      "prompt_hash": "ef36af3051712729",
+      "prediction": "پشتیبان‌گیری منظم از داده‌ها به شما کمک می‌کند در صورت از دست رفتن اطلاعات، به‌سرعت آن‌ها را بازیابی کنید. این کار خطرات حمله‌های نرم‌افزاری و خرابی سخت‌افزار را کاهش می‌دهد و آرامش خاطر بیشتری فراهم می‌آورد.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "forbidden": true,
+          "min_words": true,
+          "max_words": true,
+          "required_prefix": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 189,
+        "completion_tokens": 759,
+        "cost_usd": 0.0001992
+      }
+    },
+    {
+      "id": "peval-hard-instruction-022",
+      "track": "hard_instruction",
+      "prompt_hash": "3e432065aad4ad85",
+      "prediction": "رشد فروش شرکت در سال گذشته عمدتاً به ورود به بازار جدید و بهبود خدمات پس از فروش مرتبط است. ما با گسترش حضور در استان‌های تازه و افزایش رضایت مشتریان، سهم خود را در بازار افزایش دادیم.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "forbidden": true,
+          "min_words": true,
+          "max_words": true,
+          "required_prefix": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 188,
+        "completion_tokens": 765,
+        "cost_usd": 0.00020065
+      }
+    },
+    {
+      "id": "peval-hard-instruction-023",
+      "track": "hard_instruction",
+      "prompt_hash": "de3288936601191e",
+      "prediction": "جناب آقای دکتر امیر رضایی، با سلام و احترام، بسیار خوشحال می‌شویم شما را به عنوان مهمان یک گفت‌وگو در پادکست ما دعوت کنیم. در صورت تمایل، زمان مناسب خود را به ما اطلاع دهید.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "forbidden": true,
+          "min_words": true,
+          "max_words": true,
+          "starts_with": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 230,
+        "completion_tokens": 1051,
+        "cost_usd": 0.00027425
+      }
+    },
+    {
+      "id": "peval-hard-instruction-024",
+      "track": "hard_instruction",
+      "prompt_hash": "37881b5226cd75e0",
+      "prediction": "از تماس شما متشکریم و بابت این مشکل پوزش می‌خواهیم. بررسی فاکتور شما با مبلغ سفارش در حال انجام است و نتیجه را در کوتاه‌ترین زمان از طریق پیگیری به اطلاع‌تان می‌رسانیم.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "forbidden": true,
+          "min_words": true,
+          "max_words": true,
+          "required_prefix": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 202,
+        "completion_tokens": 854,
+        "cost_usd": 0.0002236
+      }
+    },
+    {
+      "id": "peval-hard-instruction-025",
+      "track": "hard_instruction",
+      "prompt_hash": "4dff1e21393ac79a",
+      "prediction": "برای جست‌وجو در وب‌سایت، عبارت مورد نظر خود را در کادر بالا صفحه تایپ کنید و سپس روی دکمه جست‌وجو کلیک کنید. نتایج مرتبط بلافاصله در همین صفحه نمایش داده می‌شوند.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "forbidden": true,
+          "min_words": true,
+          "max_words": true,
+          "required_prefix": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 192,
+        "completion_tokens": 577,
+        "cost_usd": 0.00015385
+      }
+    },
+    {
+      "id": "peval-hard-instruction-026",
+      "track": "hard_instruction",
+      "prompt_hash": "a2cde678ad70c93e",
+      "prediction": "هشدار: پیش از ارسال اطلاعات حساس از طریق ایمیل، حتماً از رمزنگاری استفاده کنید یا روش امن‌تری را انتخاب کنید. ایمیل معمولاً محافظت کافی ندارد.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "forbidden": true,
+          "min_words": true,
+          "max_words": true,
+          "required_prefix": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 196,
+        "completion_tokens": 490,
+        "cost_usd": 0.0001323
+      }
+    },
+    {
+      "id": "peval-hard-instruction-027",
+      "track": "hard_instruction",
+      "prompt_hash": "7b64fa7f24803f09",
+      "prediction": "معرفی می‌کنیم «نوتک»، اپلیکیشنی که مدیریت کارهای روزانه را ساده می‌کند. راه‌حل ما برای کاربر مشغول، یک برنامه هوشمند است که وظایف را خودکار اولویت‌بندی می‌کند و زمان شما را ذخیره می‌کند.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "forbidden": true,
+          "min_words": true,
+          "max_words": true,
+          "required_prefix": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 182,
+        "completion_tokens": 693,
+        "cost_usd": 0.00018235
+      }
+    },
+    {
+      "id": "peval-hard-instruction-028",
+      "track": "hard_instruction",
+      "prompt_hash": "1506f36662da97f1",
+      "prediction": "پیرو ایمیل شما، جزئیات تکمیلی درباره گزارش مورد درخواست در فایل پیوست ارسال می‌شود. این فایل شامل تحلیل داده‌ها، روش جمع‌آوری اطلاعات و نتایج اصلی است. در صورت نیاز به توضیح بیشتر، در خدمت هستیم. با تشکر و احترام.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "forbidden": true,
+          "min_words": true,
+          "max_words": true,
+          "required_prefix": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 232,
+        "completion_tokens": 1262,
+        "cost_usd": 0.0003271
+      }
+    },
+    {
+      "id": "peval-hard-instruction-029",
+      "track": "hard_instruction",
+      "prompt_hash": "1bcc3d9d85f5b112",
+      "prediction": "همکاران گرامی، با سلام. از همه شما دعوت می‌کنیم در نشست هم‌فکری درباره فرهنگ سازمانی شرکت کنید. نظرات و پیشنهادهای شما برای ساختن محیطی بهتر ارزشمند است. زمان و مکان برگزاری به‌زودی اعلام می‌شود.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "forbidden": true,
+          "min_words": true,
+          "max_words": true,
+          "required_prefix": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 214,
+        "completion_tokens": 607,
+        "cost_usd": 0.00016245
+      }
+    },
+    {
+      "id": "peval-hard-instruction-030",
+      "track": "hard_instruction",
+      "prompt_hash": "6fe0f305873b23fe",
+      "prediction": "انتقاد شما ارزشمند است و از بازتاب صادقانه‌تان سپاسگزاریم. این موضوع را بازنگری می‌کنیم تا در جهت بهبود خدمات خود گام برداریم. از همراهی شما متشکریم.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "forbidden": true,
+          "min_words": true,
+          "max_words": true,
+          "required_prefix": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 187,
+        "completion_tokens": 446,
+        "cost_usd": 0.00012085
+      }
+    },
+    {
+      "id": "peval-hard-culture-005",
+      "track": "hard_culture",
+      "prompt_hash": "ff33951b0e842b2f",
+      "prediction": "الف",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 0,
+        "answer_index": 0,
+        "scored_candidate": "الف"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 214,
+        "completion_tokens": 4,
+        "cost_usd": 1.17e-05
+      }
+    },
+    {
+      "id": "peval-hard-culture-006",
+      "track": "hard_culture",
+      "prompt_hash": "b88b2f1f9f874d6d",
+      "prediction": "ب",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 1,
+        "answer_index": 1,
+        "scored_candidate": "ب"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 195,
+        "completion_tokens": 4,
+        "cost_usd": 1.075e-05
+      }
+    },
+    {
+      "id": "peval-hard-culture-007",
+      "track": "hard_culture",
+      "prompt_hash": "608f5eea4c41c291",
+      "prediction": "الف",
+      "score": 0.0,
+      "details": {
+        "predicted_index": 0,
+        "answer_index": 2,
+        "scored_candidate": "الف"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 213,
+        "completion_tokens": 4,
+        "cost_usd": 1.165e-05
+      }
+    },
+    {
+      "id": "peval-hard-culture-009",
+      "track": "hard_culture",
+      "prompt_hash": "594a2b301efadb06",
+      "prediction": "الف",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 0,
+        "answer_index": 0,
+        "scored_candidate": "الف"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 199,
+        "completion_tokens": 211,
+        "cost_usd": 6.27e-05
+      }
+    },
+    {
+      "id": "peval-hard-culture-010",
+      "track": "hard_culture",
+      "prompt_hash": "00687a291c636e9b",
+      "prediction": "ب",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 1,
+        "answer_index": 1,
+        "scored_candidate": "ب"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 230,
+        "completion_tokens": 4,
+        "cost_usd": 1.25e-05
+      }
+    },
+    {
+      "id": "peval-hard-culture-011",
+      "track": "hard_culture",
+      "prompt_hash": "3bad2151ed9e6466",
+      "prediction": "پ",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 2,
+        "answer_index": 2,
+        "scored_candidate": "پ"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 223,
+        "completion_tokens": 4,
+        "cost_usd": 1.215e-05
+      }
+    },
+    {
+      "id": "peval-hard-culture-013",
+      "track": "hard_culture",
+      "prompt_hash": "0d6539917ab3d1e0",
+      "prediction": "الف",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 0,
+        "answer_index": 0,
+        "scored_candidate": "الف"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 219,
+        "completion_tokens": 4,
+        "cost_usd": 1.195e-05
+      }
+    },
+    {
+      "id": "peval-hard-culture-014",
+      "track": "hard_culture",
+      "prompt_hash": "12b1d24ca9759f91",
+      "prediction": "ب",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 1,
+        "answer_index": 1,
+        "scored_candidate": "ب"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 223,
+        "completion_tokens": 4,
+        "cost_usd": 1.215e-05
+      }
+    },
+    {
+      "id": "peval-hard-culture-015",
+      "track": "hard_culture",
+      "prompt_hash": "b8f9b863a62fa9e8",
+      "prediction": "پ",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 2,
+        "answer_index": 2,
+        "scored_candidate": "پ"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 267,
+        "completion_tokens": 4,
+        "cost_usd": 1.435e-05
+      }
+    },
+    {
+      "id": "peval-hard-culture-016",
+      "track": "hard_culture",
+      "prompt_hash": "c7d55453436dd50d",
+      "prediction": "ت",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 3,
+        "answer_index": 3,
+        "scored_candidate": "ت"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 251,
+        "completion_tokens": 4,
+        "cost_usd": 1.355e-05
+      }
+    },
+    {
+      "id": "peval-hard-culture-017",
+      "track": "hard_culture",
+      "prompt_hash": "fc787e35764f4eb8",
+      "prediction": "الف",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 0,
+        "answer_index": 0,
+        "scored_candidate": "الف"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 216,
+        "completion_tokens": 318,
+        "cost_usd": 9.03e-05
+      }
+    },
+    {
+      "id": "peval-hard-culture-018",
+      "track": "hard_culture",
+      "prompt_hash": "94416b5c750455f7",
+      "prediction": "**ب**",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 1,
+        "answer_index": 1,
+        "scored_candidate": "**ب**"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 212,
+        "completion_tokens": 823,
+        "cost_usd": 0.00021635
+      }
+    },
+    {
+      "id": "peval-hard-culture-019",
+      "track": "hard_culture",
+      "prompt_hash": "c88f394a970e6ea1",
+      "prediction": "پ",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 2,
+        "answer_index": 2,
+        "scored_candidate": "پ"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 168,
+        "completion_tokens": 4,
+        "cost_usd": 9.4e-06
+      }
+    },
+    {
+      "id": "peval-hard-culture-020",
+      "track": "hard_culture",
+      "prompt_hash": "ea7bbf2ce941cab1",
+      "prediction": "ت",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 3,
+        "answer_index": 3,
+        "scored_candidate": "ت"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 234,
+        "completion_tokens": 200,
+        "cost_usd": 6.17e-05
+      }
+    },
+    {
+      "id": "peval-hard-culture-021",
+      "track": "hard_culture",
+      "prompt_hash": "521e33c859cd37bd",
+      "prediction": "الف",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 0,
+        "answer_index": 0,
+        "scored_candidate": "الف"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 249,
+        "completion_tokens": 4,
+        "cost_usd": 1.345e-05
+      }
+    },
+    {
+      "id": "peval-hard-culture-022",
+      "track": "hard_culture",
+      "prompt_hash": "aa56bbe694fc9787",
+      "prediction": "ب",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 1,
+        "answer_index": 1,
+        "scored_candidate": "ب"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 235,
+        "completion_tokens": 4,
+        "cost_usd": 1.275e-05
+      }
+    },
+    {
+      "id": "peval-hard-culture-023",
+      "track": "hard_culture",
+      "prompt_hash": "bf7298d013ab35f1",
+      "prediction": "پ",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 2,
+        "answer_index": 2,
+        "scored_candidate": "پ"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 214,
+        "completion_tokens": 60,
+        "cost_usd": 2.57e-05
+      }
+    },
+    {
+      "id": "peval-hard-culture-024",
+      "track": "hard_culture",
+      "prompt_hash": "7a16c636b9d8bbf5",
+      "prediction": "ت",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 3,
+        "answer_index": 3,
+        "scored_candidate": "ت"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 212,
+        "completion_tokens": 4,
+        "cost_usd": 1.16e-05
+      }
+    },
+    {
+      "id": "peval-hard-culture-025",
+      "track": "hard_culture",
+      "prompt_hash": "770aac5fe073bbcb",
+      "prediction": "الف",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 0,
+        "answer_index": 0,
+        "scored_candidate": "الف"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 222,
+        "completion_tokens": 4,
+        "cost_usd": 1.21e-05
+      }
+    },
+    {
+      "id": "peval-hard-culture-026",
+      "track": "hard_culture",
+      "prompt_hash": "55ac5229a659ee99",
+      "prediction": "ب",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 1,
+        "answer_index": 1,
+        "scored_candidate": "ب"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 218,
+        "completion_tokens": 4,
+        "cost_usd": 1.19e-05
+      }
+    },
+    {
+      "id": "peval-hard-culture-027",
+      "track": "hard_culture",
+      "prompt_hash": "95a36de04dad9100",
+      "prediction": "پ",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 2,
+        "answer_index": 2,
+        "scored_candidate": "پ"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 212,
+        "completion_tokens": 4,
+        "cost_usd": 1.16e-05
+      }
+    },
+    {
+      "id": "peval-hard-culture-028",
+      "track": "hard_culture",
+      "prompt_hash": "27de4a915a80079d",
+      "prediction": "ت",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 3,
+        "answer_index": 3,
+        "scored_candidate": "ت"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 232,
+        "completion_tokens": 4,
+        "cost_usd": 1.26e-05
+      }
+    },
+    {
+      "id": "peval-hard-culture-029",
+      "track": "hard_culture",
+      "prompt_hash": "5f49d25e91160920",
+      "prediction": "الف",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 0,
+        "answer_index": 0,
+        "scored_candidate": "الف"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 234,
+        "completion_tokens": 4,
+        "cost_usd": 1.27e-05
+      }
+    },
+    {
+      "id": "peval-hard-culture-030",
+      "track": "hard_culture",
+      "prompt_hash": "bee29e71fca90d65",
+      "prediction": "ب",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 1,
+        "answer_index": 1,
+        "scored_candidate": "ب"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 245,
+        "completion_tokens": 4,
+        "cost_usd": 1.325e-05
+      }
+    }
+  ],
+  "rescored_at": "2026-12-25T13:46:35+00:00"
+}

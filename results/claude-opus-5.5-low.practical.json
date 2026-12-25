@@ -26,7 +26,7 @@
     },
     "practical_writing": {
       "score": 1.0,
-      "n": 19
+      "n": 25
     }
   },
   "overall_score": 1.0,
@@ -48,9 +48,9 @@
   "timestamp": "2026-10-08T14:58:56+00:00",
   "usage": {
     "calls": 150,
-    "prompt_tokens": 33191,
-    "completion_tokens": 20811,
-    "cost_usd": 0.274492,
+    "prompt_tokens": 33341,
+    "completion_tokens": 21040,
+    "cost_usd": 0.277082,
     "empty_predictions": 0,
     "truncated": 0,
     "item_errors": 0,
@@ -190,6 +190,50 @@
       }
     },
     {
+      "id": "peval-practical-writing-007",
+      "track": "practical_writing",
+      "prompt_hash": "09092ce37fe54565",
+      "prediction": "ظرفیت ۱٫۷ لیتر، مناسب برای خانواده و پذیرایی از مهمانان.\nجوش آمدن سریع آب با توان ۲۲۰۰ وات و خاموشی خودکار.\nدارای ۱۸ ماه گارانتی معتبر و خدمات پس از فروش.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "max_words": true,
+          "line_count": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-opus-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 185,
+        "completion_tokens": 301,
+        "cost_usd": 0.00338
+      }
+    },
+    {
+      "id": "peval-practical-writing-008",
+      "track": "practical_writing",
+      "prompt_hash": "a6f6536e2698cc98",
+      "prediction": "استاد گرامی، جناب آقای دکتر رضایی\n\nبا سلام و احترام،\n\nاینجانب [نام]، دانشجوی کارشناسی ارشد رشته‌ی [رشته]، علاقه‌مندم به‌عنوان دستیار پژوهشی در آزمایشگاه جنابعالی همکاری کنم. حوزه‌های پژوهشی شما با علایق و سوابق من هم‌خوانی دارد. رزومه‌ی خود را پیوست کرده‌ام و در صورت امکان، خوشحال می‌شوم فرصتی برای گفت‌وگو داشته باشم.\n\nبا سپاس فراوان،\n[نام و نام خانوادگی]",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "max_words": true,
+          "starts_with": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-opus-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 241,
+        "completion_tokens": 814,
+        "cost_usd": 0.008622
+      }
+    },
+    {
       "id": "peval-practical-writing-009",
       "track": "practical_writing",
       "prompt_hash": "8f7f1258e901830b",
@@ -252,6 +296,29 @@
         "prompt_tokens": 139,
         "completion_tokens": 394,
         "cost_usd": 0.004218
+      }
+    },
+    {
+      "id": "peval-practical-writing-012",
+      "track": "practical_writing",
+      "prompt_hash": "ad420e8a82db1da3",
+      "prediction": "با عرض پوزش، به دلیل قطعی اینترنت نتوانستم در جلسه‌ی امروز شرکت کنم. در صورت امکان، جلسه‌ی جبرانی را برای شنبه ساعت ۱۰ پیشنهاد می‌کنم. لطفاً نظرتان را اعلام بفرمایید.\n\nبا سپاس",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "max_words": true,
+          "required_any": true,
+          "starts_with": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-opus-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 229,
+        "completion_tokens": 131,
+        "cost_usd": 0.001768
       }
     },
     {
@@ -365,6 +432,27 @@
       }
     },
     {
+      "id": "peval-practical-writing-018",
+      "track": "practical_writing",
+      "prompt_hash": "a5a57c69518b6c08",
+      "prediction": "**به پیوست، فاکتور ماه سپتامبر ارسال می‌گردد.**",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "max_words": true,
+          "required_any": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-opus-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 139,
+        "completion_tokens": 160,
+        "cost_usd": 0.001878
+      }
+    },
+    {
       "id": "peval-practical-writing-019",
       "track": "practical_writing",
       "prompt_hash": "f28b467ab3fd8193",
@@ -383,6 +471,29 @@
         "prompt_tokens": 172,
         "completion_tokens": 513,
         "cost_usd": 0.005474
+      }
+    },
+    {
+      "id": "peval-practical-writing-020",
+      "track": "practical_writing",
+      "prompt_hash": "9195d3b43bcd1497",
+      "prediction": "۱. کتری را پر از آب کنید و بگذارید کاملاً جوش بیاید.\n۲. قوری را با کمی آب جوش گرم کنید و آبش را خالی کنید.\n۳. چای خشک را در قوری بریزید و آب جوش رویش اضافه کنید.\n۴. قوری را روی کتری بگذارید تا ده دقیقه روی حرارت ملایم دم بکشد.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "max_words": true,
+          "required_any": true,
+          "line_count": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-opus-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 156,
+        "completion_tokens": 150,
+        "cost_usd": 0.001812
       }
     },
     {
@@ -448,6 +559,28 @@
         "prompt_tokens": 144,
         "completion_tokens": 54,
         "cost_usd": 0.000828
+      }
+    },
+    {
+      "id": "peval-practical-writing-024",
+      "track": "practical_writing",
+      "prompt_hash": "295b669ea0b416d8",
+      "prediction": "معلم عزیزم، روز معلم مبارک؛ هر آنچه امروز می‌دانم، ریشه در صبر و مهربانی شما دارد.\nاز اینکه چراغ راهم شدید، از صمیم قلب سپاسگزارم و همیشه قدردانتان خواهم بود.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "max_words": true,
+          "line_count": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-opus-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 149,
+        "completion_tokens": 481,
+        "cost_usd": 0.005108
       }
     },
     {
@@ -1535,7 +1668,9 @@
       "score": 1.0,
       "details": {
         "accepted": [
-          "4000000"
+          "4000000",
+          "4 میلیون",
+          "چهار میلیون"
         ],
         "normalized_prediction": "4000000",
         "scored_candidate": "۴٬۰۰۰٬۰۰۰",
@@ -3262,86 +3397,13 @@
     }
   ],
   "scoring_version": 2,
-  "rescored_at": "2026-12-24T11:10:46+00:00",
+  "rescored_at": "2026-12-25T00:34:11+00:00",
   "dataset_version": "1.2",
-  "outdated_samples": [
+  "top_ups": [
     {
-      "id": "peval-practical-writing-007",
-      "track": "practical_writing",
-      "prompt_hash": "535f29db2f19615b",
-      "prediction": "ظرفیت ۱.۷ لیتری، مناسب برای تهیه چای و قهوه کل خانواده\nجوش آمدن سریع آب در کمتر از ۴ دقیقه با توان ۲۲۰۰ وات\nدارای ۱۸ ماه گارانتی معتبر و خدمات پس از فروش",
-      "meta": {
-        "served_model": "claude-opus-5-5",
-        "finish_reason": "end_turn",
-        "prompt_tokens": 160,
-        "completion_tokens": 119,
-        "cost_usd": 0.00151
-      }
-    },
-    {
-      "id": "peval-practical-writing-008",
-      "track": "practical_writing",
-      "prompt_hash": "0da7a19a4efdb38f",
-      "prediction": "**موضوع: درخواست همکاری به‌عنوان دستیار پژوهشی**\n\nاستاد گرامی، جناب آقای دکتر رضایی\nبا سلام و احترام،\n\nاینجانب [نام]، دانشجوی کارشناسی ارشد رشته‌ی [رشته]، علاقه‌مندم به‌عنوان دستیار پژوهشی در آزمایشگاه شما همکاری کنم. حوزه‌ی پژوهشی شما با علایق و تجربیات من هم‌خوانی دارد. رزومه‌ی خود را پیوست کرده‌ام و در صورت امکان، خوشحال می‌شوم فرصتی برای گفت‌وگو داشته باشم.\n\nبا سپاس فراوان،\n[نام و نام خانوادگی]",
-      "meta": {
-        "served_model": "claude-opus-5-5",
-        "finish_reason": "end_turn",
-        "prompt_tokens": 217,
-        "completion_tokens": 832,
-        "cost_usd": 0.008754
-      }
-    },
-    {
-      "id": "peval-practical-writing-012",
-      "track": "practical_writing",
-      "prompt_hash": "8f4d12b062b0b3c2",
-      "prediction": "با عرض پوزش، به دلیل قطعی اینترنت نتوانستم در جلسه‌ی امروز شرکت کنم. در صورت امکان، جلسه‌ی جبرانی را برای شنبه ساعت ۱۰ پیشنهاد می‌کنم. لطفاً نظرتان را اطلاع دهید.\n\nبا سپاس،\n[نام شما]",
-      "meta": {
-        "served_model": "claude-opus-5-5",
-        "finish_reason": "end_turn",
-        "prompt_tokens": 206,
-        "completion_tokens": 489,
-        "cost_usd": 0.005302
-      }
-    },
-    {
-      "id": "peval-practical-writing-018",
-      "track": "practical_writing",
-      "prompt_hash": "211a180d23564caa",
-      "prediction": "لطفاً صورت‌حساب ماه سپتامبر را در پیوست ملاحظه فرمایید.",
-      "meta": {
-        "served_model": "claude-opus-5-5",
-        "finish_reason": "end_turn",
-        "prompt_tokens": 107,
-        "completion_tokens": 42,
-        "cost_usd": 0.000634
-      }
-    },
-    {
-      "id": "peval-practical-writing-020",
-      "track": "practical_writing",
-      "prompt_hash": "9129d08b598f6364",
-      "prediction": "1. آب تازه را در کتری بجوشانید و قوری را با کمی آب جوش گرم کنید.\n2. به ازای هر نفر یک قاشق چای‌خوری چای خشک در قوری بریزید و آب جوش را روی آن اضافه کنید.\n3. قوری را روی کتری با شعله‌ی ملایم بگذارید و بگذارید ۱۰ تا ۱۵ دقیقه دم بکشد.\n4. چای را در استکان بریزید، با آب جوش به رنگ دلخواه برسانید و سرو کنید.",
-      "meta": {
-        "served_model": "claude-opus-5-5",
-        "finish_reason": "end_turn",
-        "prompt_tokens": 131,
-        "completion_tokens": 202,
-        "cost_usd": 0.002282
-      }
-    },
-    {
-      "id": "peval-practical-writing-024",
-      "track": "practical_writing",
-      "prompt_hash": "2a4d6dc5e299ec68",
-      "prediction": "معلم عزیزم، روزتان مبارک؛ هر چه امروز دارم، ریشه در صبوری و مهربانی شما دارد.\nاز اینکه با عشق، راه دانستن و درست زیستن را به من آموختید، از صمیم قلب سپاسگزارم.",
-      "meta": {
-        "served_model": "claude-opus-5-5",
-        "finish_reason": "end_turn",
-        "prompt_tokens": 128,
-        "completion_tokens": 124,
-        "cost_usd": 0.001496
-      }
+      "timestamp": "2026-12-24T23:35:05+00:00",
+      "items": 6,
+      "cost_usd": 0.022568
     }
   ]
 }

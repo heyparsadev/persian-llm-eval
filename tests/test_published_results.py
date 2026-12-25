@@ -16,7 +16,8 @@ from pathlib import Path
 from persian_eval.backends import prompt_hash
 from persian_eval.dataset import DATASET_VERSION, load_records
 from persian_eval.leaderboard import build_leaderboard
-from persian_eval.scoring import SCORING_VERSION, score_record
+from persian_eval.runner import score_sample
+from persian_eval.scoring import SCORING_VERSION
 
 ROOT = Path(__file__).resolve().parents[1]
 LEADERBOARDS = ("leaderboard", "spaces/leaderboard")
@@ -54,9 +55,13 @@ class PublishedResultsTests(unittest.TestCase):
     def test_stored_scores_match_the_current_scorer(self):
         drift = []
         for run, result in self.results.items():
+            # A published run has no answer that still waits for its judges.
+            self.assertNotIn("unjudged", result, run)
+            panel = list(result.get("judges") or {})
             for sample in result["samples"]:
-                score, _ = score_record(self.records[sample["id"]], sample["prediction"])
-                if abs(score - sample["score"]) > 1e-9:
+                # Checklist answers are scored from the judges' verdicts saved with them.
+                score = score_sample(self.records[sample["id"]], sample, panel)["score"]
+                if score is None or abs(score - sample["score"]) > 1e-9:
                     drift.append(f"{run} {sample['id']}: stored {sample['score']}, now {score}")
         self.assertEqual(drift[:20], [], f"{len(drift)} stored score(s) are out of date")
 

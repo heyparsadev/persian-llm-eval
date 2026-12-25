@@ -1,11 +1,14 @@
 """Dataset validator rules, each with the published item that made it necessary."""
 
 import importlib.util
+import json
+import tempfile
 import unittest
 from dataclasses import replace
 from pathlib import Path
 
 from persian_eval.dataset import DatasetRecord, content_hash, load_records
+from persian_eval.rubric import judgement_hash
 
 ROOT = Path(__file__).resolve().parents[1]
 _SPEC = importlib.util.spec_from_file_location(
@@ -38,8 +41,13 @@ class ValidateDatasetTests(unittest.TestCase):
             validator.check_reading_scoring,
             validator.check_review_still_applies,
             validator.check_reference_responses,
+            validator.check_rubric_items,
+            validator.check_id_format,
+            validator.check_split_track_consistency,
+            validator.check_prompt_lengths,
         ):
             self.assertEqual(check(records), [], check.__name__)
+        self.assertEqual(validator.check_per_track_counts(records), [])
 
     def test_word_limits_are_the_stated_ones(self):
         for prompt, key, problem in [
@@ -101,6 +109,95 @@ class ValidateDatasetTests(unittest.TestCase):
             rewritten, metadata={**item.metadata, "review": {"status": "pending_review"}}
         )
         self.assertEqual(validator.check_review_still_applies([pending]), [])
+
+    def _checklist_item(self, **changes):
+        checks = [
+            {"id": "day", "text": "می‌گوید چهارشنبه نمی‌آید.", "must": True},
+            {"id": "polite", "text": "مودبانه است."},
+            {"id": "short", "text": "کوتاه است."},
+            {"id": "no_invent", "text": "چیزی از خودش نمی‌سازد."},
+        ]
+        metadata = {
+            "reference_response": "چهارشنبه نمی‌آیم، ممنون.",
+            "wrong_response": "نمی‌آیم.",
+            "wrong_checks": ["day"],
+        }
+        metadata.update({key: value for key, value in changes.items() if key != "checks"})
+        return _item(
+            "به مدیرم بگو چهارشنبه نمیام.",
+            {"checks": changes.get("checks", checks)},
+            scoring="rubric",
+            track="kucheh_message",
+            **metadata,
+        )
+
+    def test_a_checklist_item_comes_with_what_its_judges_need(self):
+        good = self._checklist_item()
+        self.assertEqual(validator.check_rubric_items([good]), [])
+        # A scorer cannot grade its worked answers, so that check leaves it alone.
+        self.assertEqual(validator.check_reference_responses([good]), [])
+        checks = good.answer["checks"]
+        for changes, problem in [
+            ({"checks": checks[:3]}, "4 to 8 checks"),
+            ({"checks": [*checks[:3], {**checks[3], "id": "No invent"}]}, "lower-case words"),
+            ({"checks": [{"id": "day", "text": "می‌گوید نمی‌آید."}, *checks[1:]]}, "must"),
+            ({"checks": [*checks[:3], {"id": "x", "text": "كوتاه است."}]}, "Arabic letter"),
+            ({"wrong_response": ""}, "needs a reference_response and a wrong_response"),
+            ({"wrong_response": "چهارشنبه نمی‌آیم، ممنون."}, "is the reference_response"),
+            ({"wrong_checks": []}, "wrong_checks"),
+            ({"wrong_checks": ["tone"]}, "wrong_checks"),
+        ]:
+            with self.subTest(problem):
+                [error] = validator.check_rubric_items([self._checklist_item(**changes)])
+                self.assertIn(problem, error)
+        other = _item(
+            "به مدیرم بگو چهارشنبه نمیام.", ["چهارشنبه"], scoring="exact", track="kucheh_message"
+        )
+        self.assertIn("rubric scoring", validator.check_rubric_items([other])[0])
+
+    def test_the_judges_verdicts_on_the_worked_answers_are_enforced_once_they_exist(self):
+        item = self._checklist_item()
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "calibration.json"
+            errors, warnings = validator.check_rubric_calibration([item], path)
+            self.assertEqual(errors, [])
+            self.assertIn("not been put before the judges", warnings[0])
+
+            def verdicts(reply, **failed):
+                names = [check["id"] for check in item.answer["checks"]]
+                said = {name: not failed.get(name, False) for name in names}
+                return {"hash": judgement_hash(item, reply), "verdicts": said}
+
+            def write(wrong_fails_day):
+                answers = {
+                    "reference": verdicts(item.metadata["reference_response"]),
+                    "wrong": verdicts(item.metadata["wrong_response"], day=wrong_fails_day),
+                }
+                items = {
+                    item.id: {
+                        kind: {"judgements": {"a": said, "b": said}}
+                        for kind, said in answers.items()
+                    }
+                }
+                calibration = {"judges": {"a": {}, "b": {}}, "items": items}
+                path.write_text(json.dumps(calibration), encoding="utf-8")
+
+            write(wrong_fails_day=True)
+            self.assertEqual(validator.check_rubric_calibration([item], path), ([], []))
+            write(wrong_fails_day=False)
+            [error] = validator.check_rubric_calibration([item], path)[0]
+            self.assertIn("flawed answer passes day", error)
+            # Editing a check afterwards means asking the judges again.
+            write(wrong_fails_day=True)
+            checks = [
+                {**item.answer["checks"][0], "text": "می‌گوید نمی‌آید."},
+                *item.answer["checks"][1:],
+            ]
+            [error] = validator.check_rubric_calibration(
+                [self._checklist_item(checks=checks)], path
+            )[0]
+            self.assertIn("have not seen", error)
+            self.assertEqual(validator.check_rubric_calibration([], path), ([], []))
 
     def test_reading_items_need_ideas_and_worked_examples(self):
         old = _item("متن", ["قزوین"], scoring="f1", track="hard_reading")

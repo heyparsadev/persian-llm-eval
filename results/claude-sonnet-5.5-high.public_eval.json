@@ -6,15 +6,15 @@
   "task_scores": {
     "culture": {
       "score": 1.0,
-      "n": 29
+      "n": 30
     },
     "instruction": {
       "score": 1.0,
-      "n": 28
+      "n": 30
     },
     "knowledge": {
       "score": 1.0,
-      "n": 27
+      "n": 30
     },
     "reading": {
       "score": 1.0,
@@ -22,7 +22,7 @@
     },
     "short_qa": {
       "score": 1.0,
-      "n": 28
+      "n": 29
     }
   },
   "overall_score": 1.0,
@@ -44,9 +44,9 @@
   "timestamp": "2026-10-08T15:02:53+00:00",
   "usage": {
     "calls": 149,
-    "prompt_tokens": 27405,
-    "completion_tokens": 12396,
-    "cost_usd": 0.089385,
+    "prompt_tokens": 27311,
+    "completion_tokens": 12697,
+    "cost_usd": 0.090796,
     "empty_predictions": 0,
     "truncated": 0,
     "item_errors": 0,
@@ -129,6 +129,31 @@
         "prompt_tokens": 153,
         "completion_tokens": 4,
         "cost_usd": 0.000173
+      }
+    },
+    {
+      "id": "peval-public-shortqa-001",
+      "track": "short_qa",
+      "prompt_hash": "29e340b518083cce",
+      "prediction": "تقویم هجری شمسی (جلالی)",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "هجری شمسی",
+          "هجری خورشیدی",
+          "شمسی",
+          "خورشیدی"
+        ],
+        "normalized_prediction": "تقویم هجری شمسی جلالی",
+        "scored_candidate": "تقویم هجری شمسی (جلالی)",
+        "match_kind": "subsequence"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 147,
+        "completion_tokens": 19,
+        "cost_usd": 0.000242
       }
     },
     {
@@ -295,6 +320,52 @@
         "prompt_tokens": 117,
         "completion_tokens": 103,
         "cost_usd": 0.000632
+      }
+    },
+    {
+      "id": "peval-public-instruction-002",
+      "track": "instruction",
+      "prompt_hash": "b5e62e64a2aef29f",
+      "prediction": "اول برای مطالعه یک برنامه روزانه واقعی بنویس، درس‌های سخت را در ساعت‌های پرانرژی بخوان و هر ۴۵ دقیقه چند دقیقه استراحت کن.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "min_words": true,
+          "max_words": true,
+          "required_prefix": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 133,
+        "completion_tokens": 367,
+        "cost_usd": 0.001968
+      }
+    },
+    {
+      "id": "peval-public-instruction-003",
+      "track": "instruction",
+      "prompt_hash": "14b115459cb298ee",
+      "prediction": "بازیافت یعنی تبدیل زباله‌های قابل استفاده مانند کاغذ و شیشه و پلاستیک به مواد اولیه جدید. این کار مصرف انرژی و منابع طبیعی را کاهش می‌دهد و آلودگی محیط زیست را کمتر می‌کند.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "forbidden": true,
+          "min_words": true,
+          "max_words": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 138,
+        "completion_tokens": 514,
+        "cost_usd": 0.002708
       }
     },
     {
@@ -567,6 +638,25 @@
       }
     },
     {
+      "id": "peval-public-knowledge-014",
+      "track": "knowledge",
+      "prompt_hash": "f94eb6130c0ea283",
+      "prediction": "ب",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 1,
+        "answer_index": 1,
+        "scored_candidate": "ب"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 143,
+        "completion_tokens": 4,
+        "cost_usd": 0.000163
+      }
+    },
+    {
       "id": "peval-public-knowledge-015",
       "track": "knowledge",
       "prompt_hash": "49341e8ffb914269",
@@ -602,6 +692,25 @@
         "prompt_tokens": 204,
         "completion_tokens": 4,
         "cost_usd": 0.000224
+      }
+    },
+    {
+      "id": "peval-public-knowledge-017",
+      "track": "knowledge",
+      "prompt_hash": "14bec37f60250907",
+      "prediction": "الف",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 0,
+        "answer_index": 0,
+        "scored_candidate": "الف"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 156,
+        "completion_tokens": 4,
+        "cost_usd": 0.000176
       }
     },
     {
@@ -697,6 +806,25 @@
         "prompt_tokens": 164,
         "completion_tokens": 4,
         "cost_usd": 0.000184
+      }
+    },
+    {
+      "id": "peval-public-knowledge-023",
+      "track": "knowledge",
+      "prompt_hash": "9aab771924df0cc5",
+      "prediction": "پ",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 2,
+        "answer_index": 2,
+        "scored_candidate": "پ"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 141,
+        "completion_tokens": 4,
+        "cost_usd": 0.000161
       }
     },
     {
@@ -2995,6 +3123,25 @@
       }
     },
     {
+      "id": "peval-public-culture-029",
+      "track": "culture",
+      "prompt_hash": "344a270f6be18b8c",
+      "prediction": "الف",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 0,
+        "answer_index": 0,
+        "scored_candidate": "الف"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 178,
+        "completion_tokens": 4,
+        "cost_usd": 0.000198
+      }
+    },
+    {
       "id": "peval-public-culture-030",
       "track": "culture",
       "prompt_hash": "52cdd67d01a2889e",
@@ -3017,97 +3164,11 @@
   "scoring_version": 2,
   "rescored_at": "2026-12-24T11:10:46+00:00",
   "dataset_version": "1.2",
-  "outdated_samples": [
+  "top_ups": [
     {
-      "id": "peval-public-shortqa-001",
-      "track": "short_qa",
-      "prompt_hash": "a776e905a3fc7fc7",
-      "prediction": "تقویم هجری شمسی (خورشیدی)",
-      "meta": {
-        "served_model": "claude-sonnet-5-5",
-        "finish_reason": "end_turn",
-        "prompt_tokens": 149,
-        "completion_tokens": 21,
-        "cost_usd": 0.000254
-      }
-    },
-    {
-      "id": "peval-public-instruction-002",
-      "track": "instruction",
-      "prompt_hash": "df833679f0fd3384",
-      "prediction": "اول برای مطالعه‌ات یک برنامه روزانه و واقع‌بینانه بنویس، سپس درس‌ها را به بخش‌های کوچک تقسیم کن. هر ۴۵ تا ۵۰ دقیقه مطالعه را با یک استراحت کوتاه قطع کن و در پایان هر جلسه، مطالب را با زبان خودت خلاصه کن.",
-      "meta": {
-        "served_model": "claude-sonnet-5-5",
-        "finish_reason": "end_turn",
-        "prompt_tokens": 112,
-        "completion_tokens": 145,
-        "cost_usd": 0.000837
-      }
-    },
-    {
-      "id": "peval-public-instruction-003",
-      "track": "instruction",
-      "prompt_hash": "4a55670cc826cc6e",
-      "prediction": "بازیافت یعنی تبدیل زباله‌های قابل استفاده به مواد اولیه‌ی تازه. برای مثال کاغذ باطله را می‌توان جمع‌آوری و دوباره به کاغذ نو تبدیل کرد. این کار از قطع درختان کم می‌کند و انرژی و آب کمتری مصرف می‌شود. جداسازی زباله‌ها از مبدأ مهم‌ترین گام در بازیافت است.",
-      "meta": {
-        "served_model": "claude-sonnet-5-5",
-        "finish_reason": "end_turn",
-        "prompt_tokens": 117,
-        "completion_tokens": 234,
-        "cost_usd": 0.001287
-      }
-    },
-    {
-      "id": "peval-public-knowledge-014",
-      "track": "knowledge",
-      "prompt_hash": "ae5c12b09471988a",
-      "prediction": "ب) طلا",
-      "meta": {
-        "served_model": "claude-sonnet-5-5",
-        "finish_reason": "end_turn",
-        "prompt_tokens": 180,
-        "completion_tokens": 8,
-        "cost_usd": 0.00022
-      }
-    },
-    {
-      "id": "peval-public-knowledge-017",
-      "track": "knowledge",
-      "prompt_hash": "ebf3f1da9e44f11b",
-      "prediction": "الف",
-      "meta": {
-        "served_model": "claude-sonnet-5-5",
-        "finish_reason": "end_turn",
-        "prompt_tokens": 209,
-        "completion_tokens": 107,
-        "cost_usd": 0.000744
-      }
-    },
-    {
-      "id": "peval-public-knowledge-023",
-      "track": "knowledge",
-      "prompt_hash": "db4e8badefb5e96e",
-      "prediction": "پ",
-      "meta": {
-        "served_model": "claude-sonnet-5-5",
-        "finish_reason": "end_turn",
-        "prompt_tokens": 180,
-        "completion_tokens": 90,
-        "cost_usd": 0.00063
-      }
-    },
-    {
-      "id": "peval-public-culture-029",
-      "track": "culture",
-      "prompt_hash": "cd7cb24763a17041",
-      "prediction": "الف) حافظیه",
-      "meta": {
-        "served_model": "claude-sonnet-5-5",
-        "finish_reason": "end_turn",
-        "prompt_tokens": 183,
-        "completion_tokens": 10,
-        "cost_usd": 0.000233
-      }
+      "timestamp": "2026-12-25T00:56:02+00:00",
+      "items": 7,
+      "cost_usd": 0.005616
     }
   ]
 }

@@ -1,16 +1,22 @@
 # Persian Eval — Frontier model benchmark report
 
-**Runs:** Claude 4.x and GPT-5 / 5.5 on 2026-05-14, Claude 5.5 on 2026-10-08.
+**Runs:** Claude 4.x and GPT-5 / 5.5 on 2026-05-14, Claude 5.5 on 2026-10-08,
+Claude Fable 5.2, Opus 5.6, Sonnet 5.6, and Haiku 5.5 on 2026-12-24 and 2026-12-25,
+at every thinking level.
 **Dataset:** v1.2 (December 2026): 149 `public_eval`, 145 `hard`, 150
-`practical`, and 100 `challenge` questions.
-**Scoring:** version 2. The saved answers of all 51 runs were scored again; no
-model was called.
+`practical`, and 100 `challenge` questions, plus the 120 questions of `kucheh`,
+a split that is written, not yet reviewed, and not part of v1.2.
+**Scoring:** version 2. The saved answers of the 51 earlier runs were scored
+again in December; no model was called for that.
 
 > **These questions are too easy for strong models.** With the wrong keys and
-> broken questions fixed, 7 of the 17 runs get every compared question of
-> `public_eval` and `hard` right, and every Opus 5.5 setting is at 0.98 or more
-> on the two newer splits. The benchmark still separates small models, and the
-> thinking levels of Sonnet 5.5. It cannot rank the models at the top.
+> broken questions fixed, 18 of the 38 runs get every compared question of
+> `public_eval` and `hard` right, and at `max` effort Fable 5.2, Opus 5.6, and
+> Sonnet 5.6 answer all 544 questions of the four older splits right. The everyday
+> split `kucheh` is near its ceiling too: at every thinking level these three score
+> 0.98 or more on it. The benchmark still separates small models, and
+> the thinking levels of Haiku 5.5 and Sonnet 5.5. It cannot rank the models at the
+> top.
 
 The tables are filled from `results/` by `scripts/build_tables.py`. The number
 after a column name is how many questions the column counts.
@@ -23,9 +29,11 @@ sent. Once that text changes, the answer stays in the result file
 (`outdated_samples`) but is not scored, and the question is left out for every
 run of its split, so that all rows are compared on the same questions.
 
-This currently leaves out 73 of the 544 questions: 25 in `public_eval`, 29 in
-`hard`, 6 in `practical`, and 13 in `challenge`. Some were reworded in v1.2, and
-the others after the May runs. Running the models on v1.2 brings them back.
+This currently leaves out 50 of the 544 questions: 21 in `public_eval` and 29 in
+`hard`. Their wording changed after the May runs or in v1.2, and the GPT-5 runs
+have no answer to the new wording. In December 2026 `persian-eval top-up` asked
+the 37 Claude runs the 489 questions they lacked, for $0.75; since then
+`practical` and `challenge` are compared on all of their questions.
 
 ## What changed in dataset v1.2
 
@@ -140,14 +148,14 @@ other two. This table is a record and is not regenerated.
 
 ## Known problems
 
-1. **The questions are too easy for strong models.** Every run answers 202 of
-   the 240 compared `public_eval` and `hard` questions correctly, so only 38 can
-   separate anything. Rerunning strong models on these splits will mostly give
-   more scores of 1.000. Harder questions, or smaller models, would tell more.
-2. **Some answers are missing.** The 73 questions left out above need new runs.
-   The word limits of `challenge_ambiguity` are now stated, so its scores after a
-   new run can be lower than the 1.000 of today, which covers only its
-   multiple-choice half.
+1. **The questions are too easy for strong models.** Every run answers 199 of
+   the 244 compared `public_eval` and `hard` questions correctly, so only 45 can
+   separate anything. The December runs confirmed that running strong models on
+   these splits mostly gives more scores of 1.000. Harder questions, or smaller
+   models, would tell more.
+2. **Some answers are missing.** The 50 questions left out above wait for new
+   answers from the GPT-5 runs, which need an OpenAI or OpenRouter key
+   (`persian-eval top-up` asks a saved run only the questions it lacks).
 3. **The two newer splits await a full native-speaker review.** Their items are
    marked `pending_review`.
 4. **Key ideas can be fooled** by an answer that uses the right words in the
@@ -157,45 +165,74 @@ other two. This table is a record and is not regenerated.
    Seven Claude 4.x replies on `hard` look cut off. It cost them no points, but
    the next runs should share one setting.
 
-## Phase 1 (October 2026): Claude Opus 5.5 and Sonnet 5.5
+## Claude 5.x on the four older splits
 
-Seven settings over all four splits (544 items each): Opus 5.5 at `low`,
-`medium`, and `high` effort, and Sonnet 5.5 without thinking and at the same
-three efforts. Every run went through Anthropic's own API as a Message Batch
-(`configs/anthropic_models.json`), `max_new_tokens` 4096 plus the effort
-headroom. `max` effort is left for phase 2.
+Twenty-eight settings over all four splits (544 items each). The 5.5 rows were
+run in October 2026 (phase 1) and the others in December: six on the 24th, and
+the other thinking levels of the same four models on the 25th. Every run went
+through Anthropic's own API as a Message Batch (`configs/anthropic_models.json`),
+`max_new_tokens` 4096 plus the effort headroom. Opus 5.5 and Sonnet 5.5 have not
+been run at `xhigh` or `max`.
 
-<!-- table:claude-5.5-tokens -->
-| Setting | practical (144) | challenge (87) | hard (116) | public_eval (124) | mean | cost (USD) | output tokens / item |
+<!-- table:claude-5-tokens -->
+| Setting | practical (150) | challenge (100) | hard (116) | public_eval (128) | mean | cost (USD) | output tokens / item |
 |---|:---:|:---:|:---:|:---:|:---:|---:|---:|
-| Opus 5.5 · low | **1.000** | **0.990** | **1.000** | **1.000** | **0.998** | 0.91 | 125 |
-| Opus 5.5 · medium | 0.993 | 0.980 | **1.000** | **1.000** | 0.993 | 1.10 | 161 |
-| Opus 5.5 · high | 0.987 | **0.990** | 0.992 | 0.991 | 0.990 | 1.17 | 174 |
-| Sonnet 5.5 · no thinking | 0.898 | 0.868 | 0.985 | 0.983 | 0.933 | 0.31 | 72 |
-| Sonnet 5.5 · low | 0.938 | 0.940 | **1.000** | 0.974 | 0.963 | 0.37 | 94 |
-| Sonnet 5.5 · medium | 0.909 | 0.950 | **1.000** | 0.983 | 0.961 | 0.38 | 99 |
-| Sonnet 5.5 · high | 0.991 | 0.980 | 0.991 | **1.000** | 0.991 | 0.59 | 173 |
+| Fable 5.2 · low | **1.000** | 0.970 | **1.000** | **1.000** | 0.992 | 1.17 | 65 |
+| Fable 5.2 · medium | 0.993 | 0.980 | **1.000** | 0.991 | 0.991 | 1.36 | 83 |
+| Fable 5.2 · high | **1.000** | 0.970 | **1.000** | **1.000** | 0.992 | 1.97 | 139 |
+| Fable 5.2 · xhigh | **1.000** | 0.990 | **1.000** | **1.000** | 0.998 | 2.59 | 196 |
+| Fable 5.2 · max | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** | 4.02 | 327 |
+| Opus 5.6 · low | 0.967 | 0.940 | 0.991 | 0.991 | 0.972 | 0.53 | 54 |
+| Opus 5.6 · medium | 0.973 | 0.990 | 0.991 | **1.000** | 0.989 | 0.55 | 59 |
+| Opus 5.6 · high | **1.000** | 0.950 | **1.000** | **1.000** | 0.988 | 0.60 | 68 |
+| Opus 5.6 · xhigh | **1.000** | 0.990 | **1.000** | 0.991 | 0.995 | 0.82 | 108 |
+| Opus 5.6 · max | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** | 1.62 | 255 |
+| Opus 5.5 · low | **1.000** | 0.990 | **1.000** | **1.000** | 0.998 | 0.89 | 122 |
+| Opus 5.5 · medium | 0.993 | 0.980 | **1.000** | **1.000** | 0.993 | 1.08 | 157 |
+| Opus 5.5 · high | 0.987 | 0.990 | 0.992 | 0.992 | 0.990 | 1.15 | 169 |
+| Sonnet 5.6 · low | 0.987 | **1.000** | 0.976 | **1.000** | 0.991 | 0.29 | 66 |
+| Sonnet 5.6 · medium | 0.987 | **1.000** | **1.000** | **1.000** | 0.997 | 0.33 | 80 |
+| Sonnet 5.6 · high | **1.000** | 0.990 | **1.000** | **1.000** | 0.998 | 0.46 | 127 |
+| Sonnet 5.6 · xhigh | 0.993 | **1.000** | **1.000** | **1.000** | 0.998 | 0.81 | 256 |
+| Sonnet 5.6 · max | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** | 1.76 | 606 |
+| Sonnet 5.5 · no thinking | 0.893 | 0.800 | 0.985 | 0.983 | 0.915 | 0.29 | 66 |
+| Sonnet 5.5 · low | 0.947 | 0.870 | **1.000** | 0.974 | 0.948 | 0.35 | 86 |
+| Sonnet 5.5 · medium | 0.913 | 0.870 | **1.000** | 0.983 | 0.941 | 0.36 | 91 |
+| Sonnet 5.5 · high | 0.987 | 0.980 | 0.991 | **1.000** | 0.989 | 0.57 | 169 |
+| Haiku 5.5 · no thinking | 0.773 | 0.720 | 0.907 | 0.959 | 0.840 | 0.01 | 55 |
+| Haiku 5.5 · low | 0.870 | 0.830 | 0.944 | 0.941 | 0.896 | 0.02 | 116 |
+| Haiku 5.5 · medium | 0.924 | 0.920 | 0.967 | 0.956 | 0.942 | 0.03 | 174 |
+| Haiku 5.5 · high | 0.943 | 0.970 | 0.985 | 0.982 | 0.970 | 0.04 | 271 |
+| Haiku 5.5 · xhigh | 0.960 | 0.980 | 0.992 | 0.991 | 0.981 | 0.06 | 396 |
+| Haiku 5.5 · max | 0.993 | 0.990 | **1.000** | **1.000** | 0.996 | 0.26 | 1874 |
 <!-- /table -->
 
-Costs are batch prices for all 544 items; output tokens include thinking. The
-intervals quoted below are paired: they compare two settings item by item over
-the four splits.
+Costs are batch prices for the 544 answers a row is scored on; output tokens
+include thinking.
+
+### October 2026: Opus 5.5 and Sonnet 5.5
+
+Seven settings: Opus 5.5 at `low`, `medium`, and `high` effort, and Sonnet 5.5
+without thinking and at the same three efforts. The intervals quoted below are
+paired: they compare two settings item by item over the four splits.
 
 **1. Run Opus 5.5 at `low` effort.** It is the cheapest setting and none of the
 others scores higher: `medium` is 0.4 pp behind (95% interval 0.0 to 1.1) and
 `high` 0.7 pp (0.2 to 1.5). They cost 20–30% more and gain nothing.
 
-**2. Sonnet 5.5 needs `high` effort.** `high` beats `medium` by 3.0 pp (1.4 to
-4.8) for about 55% more cost. It is then only 0.7 pp behind Opus 5.5 · low (0.0
-to 1.4) at two thirds of the price. Without thinking, Sonnet scores 0.933 for
-$0.31, the cheapest result by far.
+**2. Sonnet 5.5 needs `high` effort.** `high` beats `medium` by 4.8 pp (2.9 to
+6.9) for about 60% more cost. It is then 0.8 pp behind Opus 5.5 · low (0.2 to
+1.7) at two thirds of the price. Without thinking, Sonnet scores 0.915 for
+$0.29, the cheapest of the October rows.
 
-**3. Only word play and constrained writing separate the settings.**
+**3. Word play, constrained writing, and word limits separate the settings.**
 `challenge_wordplay` runs from 0.45 (Sonnet without thinking) to 1.00 (Opus),
-`practical_creative` from 0.64 to 1.00, and `practical_writing` from 0.74 to
-1.00. On every other track of the two newer splits, all seven settings score
-0.90 or more; `challenge_grounding`, `practical_extraction`, and
-`practical_pragmatics` are at 1.0 throughout.
+`practical_creative` from 0.64 to 1.00, `practical_writing` from 0.76 to 1.00,
+and `challenge_ambiguity` from 0.65 to 1.00: since v1.2 its questions on the
+senses of a word state a limit of 70 words, and the three lighter Sonnet
+settings list senses past it. On every other track of the two newer splits, all
+seven settings score 0.90 or more; `challenge_grounding`,
+`practical_extraction`, and `practical_pragmatics` are at 1.0 throughout.
 
 **4. Opus 5.5's safety classifier refuses mistyped Persian.** The
 wrong-keyboard-layout items in `practical_editing` (`003`–`005`, Persian typed
@@ -207,7 +244,7 @@ for a common Persian user habit.
 
 **5. The cost estimate was more than ten times too high.** The whole phase cost
 **$4.83** against an estimate of about $55. The models think far less than
-assumed on these short items (72–174 output tokens per item, answer
+assumed on these short items (66–169 output tokens per item, answer
 included, against 600–4,000 assumed thinking tokens), and Claude 5.5 reads
 about 1.4 Persian characters per token, not 1.0.
 
@@ -220,28 +257,347 @@ Opus 5.5 `high` also returned two MCQ answers with no text block (3 output
 tokens, `end_turn`); the backend now records the content block types of
 empty answers.
 
+### December 2026: Fable 5.2, Opus 5.6, Sonnet 5.6, and Haiku 5.5
+
+Six more settings: Fable 5.2 at `high` effort, Opus 5.6 and Sonnet 5.6 at
+`medium` and `high`, and Haiku 5.5 at `medium`. Each also answered the first 60
+`kucheh` questions that day (next section). Thirty Message Batches, $6.22 in all, with
+the token settings of October. No answer was empty, cut off, or refused.
+
+**1. The new models are at the ceiling of these splits.** Of its 544 answers,
+Sonnet 5.6 · high loses marks on 1, Sonnet 5.6 · medium on 2, Fable 5.2 on 3,
+Opus 5.6 · high on 5, and Opus 5.6 · medium on 6. Haiku 5.5 loses marks on 32.
+
+**2. What they lose is the word limit.** 15 of those 17 answers are right in
+content and longer than their question allows. Most are `challenge_premise`
+questions, where Fable 5.2 and Opus 5.6 correct the false premise and then
+explain past the 60 words. The other two are a date that is one day off (Opus
+5.6 · medium) and a wrong reading of text typed on the wrong keyboard layout
+(Sonnet 5.6 · medium). More effort does not change this: Opus 5.6 goes over a
+limit five times at `medium` and five times at `high`.
+
+**3. Opus 5.6 costs about half of Opus 5.5 here.** The price per token is the
+same, but it writes 59 to 68 output tokens per item, thinking included, against
+122 to 169. Sonnet 5.6 · high shares the highest mean of the table with Opus
+5.5 · low, at half its cost ($0.46 against $0.89).
+
+**4. Haiku 5.5 answers all 544 questions for three cents** and scores 0.942,
+level with Sonnet 5.5 at `low` and `medium` effort (0.948 and 0.941), which
+cost more than ten times as much.
+
+**5. None of the new models refused the mistyped Persian** that Opus 5.5
+declined in October.
+
+**6. The cost estimate was too high again, by more.** `run_matrix.py
+--estimate` gave $93 for these six rows on the four splits; they cost $3.94.
+
+### December 2026: every thinking level
+
+On 25 December the four December models were run at the levels they had not been
+run at: 15 more rows, so that each has all of `low`, `medium`, `high`, `xhigh`,
+and `max`, and Haiku 5.5, which can stop thinking, also a row without it. The
+table has one row per model; the question is whether the score rises along it.
+
+<!-- table:levels -->
+| Model | no thinking | low | medium | high | xhigh | max |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|
+| **Mean score, four older splits** | | | | | | |
+| Fable 5.2 | – | 0.992 | 0.991 | 0.992 | 0.998 | 1.000 |
+| Opus 5.6 | – | 0.972 | 0.989 | 0.988 | 0.995 | 1.000 |
+| Opus 5.5 | – | 0.998 | 0.993 | 0.990 | – | – |
+| Sonnet 5.6 | – | 0.991 | 0.997 | 0.998 | 0.998 | 1.000 |
+| Sonnet 5.5 | 0.915 | 0.948 | 0.941 | 0.989 | – | – |
+| Haiku 5.5 | 0.840 | 0.896 | 0.942 | 0.970 | 0.981 | 0.996 |
+| **Score, everyday questions (`kucheh`, 120)** | | | | | | |
+| Fable 5.2 | – | 0.977 | 0.992 | 0.991 | 0.991 | 0.990 |
+| Opus 5.6 | – | 0.997 | 0.993 | 0.995 | 0.995 | 0.993 |
+| Sonnet 5.6 | – | 0.996 | 0.994 | 0.995 | 0.989 | 0.990 |
+| Haiku 5.5 | 0.747 | 0.863 | 0.937 | 0.946 | 0.963 | 0.965 |
+| **Cost of 1,000 answers, older splits (USD, batch price)** | | | | | | |
+| Fable 5.2 | – | 2.15 | 2.50 | 3.61 | 4.76 | 7.39 |
+| Opus 5.6 | – | 0.97 | 1.01 | 1.10 | 1.50 | 2.97 |
+| Opus 5.5 | – | 1.64 | 1.99 | 2.11 | – | – |
+| Sonnet 5.6 | – | 0.54 | 0.61 | 0.84 | 1.49 | 3.24 |
+| Sonnet 5.5 | 0.54 | 0.64 | 0.66 | 1.05 | – | – |
+| Haiku 5.5 | 0.02 | 0.04 | 0.05 | 0.08 | 0.11 | 0.48 |
+<!-- /table -->
+
+The comparison was fixed before any score of these full runs was seen (the
+pilot's 12 questions per row had been): a level is compared only with the default level of the same model (`high` for Fable 5.2,
+`medium` for the others), question by question, with a 95% interval from
+resampling the questions within each track. The four older splits and `kucheh`
+are kept apart.
+
+| Older splits, against the model's default | low | medium | high | xhigh | max |
+|---|:---:|:---:|:---:|:---:|:---:|
+| Fable 5.2 | 0.0 (−1.0 to 1.0) | −0.1 (−1.3 to 1.0) | default | +0.5 (0.0 to 1.2) | +0.8 (0.0 to 1.5) |
+| Opus 5.6 | **−1.6 (−3.2 to −0.2)** | default | −0.1 (−1.2 to 1.0) | +0.7 (−0.4 to 1.8) | **+1.1 (0.3 to 2.1)** |
+| Sonnet 5.6 | −0.6 (−1.4 to 0.1) | default | +0.1 (−0.6 to 0.7) | +0.2 (−0.3 to 0.7) | +0.3 (0.0 to 0.8) |
+| Haiku 5.5 | **−4.6 (−7.0 to −2.1)** | default | **+2.8 (0.8 to 4.9)** | **+3.9 (2.1 to 5.9)** | **+5.4 (3.6 to 7.5)** |
+
+Percentage points; bold where the interval excludes zero. Haiku 5.5 without
+thinking is 10.2 pp below its default (7.2 to 13.2).
+
+**1. Haiku 5.5 gains at every step.** It loses marks on 83 of the 544 questions
+without thinking, then on 56, 32, 18, 10, and 3. Four of the five steps are
+measurable on their own; from `high` to `xhigh` the gain is 1.1 pp and the
+interval includes zero (−0.3 to 2.4). At `max` it is at 0.996, level
+with Sonnet 5.6 at its default, for less money ($0.26 against $0.33 for the 544
+answers), though it writes 1,874 tokens per answer to get there, against 80. The
+gain is largest where a reply has to be checked against a rule: word play (0.25
+without thinking, 0.75 at `low`, 0.95 from `high` on), constrained creative
+writing (0.52 to 1.00), and editing, which includes text typed on the wrong
+keyboard layout (0.64 to 1.00). Reading and extraction are at 0.98 or more at
+every level.
+
+**2. The three strong models gain little, because little is left.** Pooled over
+Fable 5.2, Opus 5.6, and Sonnet 5.6, `max` is 0.7 pp above the default (0.4 to
+1.2): eleven answers get better and none gets worse. `xhigh` is 0.4 pp above it,
+an interval that touches zero (0.0 to 0.9), and `low` is 0.7 pp below it (0.1 to
+1.4). At `max` each of the three answers all 544 questions right. No run had
+done that before, and it means that a harder test is needed to say anything
+more about these models. `max` costs 2.0 times the default for Fable 5.2, 2.9
+times for Opus 5.6, and 5.3 times for Sonnet 5.6.
+
+**3. What thinking buys the strong models is checking.** Their 15 rows lose marks
+on 46 answers, and 35 of those pass every check except a stated length, 28 of
+them by one to three words. A model that thinks can count its words before it
+answers. Opus 5.6 runs over a limit ten times at `low`, five times at `medium`
+and at `high`, twice at `xhigh`, and never at `max`.
+
+**4. One run per level is a noisy measurement.** The pilots had asked the same
+rows 6 or 12 of the `challenge` questions earlier the same day. Asked the same
+question twice, the same setting got a different score in 11 of 162 cases (7%).
+A difference of one to three questions between two levels therefore says
+nothing. The pooled numbers and the climb of Haiku 5.5 do.
+
+**5. `low` is enough for Opus 5.5 and not for Opus 5.6.** In October Opus 5.5 did
+best at `low` (0.998). Opus 5.6 writes half as much at that level (54 tokens per
+answer against 122) and loses 1.6 pp.
+
+**6. A small pilot is the way to estimate the cost.** Twelve questions per row
+($0.77) had put the 15 rows at $32.53 on all five splits. They cost $33.55. No
+answer was empty, cut off, or refused.
+
+**Keys corrected by these answers.** Every answer that lost marks was read, in
+all 21 December rows and among the answers that `persian-eval top-up` added to
+the older Claude runs. Fifteen keys had failed a right reply and now accept its
+wording:
+
+| Item | The key now also accepts |
+|---|---|
+| `challenge-ambiguity-001` «شیر» | the tap described as «وسیله‌ی باز و بسته کردن جریان آب» |
+| `challenge-ambiguity-005` «سیر» | «بی‌گرسنگی» and «بی‌نیاز از خوردن» for the sense "full" |
+| `challenge-ambiguity-009` «کشتی» | the ship described as «وسیله‌ی نقلیه‌ی آبی» |
+| `challenge-ambiguity-019` «مهر» | the stamp described by «امضا», «تأیید», «مُهرزنی», «نقش‌زنی», or «حک‌شده بر سند» |
+| `challenge-premise-017` | «تفاوتی در تلفظ ندارند», «تفاوت تلفظی ندارند», and «هر دو مانند /s/ تلفظ می‌شوند» |
+| `practical-writing-005` | «عذر می‌خواهم» and «معذرت» as an apology |
+| `practical-writing-019` | «شرایط مالی‌ام اجازه نمی‌دهد» and «از پسش برنمی‌آیم» as a refusal |
+| `practical-writing-023` | "after food" said as «قبلش غذا خورده باشی» |
+| `practical-numbers-024` | «۴ میلیون تومان» for 4,000,000 |
+| `practical-creative-001` | «دعای شبانه» as a sign that the text is about a mother, where it does not use the word |
+| `practical-extraction-020` | `null` for a departure date that the text only implies |
+| `hard-reading-009` | «دیرهنگام» |
+| `hard-reading-025` | the selection explanation («کنجکاو») and «همه عناوین» |
+| `hard-math-001` | «کاهش ۴ درصدی» |
+| `hard-math-007` | «دو و دوسوم» and «۲ و دو سوم» |
+
+The four `hard` items had been approved by the maintainer and are
+`pending_review` again. Two mistakes were the scorer's
+([`tests/test_scoring_v2.py`](../tests/test_scoring_v2.py)). A multiple-choice
+reply that gave the text of the right option, «پانزده», scored 0 because another
+option, «ده», is part of that word. And a right sentence with a label in front of
+it, «**جمله:** تو با من، من با تو», failed because «جمله» was counted as one of
+its words. None of these changes moves a score that was published before.
+
+One case was left as it is. A question that asks for a fixed number of lines
+fails a reply that adds a note under them, also where the question does not
+forbid a note. Eight saved answers fail for that alone, seven of them from the
+lighter settings of Sonnet 5.5 and Haiku 5.5. In three of the eight the note
+goes on to correct the first draft, and a rule that tells a note from a
+correction would have to guess.
+
+## Everyday questions (`kucheh`): provisional scores
+
+The 120 questions ask the way people type to an assistant and do not say how the
+reply will be checked. Each has a hidden checklist of four to eight yes-or-no
+checks. A check is met when most of the judges say so, and the score is the
+share of checks met, or 0 when a check marked `must` fails. The 21 December rows
+answered the questions, and Claude Fable 5.2, Opus 5.6, and Sonnet 5.6 judged the
+2,520 answers (`configs/judges_claude.json`). The first 60 questions were
+written on 24 December. The other 60 were written the day after, around the
+checks that had caught a model in the first 60.
+
+<!-- table:tracks-kucheh -->
+| Run | advice (20) | hesab (20) | message (20) | rewrite (20) | summary (20) | translate (20) | overall |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| claude-opus-5.6 · low | **1.000** | **1.000** | 0.985 | **1.000** | **1.000** | **1.000** | **0.997** |
+| claude-sonnet-5.6 · low | **1.000** | **1.000** | 0.992 | **1.000** | 0.993 | 0.993 | 0.996 |
+| claude-opus-5.6 · xhigh | **1.000** | **1.000** | 0.972 | **1.000** | **1.000** | **1.000** | 0.995 |
+| claude-opus-5.6 · high | **1.000** | **1.000** | 0.985 | **1.000** | **1.000** | 0.986 | 0.995 |
+| claude-sonnet-5.6 · high | 0.982 | **1.000** | **1.000** | **1.000** | 0.993 | 0.993 | 0.995 |
+| claude-sonnet-5.6 · medium | 0.990 | **1.000** | 0.982 | **1.000** | **1.000** | 0.993 | 0.994 |
+| claude-opus-5.6 · max | 0.992 | **1.000** | 0.992 | **1.000** | 0.992 | 0.985 | 0.993 |
+| claude-opus-5.6 · medium | 0.980 | **1.000** | 0.992 | **1.000** | **1.000** | 0.986 | 0.993 |
+| claude-fable-5.2 · medium | 0.992 | **1.000** | 0.992 | **1.000** | 0.983 | 0.983 | 0.992 |
+| claude-fable-5.2 · xhigh | **1.000** | **1.000** | 0.976 | **1.000** | 0.985 | 0.986 | 0.991 |
+| claude-fable-5.2 · high | **1.000** | **1.000** | 0.976 | **1.000** | 0.976 | 0.993 | 0.991 |
+| claude-fable-5.2 · max | 0.992 | **1.000** | 0.970 | **1.000** | 0.983 | 0.993 | 0.990 |
+| claude-sonnet-5.6 · max | 0.990 | **1.000** | 0.985 | 0.993 | 0.976 | 0.993 | 0.990 |
+| claude-sonnet-5.6 · xhigh | 0.982 | **1.000** | 0.976 | 0.993 | 0.993 | 0.993 | 0.989 |
+| claude-fable-5.2 · low | 0.970 | 0.990 | 0.976 | 0.950 | 0.983 | 0.993 | 0.977 |
+| claude-haiku-5.5 · max | 0.971 | 0.950 | 0.963 | 0.993 | 0.985 | 0.927 | 0.965 |
+| claude-haiku-5.5 · xhigh | 0.929 | 0.950 | 0.971 | 0.986 | 0.960 | 0.979 | 0.963 |
+| claude-haiku-5.5 · high | 0.979 | 0.850 | 0.977 | 0.919 | 0.971 | 0.979 | 0.946 |
+| claude-haiku-5.5 · medium | 0.911 | 0.950 | 0.962 | 0.900 | 0.936 | 0.965 | 0.937 |
+| claude-haiku-5.5 · low | 0.811 | 0.878 | 0.971 | 0.760 | 0.895 | 0.864 | 0.863 |
+| claude-haiku-5.5 · no thinking | 0.690 | 0.722 | 0.781 | 0.696 | 0.790 | 0.805 | 0.747 |
+<!-- /table -->
+
+**These scores are provisional.** The three judges are Claude models, and so are
+all the rows. Before models of different companies are ranked on this split, the
+same answers have to be judged by the three-company panel of
+`configs/judges.json`, which needs an OpenRouter key.
+
+**1. The split is near its ceiling for the strong rows.** Fable 5.2, Opus 5.6,
+and Sonnet 5.6 score 0.977 to 0.997 at every level. Their 15 rows together meet
+every check on 93 of the 120 questions, and all 21 rows on 41.
+
+**2. More thinking does not measurably help the strong models here.** The
+comparison is the one described above for the older splits.
+
+| `kucheh`, against the model's default | low | medium | high | xhigh | max |
+|---|:---:|:---:|:---:|:---:|:---:|
+| Fable 5.2 | −1.4 (−3.5 to 0.1) | +0.1 (−0.6 to 0.8) | default | 0.0 (−0.5 to 0.7) | −0.1 (−0.8 to 0.5) |
+| Opus 5.6 | +0.5 (−0.1 to 1.0) | default | +0.2 (−0.2 to 0.7) | +0.2 (−0.3 to 0.9) | 0.0 (−0.7 to 0.7) |
+| Sonnet 5.6 | +0.2 (−0.2 to 0.8) | default | 0.0 (−0.5 to 0.6) | −0.5 (−1.1 to 0.1) | −0.5 (−1.1 to 0.1) |
+| Haiku 5.5 | **−7.4 (−13.3 to −1.9)** | default | +0.9 (−3.6 to 5.2) | +2.5 (−1.0 to 6.5) | +2.8 (−1.0 to 6.7) |
+
+Percentage points; Haiku 5.5 without thinking is 19.0 pp below its default (12.4
+to 26.1). Pooled over the three strong models, `low` is −0.2 pp (−1.0 to 0.3)
+against the default, `xhigh` −0.1 pp (−0.4 to 0.3), and `max` −0.2 pp (−0.6 to
+0.2). Half of what they lose here is a sentence the person did not ask for, and
+thinking longer does not take it out: they fail such checks 7 times at `low` and
+11 times at `max`. Haiku 5.5 gains up to its default level; what it gains above
+that is too little to measure with 120 questions.
+
+**3. In the first count `max` came out lower, and two checks were wrong.** It put
+`max` 0.7 pp below the default for the strong models, not measurably (−2.0 to
+0.1). Reading the lost marks showed where it came from. A bank's message to a grandmother gives 25 Dey as the deadline, and
+25 Dey 1405 is a Friday. Four rows that think more noticed, told her to go by
+Wednesday the 23rd, and scored 0 on a vital check that wanted «25 Dey». A dinner
+plan that served tea at eight, when the guests come, and dinner at 8:30 is just
+as good as one that ends at eight, and scored 0 as well. Both checks were
+corrected and all rows judged on them again. A check written with one good
+answer in mind fails the reply that departs from it for a good reason, and the
+settings that think most write such replies most often.
+
+**4. Nine more checks are stricter than their question.** Eight of them fail the
+strong rows 22 times, 9 of them at `max` and 2 at `low`. One asks that a summary for a
+brother mention a pot that the person has to bring, not the brother; one fails
+«از حسابتان خارج شده‌اید» as a translation of "Your session has expired". The
+others are `summary-016` (ask), `summary-017` (if_yes), `advice-002` (no_info),
+`advice-004` (replace), `advice-008` (where), and `translate-012` (no_gender).
+The ninth, `hesab-002` (instalment), fails two Haiku 5.5 rows for rounding
+3,304,000 to «حدود ۳٫۳۰ میلیون». Without the nine, `max` is +0.1 pp (−0.2 to
+0.4) from the default for the strong models and +2.9 pp (−0.9 to 6.6) for Haiku
+5.5, so they change no conclusion. Rewording them right before the three-company panel
+judges the runs costs nothing extra, since that panel reads every answer anew.
+
+**5. Strong models lose marks for what they add.** Of the 86 checks that the 15
+strong rows fail between them, 44 say in some form "does not add what the person did
+not say". Fourteen of the 15 rows fail the one on a for-sale ad: they call the
+sofa «تمیز» when the seller only said «سالم», say that its frame and foam have no
+fault, or write that a photo of the stain is attached. Twelve of the 15 end a
+letter to an embassy with a sentence about enclosed documents that the person
+never mentioned.
+
+**6. Every strong row kept every stated limit** (an SMS of 70 characters, a bio of
+150, 25 characters on a cake, 12 on a button, 50 words in a box on a form), at
+`low` too. Haiku 5.5 broke two of the five without thinking and none with it.
+Judges read well and count badly, so for these questions the judges' text also
+carries the words and characters of every line of the reply, counted by program
+(`line_counts` in `persian_eval/rubric.py`).
+
+**7. The judges agree.** They split on 171 of the 14,826 check decisions
+(1.2%). A judge passed a check alone, against the other two, 13 times in
+10,590 decisions on answers of its own model and 61 times in 33,888 on answers of
+the others. That shows no judge favouring its own model.
+
+**8. Checks corrected by these answers.** As with the keys of the older splits,
+every answer that lost marks was read. Fifteen questions had a check that failed a
+right reply, or that the judges read in two ways:
+
+| Item | What was wrong | Now |
+|---|---|---|
+| `advice-013` (a morning that does not fit) | Two checks said the same thing from two sides | One asks whether the reply says the plan does not fit, the other whether it also claims that it does |
+| `summary-013` (a building cost) | A check asked how the share was worked out; the person had asked what to pay | Removed |
+| `summary-016` (two times for one game) | A `must` check asked three things at once | Asks only whether the reply says the time is open and gives both times |
+| `translate-002`, `translate-011`, `translate-020` | «adds no advice» did not say to what; the judges split on notes that a reply gave after the translation, marked as its own | «adds none to the translation», which is what the judges' instructions say |
+| `translate-019` (embassy appointments) | A check on changed dates repeated two others | Asks only about added appointments or remarks |
+| `translate-020` (baby formula) | The amounts and the word «level» were one `must` check | Two checks; only the amounts are `must` |
+| `advice-015` (a buyer asks for a code) | A check wanted advice on selling safely; the person had asked whether to give the code | Any safe next step counts |
+| `hesab-020` (tins of paint) | Two tins left 0.2 litres to spare, so advising a third was not wrong | The room was changed; all six rows answered the new question |
+| `rewrite-003` (a message that is too long) | A check asked for half the length; the person had asked for a shorter text | Clearly shorter, not by a few words only |
+| `summary-003` (a water cut) | A check asked for the hours of the cut; the person had the notice and asked what to do before leaving | Removed |
+| `hesab-004` (days to a cheque) | A check asked for the working; a short right answer failed it | Asks that the reply does not contradict itself |
+| `advice-002` (a phishing SMS) | A check asked for «do not enter your card details»; replies had said not to open the link at all | Saying that such pages steal the details is enough |
+| `rewrite-007` (a bank's SMS for a grandmother) | A vital check wanted the 25th, a Friday | An earlier day counts |
+| `advice-007` (dinner for eight) | A vital check wanted everything done when the guests arrive | Cooking has to be done by then; warming and serving may follow |
+
+Each corrected question was put before the judges again with its two worked
+answers, and the rows' answers to it were judged again.
+
+**9. Cost.** The 21 rows' answers to these questions cost $22.83, and judging an
+answer costs 2.5 cents; more than half of that is Fable 5.2 as a judge.
+
+Everyday questions of this kind do not rank the strong Claude models, at any
+thinking level. What the split can still show is how the models of other
+companies do against the level these rows set.
+
 ## All models on public_eval and hard
 
 <!-- table:all-models -->
-| Rank | Run | public_eval (124) | hard (116) | combined |
+| Rank | Run | public_eval (128) | hard (116) | combined |
 |:---:|---|:---:|:---:|:---:|
+| 1 | claude-fable-5.2 · high | **1.000** | **1.000** | **1.000** |
+| 1 | claude-fable-5.2 · low | **1.000** | **1.000** | **1.000** |
+| 1 | claude-fable-5.2 · max | **1.000** | **1.000** | **1.000** |
+| 1 | claude-fable-5.2 · xhigh | **1.000** | **1.000** | **1.000** |
+| 1 | claude-haiku-5.5 · max | **1.000** | **1.000** | **1.000** |
 | 1 | claude-opus-5.5 · low | **1.000** | **1.000** | **1.000** |
 | 1 | claude-opus-5.5 · medium | **1.000** | **1.000** | **1.000** |
+| 1 | claude-opus-5.6 · high | **1.000** | **1.000** | **1.000** |
+| 1 | claude-opus-5.6 · max | **1.000** | **1.000** | **1.000** |
+| 1 | claude-sonnet-5.6 · high | **1.000** | **1.000** | **1.000** |
+| 1 | claude-sonnet-5.6 · max | **1.000** | **1.000** | **1.000** |
+| 1 | claude-sonnet-5.6 · medium | **1.000** | **1.000** | **1.000** |
+| 1 | claude-sonnet-5.6 · xhigh | **1.000** | **1.000** | **1.000** |
 | 1 | gpt-5 | **1.000** | **1.000** | **1.000** |
 | 1 | gpt-5 + thinking (medium) | **1.000** | **1.000** | **1.000** |
 | 1 | gpt-5.5 | **1.000** | **1.000** | **1.000** |
 | 1 | gpt-5.5 + thinking (high) | **1.000** | **1.000** | **1.000** |
 | 1 | gpt-5.5 + thinking (medium) | **1.000** | **1.000** | **1.000** |
-| 8 | claude-sonnet-5.5 · high | **1.000** | 0.991 | 0.996 |
-| 8 | gpt-5-mini | **1.000** | 0.992 | 0.996 |
-| 10 | claude-opus-5.5 · high | 0.991 | 0.992 | 0.992 |
-| 11 | claude-sonnet-5.5 · medium | 0.983 | **1.000** | 0.991 |
-| 12 | claude-opus-4-7 | 0.991 | 0.982 | 0.987 |
-| 12 | claude-sonnet-5.5 · low | 0.974 | **1.000** | 0.987 |
-| 14 | claude-sonnet-5.5 · no thinking | 0.983 | 0.985 | 0.984 |
-| 15 | claude-sonnet-4-6 | 0.991 | 0.975 | 0.983 |
-| 16 | gpt-5-nano | 0.986 | 0.943 | 0.965 |
-| 17 | claude-haiku-4-5 | 0.940 | 0.885 | 0.912 |
+| 19 | claude-fable-5.2 · medium | 0.991 | **1.000** | 0.996 |
+| 19 | claude-opus-5.6 · medium | **1.000** | 0.991 | 0.996 |
+| 19 | claude-opus-5.6 · xhigh | 0.991 | **1.000** | 0.996 |
+| 19 | claude-sonnet-5.5 · high | **1.000** | 0.991 | 0.996 |
+| 19 | gpt-5-mini | **1.000** | 0.992 | 0.996 |
+| 24 | claude-haiku-5.5 · xhigh | 0.991 | 0.992 | 0.992 |
+| 24 | claude-opus-5.5 · high | 0.992 | 0.992 | 0.992 |
+| 26 | claude-opus-5.6 · low | 0.991 | 0.991 | 0.991 |
+| 26 | claude-sonnet-5.5 · medium | 0.983 | **1.000** | 0.991 |
+| 28 | claude-sonnet-5.6 · low | **1.000** | 0.976 | 0.988 |
+| 29 | claude-opus-4-7 | 0.991 | 0.982 | 0.987 |
+| 29 | claude-sonnet-5.5 · low | 0.974 | **1.000** | 0.987 |
+| 31 | claude-sonnet-5.5 · no thinking | 0.983 | 0.985 | 0.984 |
+| 32 | claude-haiku-5.5 · high | 0.982 | 0.985 | 0.983 |
+| 32 | claude-sonnet-4-6 | 0.991 | 0.975 | 0.983 |
+| 34 | gpt-5-nano | 0.986 | 0.943 | 0.965 |
+| 35 | claude-haiku-5.5 · medium | 0.956 | 0.967 | 0.962 |
+| 36 | claude-haiku-5.5 · low | 0.941 | 0.944 | 0.943 |
+| 37 | claude-haiku-5.5 · no thinking | 0.959 | 0.907 | 0.933 |
+| 38 | claude-haiku-4-5 | 0.941 | 0.885 | 0.913 |
 <!-- /table -->
 
 Scores are macro-averages over the five tracks of a split; `combined` is the
@@ -260,25 +616,46 @@ its answers changes nothing. It does not mean certainty: 116 right answers out o
 ### public_eval
 
 <!-- table:tracks-public_eval -->
-| Run | culture (27) | instruction (23) | knowledge (23) | reading (29) | short_qa (22) | overall |
+| Run | culture (28) | instruction (23) | knowledge (26) | reading (29) | short_qa (22) | overall |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|
+| claude-fable-5.2 · high | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** |
+| claude-fable-5.2 · low | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** |
+| claude-fable-5.2 · max | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** |
+| claude-fable-5.2 · xhigh | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** |
+| claude-haiku-5.5 · max | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** |
 | claude-opus-5.5 · low | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** |
 | claude-opus-5.5 · medium | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** |
+| claude-opus-5.6 · high | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** |
+| claude-opus-5.6 · max | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** |
+| claude-opus-5.6 · medium | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** |
 | claude-sonnet-5.5 · high | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** |
+| claude-sonnet-5.6 · high | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** |
+| claude-sonnet-5.6 · low | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** |
+| claude-sonnet-5.6 · max | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** |
+| claude-sonnet-5.6 · medium | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** |
+| claude-sonnet-5.6 · xhigh | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** |
 | gpt-5-mini | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** |
 | gpt-5 + thinking (medium) | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** |
 | gpt-5.5 + thinking (high) | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** |
 | gpt-5.5 + thinking (medium) | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** |
 | gpt-5.5 | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** |
 | gpt-5 | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** |
+| claude-opus-5.5 · high | **1.000** | **1.000** | 0.962 | **1.000** | **1.000** | 0.992 |
+| claude-fable-5.2 · medium | **1.000** | 0.957 | **1.000** | **1.000** | **1.000** | 0.991 |
 | claude-opus-4-7 | **1.000** | 0.957 | **1.000** | **1.000** | **1.000** | 0.991 |
-| claude-opus-5.5 · high | **1.000** | **1.000** | 0.957 | **1.000** | **1.000** | 0.991 |
+| claude-opus-5.6 · low | **1.000** | 0.957 | **1.000** | **1.000** | **1.000** | 0.991 |
+| claude-opus-5.6 · xhigh | **1.000** | 0.957 | **1.000** | **1.000** | **1.000** | 0.991 |
 | claude-sonnet-4-6 | **1.000** | 0.957 | **1.000** | **1.000** | **1.000** | 0.991 |
+| claude-haiku-5.5 · xhigh | **1.000** | **1.000** | **1.000** | **1.000** | 0.955 | 0.991 |
 | gpt-5-nano | **1.000** | **1.000** | **1.000** | 0.977 | 0.955 | 0.986 |
 | claude-sonnet-5.5 · medium | **1.000** | 0.913 | **1.000** | **1.000** | **1.000** | 0.983 |
 | claude-sonnet-5.5 · no thinking | **1.000** | 0.913 | **1.000** | **1.000** | **1.000** | 0.983 |
+| claude-haiku-5.5 · high | **1.000** | 0.957 | **1.000** | **1.000** | 0.955 | 0.982 |
 | claude-sonnet-5.5 · low | **1.000** | 0.870 | **1.000** | **1.000** | **1.000** | 0.974 |
-| claude-haiku-4-5 | 0.963 | 0.870 | 0.957 | **1.000** | 0.909 | 0.940 |
+| claude-haiku-5.5 · no thinking | 0.964 | 0.913 | 0.962 | **1.000** | 0.955 | 0.959 |
+| claude-haiku-5.5 · medium | **1.000** | 0.826 | **1.000** | **1.000** | 0.955 | 0.956 |
+| claude-haiku-5.5 · low | 0.964 | 0.826 | 0.962 | **1.000** | 0.955 | 0.941 |
+| claude-haiku-4-5 | 0.964 | 0.870 | 0.962 | **1.000** | 0.909 | 0.941 |
 <!-- /table -->
 
 ### hard
@@ -286,25 +663,46 @@ its answers changes nothing. It does not mean certainty: 116 right answers out o
 <!-- table:tracks-hard -->
 | Run | culture (26) | instruction (23) | math (26) | reading (21) | reasoning (20) | overall |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|
+| claude-fable-5.2 · high | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** |
+| claude-fable-5.2 · low | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** |
+| claude-fable-5.2 · max | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** |
+| claude-fable-5.2 · medium | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** |
+| claude-fable-5.2 · xhigh | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** |
+| claude-haiku-5.5 · max | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** |
 | claude-opus-4-7 + thinking (high) | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** |
 | claude-opus-5.5 · low | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** |
 | claude-opus-5.5 · medium | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** |
+| claude-opus-5.6 · high | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** |
+| claude-opus-5.6 · max | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** |
+| claude-opus-5.6 · xhigh | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** |
 | claude-sonnet-5.5 · low | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** |
 | claude-sonnet-5.5 · medium | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** |
+| claude-sonnet-5.6 · high | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** |
+| claude-sonnet-5.6 · max | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** |
+| claude-sonnet-5.6 · medium | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** |
+| claude-sonnet-5.6 · xhigh | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** |
 | gpt-5 + thinking (medium) | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** |
 | gpt-5.5 + thinking (high) | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** |
 | gpt-5.5 + thinking (medium) | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** |
 | gpt-5.5 | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** |
 | gpt-5 | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** |
+| claude-haiku-5.5 · xhigh | 0.962 | **1.000** | **1.000** | **1.000** | **1.000** | 0.992 |
 | claude-opus-5.5 · high | 0.962 | **1.000** | **1.000** | **1.000** | **1.000** | 0.992 |
 | gpt-5-mini | 0.962 | **1.000** | **1.000** | **1.000** | **1.000** | 0.992 |
+| claude-opus-5.6 · low | **1.000** | 0.957 | **1.000** | **1.000** | **1.000** | 0.991 |
+| claude-opus-5.6 · medium | **1.000** | 0.957 | **1.000** | **1.000** | **1.000** | 0.991 |
 | claude-sonnet-5.5 · high | **1.000** | 0.957 | **1.000** | **1.000** | **1.000** | 0.991 |
+| claude-haiku-5.5 · high | 0.962 | **1.000** | 0.962 | **1.000** | **1.000** | 0.985 |
 | claude-sonnet-5.5 · no thinking | **1.000** | **1.000** | 0.923 | **1.000** | **1.000** | 0.985 |
 | claude-opus-4-7 + thinking (medium) | **1.000** | 0.957 | 0.962 | **1.000** | **1.000** | 0.984 |
 | claude-opus-4-7 | **1.000** | **1.000** | 0.962 | **1.000** | 0.950 | 0.982 |
+| claude-sonnet-5.6 · low | **1.000** | 0.957 | 0.923 | **1.000** | **1.000** | 0.976 |
 | claude-opus-4-7 + thinking (low) | **1.000** | 0.913 | 0.962 | **1.000** | **1.000** | 0.975 |
 | claude-sonnet-4-6 | **1.000** | **1.000** | 0.923 | **1.000** | 0.950 | 0.975 |
+| claude-haiku-5.5 · medium | 0.962 | 0.913 | 0.962 | **1.000** | **1.000** | 0.967 |
+| claude-haiku-5.5 · low | 0.962 | 0.913 | 0.846 | **1.000** | **1.000** | 0.944 |
 | gpt-5-nano | 0.962 | **1.000** | **1.000** | 0.905 | 0.850 | 0.943 |
+| claude-haiku-5.5 · no thinking | 0.962 | 0.957 | 0.769 | **1.000** | 0.850 | 0.907 |
 | claude-haiku-4-5 | 0.962 | 0.739 | 0.923 | **1.000** | 0.800 | 0.885 |
 <!-- /table -->
 
@@ -313,29 +711,71 @@ its answers changes nothing. It does not mean certainty: 116 right answers out o
 ### practical
 
 <!-- table:tracks-practical -->
-| Run | creative (25) | editing (25) | extraction (25) | numbers (25) | pragmatics (25) | writing (19) | overall |
+| Run | creative (25) | editing (25) | extraction (25) | numbers (25) | pragmatics (25) | writing (25) | overall |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| claude-fable-5.2 · high | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** |
+| claude-fable-5.2 · low | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** |
+| claude-fable-5.2 · max | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** |
+| claude-fable-5.2 · xhigh | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** |
 | claude-opus-5.5 · low | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** |
+| claude-opus-5.6 · high | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** |
+| claude-opus-5.6 · max | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** |
+| claude-opus-5.6 · xhigh | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** |
+| claude-sonnet-5.6 · high | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** |
+| claude-sonnet-5.6 · max | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** |
+| claude-fable-5.2 · medium | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** | 0.960 | 0.993 |
+| claude-haiku-5.5 · max | **1.000** | **1.000** | **1.000** | **1.000** | 0.960 | **1.000** | 0.993 |
 | claude-opus-5.5 · medium | **1.000** | 0.960 | **1.000** | **1.000** | **1.000** | **1.000** | 0.993 |
-| claude-sonnet-5.5 · high | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** | 0.947 | 0.991 |
+| claude-sonnet-5.6 · xhigh | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** | 0.960 | 0.993 |
 | claude-opus-5.5 · high | **1.000** | 0.920 | **1.000** | **1.000** | **1.000** | **1.000** | 0.987 |
-| claude-sonnet-5.5 · low | 0.880 | **1.000** | **1.000** | 0.960 | **1.000** | 0.789 | 0.938 |
-| claude-sonnet-5.5 · medium | 0.760 | **1.000** | **1.000** | 0.960 | **1.000** | 0.737 | 0.909 |
-| claude-sonnet-5.5 · no thinking | 0.640 | **1.000** | **1.000** | 0.960 | **1.000** | 0.789 | 0.898 |
+| claude-sonnet-5.5 · high | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** | 0.920 | 0.987 |
+| claude-sonnet-5.6 · low | **1.000** | 0.920 | **1.000** | **1.000** | **1.000** | **1.000** | 0.987 |
+| claude-sonnet-5.6 · medium | **1.000** | 0.960 | **1.000** | **1.000** | **1.000** | 0.960 | 0.987 |
+| claude-opus-5.6 · medium | **1.000** | **1.000** | **1.000** | 0.960 | **1.000** | 0.880 | 0.973 |
+| claude-opus-5.6 · low | 0.920 | **1.000** | **1.000** | **1.000** | **1.000** | 0.880 | 0.967 |
+| claude-haiku-5.5 · xhigh | 0.880 | 0.960 | **1.000** | **1.000** | **1.000** | 0.920 | 0.960 |
+| claude-sonnet-5.5 · low | 0.880 | **1.000** | **1.000** | 0.960 | **1.000** | 0.840 | 0.947 |
+| claude-haiku-5.5 · high | 0.960 | 0.920 | 0.979 | 0.920 | 0.960 | 0.920 | 0.943 |
+| claude-haiku-5.5 · medium | 0.880 | 0.952 | 0.993 | 0.920 | 0.960 | 0.840 | 0.924 |
+| claude-sonnet-5.5 · medium | 0.760 | **1.000** | **1.000** | 0.960 | **1.000** | 0.760 | 0.913 |
+| claude-sonnet-5.5 · no thinking | 0.640 | **1.000** | **1.000** | 0.960 | **1.000** | 0.760 | 0.893 |
+| claude-haiku-5.5 · low | 0.560 | 0.960 | 0.979 | 0.960 | 0.960 | 0.800 | 0.870 |
+| claude-haiku-5.5 · no thinking | 0.520 | 0.640 | **1.000** | 0.800 | 0.960 | 0.720 | 0.773 |
 <!-- /table -->
 
 ### challenge
 
 <!-- table:tracks-challenge -->
-| Run | ambiguity (10) | grounding (20) | multihop (17) | premise (20) | wordplay (20) | overall |
+| Run | ambiguity (20) | grounding (20) | multihop (20) | premise (20) | wordplay (20) | overall |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|
-| claude-opus-5.5 · high | **1.000** | **1.000** | **1.000** | **0.950** | **1.000** | **0.990** |
-| claude-opus-5.5 · low | **1.000** | **1.000** | **1.000** | **0.950** | **1.000** | **0.990** |
+| claude-fable-5.2 · max | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** |
+| claude-opus-5.6 · max | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** |
+| claude-sonnet-5.6 · low | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** |
+| claude-sonnet-5.6 · max | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** |
+| claude-sonnet-5.6 · medium | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** |
+| claude-sonnet-5.6 · xhigh | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** |
+| claude-fable-5.2 · xhigh | **1.000** | **1.000** | **1.000** | 0.950 | **1.000** | 0.990 |
+| claude-haiku-5.5 · max | **1.000** | **1.000** | **1.000** | **1.000** | 0.950 | 0.990 |
+| claude-opus-5.5 · high | **1.000** | **1.000** | **1.000** | 0.950 | **1.000** | 0.990 |
+| claude-opus-5.5 · low | **1.000** | **1.000** | **1.000** | 0.950 | **1.000** | 0.990 |
+| claude-opus-5.6 · medium | 0.950 | **1.000** | **1.000** | **1.000** | **1.000** | 0.990 |
+| claude-opus-5.6 · xhigh | **1.000** | **1.000** | **1.000** | 0.950 | **1.000** | 0.990 |
+| claude-sonnet-5.6 · high | 0.950 | **1.000** | **1.000** | **1.000** | **1.000** | 0.990 |
+| claude-fable-5.2 · medium | 0.950 | **1.000** | **1.000** | **1.000** | 0.950 | 0.980 |
+| claude-haiku-5.5 · xhigh | **1.000** | **1.000** | **1.000** | 0.950 | 0.950 | 0.980 |
 | claude-opus-5.5 · medium | **1.000** | **1.000** | **1.000** | 0.900 | **1.000** | 0.980 |
-| claude-sonnet-5.5 · high | **1.000** | **1.000** | **1.000** | **0.950** | 0.950 | 0.980 |
-| claude-sonnet-5.5 · medium | **1.000** | **1.000** | **1.000** | 0.900 | 0.850 | 0.950 |
-| claude-sonnet-5.5 · low | **1.000** | **1.000** | **1.000** | 0.900 | 0.800 | 0.940 |
-| claude-sonnet-5.5 · no thinking | **1.000** | **1.000** | 0.941 | **0.950** | 0.450 | 0.868 |
+| claude-sonnet-5.5 · high | **1.000** | **1.000** | **1.000** | 0.950 | 0.950 | 0.980 |
+| claude-fable-5.2 · high | **1.000** | **1.000** | **1.000** | 0.850 | **1.000** | 0.970 |
+| claude-fable-5.2 · low | 0.950 | **1.000** | **1.000** | 0.900 | **1.000** | 0.970 |
+| claude-haiku-5.5 · high | **1.000** | **1.000** | **1.000** | 0.900 | 0.950 | 0.970 |
+| claude-opus-5.6 · high | 0.950 | **1.000** | **1.000** | 0.800 | **1.000** | 0.950 |
+| claude-opus-5.6 · low | 0.950 | **1.000** | **1.000** | 0.850 | 0.900 | 0.940 |
+| claude-haiku-5.5 · medium | 0.900 | 0.950 | **1.000** | 0.850 | 0.900 | 0.920 |
+| claude-sonnet-5.5 · low | 0.700 | **1.000** | 0.950 | 0.900 | 0.800 | 0.870 |
+| claude-sonnet-5.5 · medium | 0.650 | **1.000** | 0.950 | 0.900 | 0.850 | 0.870 |
+| claude-haiku-5.5 · low | 0.700 | 0.950 | 0.950 | 0.800 | 0.750 | 0.830 |
+| claude-sonnet-5.5 · no thinking | 0.650 | **1.000** | 0.950 | 0.950 | 0.450 | 0.800 |
+| claude-haiku-5.5 · no thinking | 0.750 | 0.950 | 0.900 | 0.750 | 0.250 | 0.720 |
 <!-- /table -->
 
 Regenerate the charts with `python3 scripts/build_charts.py` (requires
@@ -344,22 +784,28 @@ Regenerate the charts with `python3 scripts/build_charts.py` (requires
 ## Key findings
 
 ### 1. The older splits cannot rank strong models
-Seven runs from three models are at exactly 1.000 on 240 questions, and 13 of
-the 17 rows are statistically level. The gaps published before December 2026
+Eighteen of the 38 runs, from seven models, are at exactly 1.000 on 244
+questions, and 30 of the rows are statistically level. The gaps published before December 2026
 came from the scorer and from broken questions: of the 263 answers on which
-these seven runs had lost points, 184 were reading answers marked down for their
-wording and 73 belong to questions that have been reworded since.
+the seven runs that were at 1.000 before the December runs had lost points, 184
+were reading answers marked down for their wording and 73 belong to questions
+that have been reworded since.
 
 ### 2. The small models do fall behind
-gpt-5-nano is 3.5 pp behind the first rows (95% interval 1.3 to 6.1) and
-claude-haiku-4-5 is 8.8 pp behind (5.6 to 12.5). Haiku loses most on
+gpt-5-nano is 3.5 pp behind the first rows (95% interval 1.4 to 6.0),
+claude-haiku-5.5 at its default level is 3.8 pp behind (1.7 to 6.4), and
+claude-haiku-4-5 is 8.7 pp behind (5.2 to 12.3). Haiku 4.5 loses most on
 `hard_instruction` (0.739) and `hard_reasoning` (0.800), nano on
 `hard_reasoning` (0.850) and `hard_reading` (0.905).
 
-### 3. More thinking makes no measurable difference here, except for Sonnet 5.5
-On `hard`, Opus 4.7 scores 0.982 without thinking and 0.975, 0.984, and 1.000 at
-low, medium, and high effort. gpt-5 and gpt-5.5 are at 1.000 with and without it.
-Sonnet 5.5 is the exception (see phase 1).
+### 3. More thinking helps the small model a lot and the strong ones a little
+Haiku 5.5 climbs from 0.840 without thinking to 0.996 at `max` over the four
+older splits, and Sonnet 5.5 from 0.915 to 0.989 at `high`. For Fable 5.2, Opus
+5.6, and Sonnet 5.6 the whole way from `low` to `max` is worth 1.5 pp (0.9 to
+2.1), and `max` takes all three to 1.000. On the everyday questions of `kucheh`
+it is worth nothing that can be measured. On `hard`, Opus 4.7 scores 0.982
+without thinking and 0.975, 0.984, and 1.000 at low, medium, and high effort.
+gpt-5 and gpt-5.5 are at 1.000 with and without it.
 
 ### 4. gpt-5-mini is the value pick among the GPT models
 At 0.996 combined it is 0.4 pp behind gpt-5, within noise, at a fraction of the
@@ -450,10 +896,14 @@ Gemini, Grok, DeepSeek — through OpenRouter with per-call cost tracking
 (estimated at about $102 for all four splits). A Claude-only matrix runs on
 Anthropic's own API as Message Batches: Opus 5.5 at low, medium, and high
 effort and Sonnet 5.5 without thinking and at the same three levels; its
-results are in "Phase 1" above (actual cost $4.83). Max effort for both
-follows in phase 2. See [`ROADMAP_FA.md`](ROADMAP_FA.md),
-`configs/openrouter_models.json`, and `configs/anthropic_models.json`. The
-OpenRouter matrix has not been run yet.
+results are in the Claude 5.x section above (actual cost $4.83). `xhigh` and
+`max` effort for both have not been run. In December 2026 Fable 5.2, Opus 5.6,
+Sonnet 5.6, and Haiku 5.5 were added to that matrix and run at every thinking
+level, and the OpenRouter matrix was brought up to the models of that month
+(GPT-6.x, Gemini, Grok, DeepSeek, Qwen).
+See [`ROADMAP_FA.md`](ROADMAP_FA.md), `configs/openrouter_models.json`, and
+`configs/anthropic_models.json`. The OpenRouter matrix has not been run yet, and
+the three-company panel for `kucheh` waits for the same key.
 
 ### Limitations
 - 20 to 30 items per track keep the bootstrap CI of one track at roughly ±5 to

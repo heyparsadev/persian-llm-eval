@@ -9,23 +9,23 @@
       "n": 28
     },
     "hard_instruction": {
-      "score": 0.9642857142857143,
-      "n": 28
+      "score": 0.9666666666666667,
+      "n": 30
     },
     "hard_math": {
       "score": 1.0,
-      "n": 28
+      "n": 29
     },
     "hard_reading": {
       "score": 1.0,
-      "n": 25
+      "n": 29
     },
     "hard_reasoning": {
       "score": 1.0,
-      "n": 26
+      "n": 29
     }
   },
-  "overall_score": 0.9928571428571429,
+  "overall_score": 0.9933333333333334,
   "run_config": {
     "data": [
       "data/persian_eval_v1.hard.jsonl"
@@ -44,9 +44,9 @@
   "timestamp": "2026-10-08T15:02:26+00:00",
   "usage": {
     "calls": 145,
-    "prompt_tokens": 33912,
-    "completion_tokens": 11303,
-    "cost_usd": 0.090427,
+    "prompt_tokens": 34086,
+    "completion_tokens": 9875,
+    "cost_usd": 0.083461,
     "empty_predictions": 0,
     "truncated": 0,
     "item_errors": 0,
@@ -94,6 +94,25 @@
       }
     },
     {
+      "id": "peval-hard-reasoning-003",
+      "track": "hard_reasoning",
+      "prompt_hash": "aebd7186da730e27",
+      "prediction": "من منطق را بررسی می‌کنم:\n\n1. دسترسی به داده خام ⟹ آموزش امنیت دیده.\n2. مریم آموزش ندیده است.\n3. دسترسی به داده خام ⟹ پروژه محرمانه دارد.\n\nاز (1) و (2) با قاعده عکس نقیض: مریم به داده خام دسترسی ندارد. پس «الف» حتماً درست است.\n\n«ب»: نداشتن دسترسی به داده خام، نداشتن پروژه محرمانه را نتیجه نمی‌دهد (مریم می‌تواند پروژه محرمانه داشته باشد اما دسترسی نداشته باشد). «پ» هم نتیجه نمی‌شود.\n\n**الف**",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 0,
+        "answer_index": 0,
+        "scored_candidate": "**الف**"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 284,
+        "completion_tokens": 263,
+        "cost_usd": 0.001599
+      }
+    },
+    {
       "id": "peval-hard-reasoning-004",
       "track": "hard_reasoning",
       "prompt_hash": "096f0117ed0a075b",
@@ -125,7 +144,8 @@
           "کاهش ۴ درصد",
           "کاهش 4 درصد",
           "-4 درصد",
-          "منفی 4 درصد"
+          "منفی 4 درصد",
+          "کاهش ۴ درصدی"
         ],
         "normalized_prediction": "4 درصد کاهش",
         "scored_candidate": "۴ درصد کاهش",
@@ -284,6 +304,30 @@
       }
     },
     {
+      "id": "peval-hard-instruction-001",
+      "track": "hard_instruction",
+      "prompt_hash": "b75af6ecbfa71d5c",
+      "prediction": "نتیجه: مطالعه گروهی با تبادل نظر و دریافت بازخورد فوری، اشتباهات را زودتر آشکار می‌کند، انگیزه را بالا می‌برد و با ایجاد تعهد متقابل، تمرکز اعضا را حفظ می‌کند. همچنین توضیح دادن مطالب به دیگران یادگیری را عمیق‌تر می‌کند.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "forbidden": true,
+          "min_words": true,
+          "max_words": true,
+          "required_prefix": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 182,
+        "completion_tokens": 150,
+        "cost_usd": 0.000932
+      }
+    },
+    {
       "id": "peval-hard-instruction-002",
       "track": "hard_instruction",
       "prompt_hash": "586c398df424481f",
@@ -304,6 +348,29 @@
         "prompt_tokens": 156,
         "completion_tokens": 94,
         "cost_usd": 0.000626
+      }
+    },
+    {
+      "id": "peval-hard-instruction-003",
+      "track": "hard_instruction",
+      "prompt_hash": "60507969623bb87d",
+      "prediction": "رمز عبور قوی باید طولانی، منحصربه‌فرد و ترکیبی از حروف، نشانه‌ها و عبارت‌های غیرقابل حدس باشد. از استفاده مجدد آن در حساب‌های مختلف پرهیز کنید. برای امنیت بیشتر، احراز هویت دومرحله‌ای را فعال کنید تا حتی با لو رفتن رمز، نفوذ سخت‌تر شود.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "forbidden": true,
+          "min_words": true,
+          "max_words": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 153,
+        "completion_tokens": 165,
+        "cost_usd": 0.000978
       }
     },
     {
@@ -403,6 +470,25 @@
         "prompt_tokens": 230,
         "completion_tokens": 4,
         "cost_usd": 0.00025
+      }
+    },
+    {
+      "id": "peval-hard-reasoning-005",
+      "track": "hard_reasoning",
+      "prompt_hash": "abde68d9d419c14e",
+      "prediction": "الف",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 0,
+        "answer_index": 0,
+        "scored_candidate": "الف"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 279,
+        "completion_tokens": 4,
+        "cost_usd": 0.000299
       }
     },
     {
@@ -729,6 +815,25 @@
       }
     },
     {
+      "id": "peval-hard-reasoning-024",
+      "track": "hard_reasoning",
+      "prompt_hash": "e4df4303533ca997",
+      "prediction": "ت",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 3,
+        "answer_index": 3,
+        "scored_candidate": "ت"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 240,
+        "completion_tokens": 4,
+        "cost_usd": 0.00026
+      }
+    },
+    {
       "id": "peval-hard-reasoning-025",
       "track": "hard_reasoning",
       "prompt_hash": "e495aa1565b34114",
@@ -914,7 +1019,10 @@
           "۲.۶۷",
           "2.67",
           "۲ و ۲/۳ ساعت",
-          "2 و ۲/۳"
+          "2 و ۲/۳",
+          "دو و دوسوم",
+          "۲ و دو سوم",
+          "۲ و دوسوم"
         ],
         "normalized_prediction": "8/3 ساعت حدود 2.67 ساعت یا 2 ساعت و 40 دقیقه",
         "scored_candidate": "۸/۳ ساعت (حدود ۲٫۶۷ ساعت یا ۲ ساعت و ۴۰ دقیقه)",
@@ -1158,6 +1266,30 @@
         "prompt_tokens": 203,
         "completion_tokens": 20,
         "cost_usd": 0.000303
+      }
+    },
+    {
+      "id": "peval-hard-math-017",
+      "track": "hard_math",
+      "prompt_hash": "3b19fbea2d641329",
+      "prediction": "۶۵ سال",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "۶۵",
+          "65",
+          "شصت و پنج"
+        ],
+        "normalized_prediction": "65 سال",
+        "scored_candidate": "۶۵ سال",
+        "match_kind": "subsequence"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 214,
+        "completion_tokens": 9,
+        "cost_usd": 0.000259
       }
     },
     {
@@ -1575,6 +1707,25 @@
       }
     },
     {
+      "id": "peval-hard-reading-011",
+      "track": "hard_reading",
+      "prompt_hash": "d7e7b7a554d470ec",
+      "prediction": "جلسه به‌دلیل نبود حد نصاب (حضور فقط یک‌سوم اعضا، نه بیش از نیمی) رسمیت نداشته، پس تصمیم آن به رد پروژه از نظر آیین‌نامه فاقد اعتبار است.",
+      "score": 1.0,
+      "details": {
+        "ideas": [
+          true
+        ]
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 305,
+        "completion_tokens": 101,
+        "cost_usd": 0.00081
+      }
+    },
+    {
       "id": "peval-hard-reading-012",
       "track": "hard_reading",
       "prompt_hash": "30bdd020113e4820",
@@ -1611,6 +1762,25 @@
         "prompt_tokens": 277,
         "completion_tokens": 120,
         "cost_usd": 0.000877
+      }
+    },
+    {
+      "id": "peval-hard-reading-014",
+      "track": "hard_reading",
+      "prompt_hash": "a4bc9d9496b324f7",
+      "prediction": "خطای علت‌گذاری نادرست (فرض رابطه علّی بی‌پایه بین دو مسیر مستقل)",
+      "score": 1.0,
+      "details": {
+        "ideas": [
+          true
+        ]
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 363,
+        "completion_tokens": 48,
+        "cost_usd": 0.000603
       }
     },
     {
@@ -1808,6 +1978,25 @@
       }
     },
     {
+      "id": "peval-hard-reading-025",
+      "track": "hard_reading",
+      "prompt_hash": "8b16a61db10804d8",
+      "prediction": "احتمالاً رابطه علّی نبود: عنوان سوالی علت ماندن بیشتر کاربران نبود، بلکه مقالاتی که به‌طور طبیعی جذاب‌تر یا مناسب عنوان سوالی بودند هم عنوان سوالی گرفتند و هم کاربران را نگه داشتند (عامل مخدوش‌کننده)، پس تغییر دادن همه عنوان‌ها اثری نداشت.",
+      "score": 1.0,
+      "details": {
+        "ideas": [
+          true
+        ]
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 342,
+        "completion_tokens": 165,
+        "cost_usd": 0.001167
+      }
+    },
+    {
       "id": "peval-hard-reading-026",
       "track": "hard_reading",
       "prompt_hash": "a830cd773d146d90",
@@ -1843,6 +2032,25 @@
         "prompt_tokens": 257,
         "completion_tokens": 53,
         "cost_usd": 0.000522
+      }
+    },
+    {
+      "id": "peval-hard-reading-029",
+      "track": "hard_reading",
+      "prompt_hash": "bdd6454a9ee1ed15",
+      "prediction": "چون درآمد فقط حاصل قیمت × تعداد است و افزایش آن ممکن است صرفاً از گران‌شدن ناشی شده باشد، در حالی که نصف‌شدن فروش نشانهٔ کاهش تقاضا و سهم بازار است و عملکرد واقعی را نمی‌توان فقط با درآمد سنجید.",
+      "score": 1.0,
+      "details": {
+        "ideas": [
+          true
+        ]
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 279,
+        "completion_tokens": 131,
+        "cost_usd": 0.000934
       }
     },
     {
@@ -2948,138 +3156,13 @@
     }
   ],
   "scoring_version": 2,
-  "rescored_at": "2026-12-24T11:10:46+00:00",
+  "rescored_at": "2026-12-25T13:46:35+00:00",
   "dataset_version": "1.2",
-  "outdated_samples": [
+  "top_ups": [
     {
-      "id": "peval-hard-reasoning-003",
-      "track": "hard_reasoning",
-      "prompt_hash": "57cd27c21afff137",
-      "prediction": "بررسی منطقی:\n\n- قاعده ۱: داده خام ← آموزش امنیت\n- مریم آموزش ندیده است، پس به داده خام دسترسی ندارد (با عکس نقیض).\n- قاعده ۲: داده خام ← پروژه محرمانه\n\nاز «دسترسی ندارد» نمی‌توان نتیجه گرفت که پروژه محرمانه ندارد، چون ممکن است پروژه محرمانه داشته باشد ولی دسترسی نداشته باشد. پس «ب» الزاماً درست نیست. «پ» هم نتیجه نمی‌شود.\n\n**الف**",
-      "meta": {
-        "served_model": "claude-sonnet-5-5",
-        "finish_reason": "end_turn",
-        "prompt_tokens": 286,
-        "completion_tokens": 224,
-        "cost_usd": 0.001406
-      }
-    },
-    {
-      "id": "peval-hard-instruction-001",
-      "track": "hard_instruction",
-      "prompt_hash": "48a7b8ebef236fb3",
-      "prediction": "نتیجه: مطالعه گروهی با ایجاد تعامل و تبادل دانش، یادگیری را عمیق‌تر و ماندگارتر می‌کند. وقتی مطلبی را برای هم‌گروهی‌ها توضیح می‌دهید، درک شما از آن بهتر می‌شود و کاستی‌های فهمتان آشکار می‌گردد. همچنین دریافت بازخورد سریع از دیگران به اصلاح اشتباهات کمک می‌کند. تعهد به جلسه و برنامه‌ی مشترک نیز می‌تواند تمرکز و انگیزه را حفظ کند و از اهمالکاری بکاهد. البته برای بهره‌وری بیشتر، گروه باید کوچک باشد و هدف و زمان هر جلسه از پیش مشخص شود.",
-      "meta": {
-        "served_model": "claude-sonnet-5-5",
-        "finish_reason": "end_turn",
-        "prompt_tokens": 159,
-        "completion_tokens": 299,
-        "cost_usd": 0.001654
-      }
-    },
-    {
-      "id": "peval-hard-instruction-003",
-      "track": "hard_instruction",
-      "prompt_hash": "848da38d9205208b",
-      "prediction": "رمز عبور نخستین سد دفاعی حساب‌های کاربری است و قدرت آن مستقیماً به امنیت اطلاعات شما بستگی دارد. یک رمز عبور مطمئن باید طولانی، پیچیده و غیرقابل حدس باشد؛ ترکیبی از حروف بزرگ و کوچک، ارقام و نمادها، و بهتر است به‌جای یک کلمه، از یک عبارت طولانی و بی‌ارتباط با اطلاعات شخصی استفاده کنید.\n\nچند اصل مهم:\n\n- **یکتا بودن:** هر حساب باید رمز عبور مخصوص خودش را داشته باشد تا نشت اطلاعات یک سرویس، بقیه حساب‌ها را به خطر نیندازد.\n- **پرهیز از اطلاعات شخصی:** نام، تاریخ تولد و شماره تلفن به‌راحتی حدس زده می‌شوند.\n- **مدیر رمز عبور:** با این ابزار می‌توانید رمزهای پیچیده را امن ذخیره و تولید کنید، بدون آن‌که مجبور باشید همه را به خاطر بسپارید.\n- **احراز هویت چندمرحله‌ای:** حتی اگر رمز عبور لو برود، مرحله دوم، مثل کد پیامکی یا برنامه تأییدکننده، مانع ورود مهاجم می‌شود.\n- **هشدار فیشینگ:** هرگز رمز عبور را از طریق پیوندهای مشکوک یا پیام‌های ناشناس وارد نکنید.\n- **تغییر به‌موقع:** اگر به نشت اطلاعات مشکوک شدید، فوراً رمز را عوض کنید.\n\nدر مجموع، ترکیب رمز عبور قوی و احراز هویت چندمرحله‌ای، مؤثرترین روش برای محافظت از حساب‌های شماست.",
-      "meta": {
-        "served_model": "claude-sonnet-5-5",
-        "finish_reason": "end_turn",
-        "prompt_tokens": 130,
-        "completion_tokens": 691,
-        "cost_usd": 0.003585
-      }
-    },
-    {
-      "id": "peval-hard-reasoning-005",
-      "track": "hard_reasoning",
-      "prompt_hash": "6196a0a2246d2814",
-      "prediction": "نکته: «هر کارمندی که به سرور دسترسی دارد...» و «علی به سرور دسترسی دارد» — علی کارمند بودنش مشخص نیست. پس نتیجه قطعی نیست مگر اینکه فرض کنیم علی کارمند است. گزینه درست طبق دقت منطقی: پ.\n\n**پ**",
-      "meta": {
-        "served_model": "claude-sonnet-5-5",
-        "finish_reason": "end_turn",
-        "prompt_tokens": 270,
-        "completion_tokens": 126,
-        "cost_usd": 0.0009
-      }
-    },
-    {
-      "id": "peval-hard-reasoning-024",
-      "track": "hard_reasoning",
-      "prompt_hash": "4d3ff560d127fb02",
-      "prediction": "خطای منطقی ظریفی اینجا هست: «هر مدیر فروش باید گزارش بدهد» یعنی الزام، نه اینکه واقعاً می‌دهد. اگر «باید» را به معنای «حتماً می‌دهد» بگیریم، نتیجه قطعی (modus tollens) این است که تقی مدیر فروش نیست. اما «باید» ممکن است تخلف شود و تقی مدیر فروش باشد که گزارش نداده است. بنابراین نتیجه قطعی نمی‌توان گرفت.\n\nسؤال می‌گوید «چه نتیجه قطعی می‌گیریم؟» و گزینه‌ها معمولاً برای تست modus tollens طراحی می‌شوند. اما واژه «باید» عمداً به‌کار رفته، پس پاسخ منطقاً دقیق «الف» است.\n\n**الف**",
-      "meta": {
-        "served_model": "claude-sonnet-5-5",
-        "finish_reason": "end_turn",
-        "prompt_tokens": 238,
-        "completion_tokens": 314,
-        "cost_usd": 0.001808
-      }
-    },
-    {
-      "id": "peval-hard-math-017",
-      "track": "hard_math",
-      "prompt_hash": "44b402af42fc2048",
-      "prediction": "ages: 2:3:5 sum 10 parts → 12 each → 24, 36, 60. The middle person's age increases by 2 each year — the question asks the oldest's age after 5 years. The oldest ages normally: 60+5 = 65. The \"middle age increases 2 per year\" is a distractor, though it could be interpreted as the middle one's age growing by 2 yearly (36+10=46, not exceeding 60). So the oldest is 65.\n\n۶۵",
-      "meta": {
-        "served_model": "claude-sonnet-5-5",
-        "finish_reason": "end_turn",
-        "prompt_tokens": 238,
-        "completion_tokens": 155,
-        "cost_usd": 0.001013
-      }
-    },
-    {
-      "id": "peval-hard-reading-011",
-      "track": "hard_reading",
-      "prompt_hash": "9fcf6624c3712f2a",
-      "prediction": "یا ۲۰٪ باید بر پایهٔ کل اعضا سنجیده شده باشد و اگر فقط نیمی حاضر بودند، آن ۲۰٪ در واقع ۴۰٪ حاضران است که باز هم کمتر از نصاب ۵۰٪+۱ برای تصویب است؛ اما ایراد اصلی این است که رد پروژه نباید با «کمبود رأی موافق» توجیه شود، مگر آیین‌نامه صراحتاً تصویب را مشروط به اکثریت مطلق کل اعضا کرده باشد، و در عین حال اگر نصاب حضور (معمولاً اکثریت اعضا) رعایت نشده بود، جلسه رسمیت نداشت و تصمیم آن بی‌اعتبار است.",
-      "meta": {
-        "served_model": "claude-sonnet-5-5",
-        "finish_reason": "end_turn",
-        "prompt_tokens": 317,
-        "completion_tokens": 284,
-        "cost_usd": 0.001737
-      }
-    },
-    {
-      "id": "peval-hard-reading-014",
-      "track": "hard_reading",
-      "prompt_hash": "cd65cf1b9f1a3f65",
-      "prediction": "فرض نادرست رابطه علّی (وابستگی ناموجود) میان مسیر شمال و مسیر مرکز؛ یعنی علت‌انگاری کاذب بدون شواهد.",
-      "meta": {
-        "served_model": "claude-sonnet-5-5",
-        "finish_reason": "end_turn",
-        "prompt_tokens": 356,
-        "completion_tokens": 73,
-        "cost_usd": 0.000721
-      }
-    },
-    {
-      "id": "peval-hard-reading-025",
-      "track": "hard_reading",
-      "prompt_hash": "cc3774bd2a2303bd",
-      "prediction": "بله، افزودن عبارتی مانند «فرض کنید عوامل خارجی تغییری نکرده‌اند» (شرط «سایر عوامل ثابت») مفید است، چون توضیح‌های جایگزین را حذف می‌کند و رابطه علّی را شفاف‌تر می‌کند؛ فقط باید آن را دقیق و مشخص بنویسید، مثلاً «با فرض ثابت بودن قیمت، فصل و شرایط بازار».",
-      "meta": {
-        "served_model": "claude-sonnet-5-5",
-        "finish_reason": "end_turn",
-        "prompt_tokens": 194,
-        "completion_tokens": 172,
-        "cost_usd": 0.001054
-      }
-    },
-    {
-      "id": "peval-hard-reading-029",
-      "track": "hard_reading",
-      "prompt_hash": "a505b145b46873dc",
-      "prediction": "چون فقط به درآمد نگاه کرده و درآمد با دو برابر شدن قیمت و نصف شدن فروش ظاهراً ثابت یا بیشتر مانده، ولی افت شدید تعداد فروش نشانه کاهش مشتری و سهم بازار است و هزینه‌ها و سود واقعی هم بررسی نشده است.",
-      "meta": {
-        "served_model": "claude-sonnet-5-5",
-        "finish_reason": "end_turn",
-        "prompt_tokens": 279,
-        "completion_tokens": 130,
-        "cost_usd": 0.000929
-      }
+      "timestamp": "2026-12-25T00:58:22+00:00",
+      "items": 10,
+      "cost_usd": 0.007841
     }
   ]
 }

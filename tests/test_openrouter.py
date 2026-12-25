@@ -1,3 +1,4 @@
+import dataclasses
 import json
 import os
 import sys
@@ -18,7 +19,7 @@ from persian_eval.backends import (
     openrouter_call_meta,
 )
 from persian_eval.cli import main as cli_main
-from persian_eval.dataset import DatasetRecord
+from persian_eval.dataset import DatasetRecord, load_records
 from persian_eval.results import load_result
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -77,6 +78,17 @@ class OpenRouterPayloadTests(unittest.TestCase):
         self.assertNotIn("reasoning", payload)
         self.assertNotIn("provider", payload)
         self.assertIn("فقط پاسخ نهایی", payload["messages"][1]["content"])
+
+    def test_an_everyday_question_goes_out_without_a_system_message(self):
+        roles = [message["role"] for message in _backend().build_payload(RECORD)["messages"]]
+        self.assertEqual(roles, ["system", "user"])
+        everyday = dataclasses.replace(
+            RECORD,
+            answer={"checks": [{"id": "city", "text": "می‌گوید تهران."}]},
+            metadata={"scoring": "rubric"},
+        )
+        messages = _backend().build_payload(everyday)["messages"]
+        self.assertEqual(messages, [{"role": "user", "content": RECORD.prompt}])
 
     def test_reasoning_effort_adds_headroom_and_drops_temperature(self):
         payload = _backend(reasoning_effort="low").build_payload(RECORD)
@@ -316,11 +328,26 @@ class CostEstimateTests(unittest.TestCase):
         self.assertEqual(self.matrix.model_prices(model, live, listed), (3.0, 10.0))
         self.assertIsNone(self.matrix.model_prices({"slug": "x/unknown"}, None, listed))
 
+    def test_every_row_has_a_label_of_its_own_and_a_listed_price(self):
+        config = json.loads((ROOT / "configs" / "openrouter_models.json").read_text("utf-8"))
+        labels = [row["label"] for row in config["models"]]
+        self.assertEqual(len(set(labels)), len(labels))
+        for row in config["models"]:
+            self.assertIn(row["slug"], config["prices_usd_per_million"], row["label"])
+            # A row either sets how hard the model thinks or guesses it for the estimate.
+            self.assertTrue("reasoning_effort" in row or "assumed_reasoning_tokens" in row)
+
+    def test_an_everyday_question_adds_no_system_prompt_to_the_estimate(self):
+        profile = self.matrix.split_profile("kucheh")
+        records = load_records([ROOT / "data" / "persian_eval_v1.kucheh.jsonl"])
+        self.assertEqual(profile["items"], len(records))
+        self.assertEqual(profile["prompt_chars"], sum(len(record.prompt) for record in records))
+
     def test_estimate_flag_runs_offline(self):
         cwd = os.getcwd()
         try:
             code = self.matrix.main(
-                ["--estimate", "--skip-preflight", "--only", "opus-5.5", "--splits", "challenge"]
+                ["--estimate", "--skip-preflight", "--only", "gpt-6.2-sol", "--splits", "kucheh"]
             )
         finally:
             os.chdir(cwd)

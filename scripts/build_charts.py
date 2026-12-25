@@ -33,8 +33,10 @@ def vendor(run: str) -> str:
 
 def new_axes(width: float, height: float, title: str) -> tuple[Any, Any]:
     fig, ax = plt.subplots(figsize=(width, height))
-    # Over the whole figure, not the axes: the run names on the left are wide.
-    fig.suptitle(title, x=0.02, ha="left", fontsize=12, fontweight="bold", color=INK)
+    # Over the whole figure, not the axes: the run names on the left are wide. A fixed distance
+    # from the top edge, so that a tall chart keeps its title clear of the column names.
+    top = 1 - 0.12 / height
+    fig.suptitle(title, x=0.02, y=top, ha="left", va="top", fontsize=12, fontweight="bold", color=INK)
     ax.spines[["top", "right", "left", "bottom"]].set_visible(False)
     ax.tick_params(length=0, colors=INK)
     ax.set_axisbelow(True)

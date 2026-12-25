@@ -18,7 +18,7 @@ from .normalize import strip_punctuation
 #        key ideas instead of token F1 for the reading tracks
 DATASET_VERSION = "1.2"
 
-SCORING_TYPES = ("mcq", "exact", "f1", "concepts", "instruction", "json")
+SCORING_TYPES = ("mcq", "exact", "f1", "concepts", "instruction", "json", "rubric")
 
 
 class DatasetError(ValueError):
@@ -93,6 +93,10 @@ class DatasetRecord:
             raise DatasetError(f"{self.id}: json rows require a non-empty object answer")
         if scoring == "concepts" and not _is_idea_list(self.answer):
             raise DatasetError(f"{self.id}: concepts rows require a list of lists of wordings")
+        if scoring == "rubric" and not _is_checklist(self.answer):
+            raise DatasetError(
+                f"{self.id}: rubric rows require answer.checks, each with its own id and a text"
+            )
 
 
 def content_hash(record: DatasetRecord) -> str:
@@ -100,6 +104,31 @@ def content_hash(record: DatasetRecord) -> str:
 
     content = json.dumps([record.prompt, record.choices, record.answer], ensure_ascii=False)
     return hashlib.sha256(content.encode("utf-8")).hexdigest()[:16]
+
+
+def rubric_checks(record: DatasetRecord) -> list[dict[str, Any]]:
+    """The checklist of a ``rubric`` item.
+
+    Each check has an ``id`` and a ``text`` that a judge answers with yes or no. A check
+    marked ``must`` is one the reply cannot do without: failing it scores the item 0.
+    """
+
+    return list(record.answer["checks"])
+
+
+def _is_checklist(answer: Any) -> bool:
+    checks = answer.get("checks") if isinstance(answer, dict) else None
+    if not isinstance(checks, list) or not checks:
+        return False
+    if not all(isinstance(check, dict) for check in checks):
+        return False
+    ids = [check.get("id") for check in checks]
+    texts = [check.get("text") for check in checks]
+    return (
+        all(isinstance(check_id, str) and check_id for check_id in ids)
+        and len(set(ids)) == len(ids)
+        and all(isinstance(text, str) and text.strip() for text in texts)
+    )
 
 
 def _is_idea_list(answer: Any) -> bool:
