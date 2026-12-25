@@ -10,19 +10,19 @@
     },
     "hard_instruction": {
       "score": 1.0,
-      "n": 28
+      "n": 30
     },
     "hard_math": {
       "score": 1.0,
-      "n": 28
+      "n": 29
     },
     "hard_reading": {
       "score": 1.0,
-      "n": 25
+      "n": 29
     },
     "hard_reasoning": {
       "score": 1.0,
-      "n": 26
+      "n": 29
     }
   },
   "overall_score": 1.0,
@@ -44,12 +44,11 @@
   "timestamp": "2026-10-08T14:59:19+00:00",
   "usage": {
     "calls": 145,
-    "prompt_tokens": 33912,
-    "completion_tokens": 24091,
-    "cost_usd": 0.308734,
-    "empty_predictions": 1,
+    "prompt_tokens": 34086,
+    "completion_tokens": 24026,
+    "cost_usd": 0.308432,
+    "empty_predictions": 0,
     "truncated": 0,
-    "refusals": 1,
     "item_errors": 0,
     "served_models": {
       "claude-opus-5-5": 145
@@ -95,6 +94,25 @@
       }
     },
     {
+      "id": "peval-hard-reasoning-003",
+      "track": "hard_reasoning",
+      "prompt_hash": "aebd7186da730e27",
+      "prediction": "الف",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 0,
+        "answer_index": 0,
+        "scored_candidate": "الف"
+      },
+      "meta": {
+        "served_model": "claude-opus-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 284,
+        "completion_tokens": 73,
+        "cost_usd": 0.001298
+      }
+    },
+    {
       "id": "peval-hard-reasoning-004",
       "track": "hard_reasoning",
       "prompt_hash": "096f0117ed0a075b",
@@ -126,7 +144,8 @@
           "کاهش ۴ درصد",
           "کاهش 4 درصد",
           "-4 درصد",
-          "منفی 4 درصد"
+          "منفی 4 درصد",
+          "کاهش ۴ درصدی"
         ],
         "normalized_prediction": "4 درصد کاهش",
         "scored_candidate": "۴ درصد کاهش",
@@ -285,6 +304,30 @@
       }
     },
     {
+      "id": "peval-hard-instruction-001",
+      "track": "hard_instruction",
+      "prompt_hash": "b75af6ecbfa71d5c",
+      "prediction": "نتیجه: مطالعه گروهی به دانشجویان کمک می‌کند با تبادل دیدگاه‌ها، بازخورد فوری دریافت کنند، اشتباهات خود را زودتر بیابند و با تعهد جمعی، تمرکز و انگیزه بیشتری برای یادگیری عمیق‌تر داشته باشند.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "forbidden": true,
+          "min_words": true,
+          "max_words": true,
+          "required_prefix": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-opus-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 182,
+        "completion_tokens": 541,
+        "cost_usd": 0.005774
+      }
+    },
+    {
       "id": "peval-hard-instruction-002",
       "track": "hard_instruction",
       "prompt_hash": "586c398df424481f",
@@ -305,6 +348,29 @@
         "prompt_tokens": 156,
         "completion_tokens": 138,
         "cost_usd": 0.001692
+      }
+    },
+    {
+      "id": "peval-hard-instruction-003",
+      "track": "hard_instruction",
+      "prompt_hash": "60507969623bb87d",
+      "prediction": "برای امنیت حساب‌ها، رمز عبور باید طولانی، پیچیده و منحصربه‌فرد باشد و هرگز با دیگران به اشتراک گذاشته نشود. استفاده از مدیر رمز عبور و فعال‌سازی احراز هویت چندمرحله‌ای، خطر نفوذ و سرقت اطلاعات را به‌طور چشمگیری کاهش می‌دهد.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "forbidden": true,
+          "min_words": true,
+          "max_words": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-opus-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 153,
+        "completion_tokens": 747,
+        "cost_usd": 0.007776
       }
     },
     {
@@ -404,6 +470,25 @@
         "prompt_tokens": 230,
         "completion_tokens": 4,
         "cost_usd": 0.0005
+      }
+    },
+    {
+      "id": "peval-hard-reasoning-005",
+      "track": "hard_reasoning",
+      "prompt_hash": "abde68d9d419c14e",
+      "prediction": "**الف**",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 0,
+        "answer_index": 0,
+        "scored_candidate": "**الف**"
+      },
+      "meta": {
+        "served_model": "claude-opus-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 279,
+        "completion_tokens": 29,
+        "cost_usd": 0.000848
       }
     },
     {
@@ -730,6 +815,25 @@
       }
     },
     {
+      "id": "peval-hard-reasoning-024",
+      "track": "hard_reasoning",
+      "prompt_hash": "e4df4303533ca997",
+      "prediction": "ت",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 3,
+        "answer_index": 3,
+        "scored_candidate": "ت"
+      },
+      "meta": {
+        "served_model": "claude-opus-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 240,
+        "completion_tokens": 30,
+        "cost_usd": 0.00078
+      }
+    },
+    {
       "id": "peval-hard-reasoning-025",
       "track": "hard_reasoning",
       "prompt_hash": "e495aa1565b34114",
@@ -915,7 +1019,10 @@
           "۲.۶۷",
           "2.67",
           "۲ و ۲/۳ ساعت",
-          "2 و ۲/۳"
+          "2 و ۲/۳",
+          "دو و دوسوم",
+          "۲ و دو سوم",
+          "۲ و دوسوم"
         ],
         "normalized_prediction": "8/3 ساعت 2 ساعت و 40 دقیقه",
         "scored_candidate": "۸/۳ ساعت (۲ ساعت و ۴۰ دقیقه)",
@@ -1159,6 +1266,30 @@
         "prompt_tokens": 203,
         "completion_tokens": 28,
         "cost_usd": 0.000686
+      }
+    },
+    {
+      "id": "peval-hard-math-017",
+      "track": "hard_math",
+      "prompt_hash": "3b19fbea2d641329",
+      "prediction": "۶۵ سال",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "۶۵",
+          "65",
+          "شصت و پنج"
+        ],
+        "normalized_prediction": "65 سال",
+        "scored_candidate": "۶۵ سال",
+        "match_kind": "subsequence"
+      },
+      "meta": {
+        "served_model": "claude-opus-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 214,
+        "completion_tokens": 49,
+        "cost_usd": 0.000918
       }
     },
     {
@@ -1576,6 +1707,25 @@
       }
     },
     {
+      "id": "peval-hard-reading-011",
+      "track": "hard_reading",
+      "prompt_hash": "d7e7b7a554d470ec",
+      "prediction": "جلسه به حد نصاب نرسیده و رسمیت نداشته، پس تصمیم رد پروژه از نظر آیین‌نامه نامعتبر است.",
+      "score": 1.0,
+      "details": {
+        "ideas": [
+          true
+        ]
+      },
+      "meta": {
+        "served_model": "claude-opus-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 305,
+        "completion_tokens": 97,
+        "cost_usd": 0.00158
+      }
+    },
+    {
       "id": "peval-hard-reading-012",
       "track": "hard_reading",
       "prompt_hash": "30bdd020113e4820",
@@ -1612,6 +1762,25 @@
         "prompt_tokens": 277,
         "completion_tokens": 124,
         "cost_usd": 0.001794
+      }
+    },
+    {
+      "id": "peval-hard-reading-014",
+      "track": "hard_reading",
+      "prompt_hash": "a4bc9d9496b324f7",
+      "prediction": "مغالطهٔ علت نادرست، یعنی فرض یک رابطهٔ علّی میان مسیر شمال و آب مرکز که وجود نداشت",
+      "score": 1.0,
+      "details": {
+        "ideas": [
+          true
+        ]
+      },
+      "meta": {
+        "served_model": "claude-opus-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 363,
+        "completion_tokens": 149,
+        "cost_usd": 0.002216
       }
     },
     {
@@ -1809,6 +1978,25 @@
       }
     },
     {
+      "id": "peval-hard-reading-025",
+      "track": "hard_reading",
+      "prompt_hash": "8b16a61db10804d8",
+      "prediction": "رابطه‌ی مشاهده‌شده همبستگی بود نه علیت؛ احتمالاً موضوع یا کیفیت همان مطالبی که ذاتاً عنوان سوالی داشتند کاربران را نگه می‌داشت، نه خودِ شکل سوالی عنوان، و با سوالی شدن همه عنوان‌ها تمایز آن‌ها هم از بین رفت.",
+      "score": 1.0,
+      "details": {
+        "ideas": [
+          true
+        ]
+      },
+      "meta": {
+        "served_model": "claude-opus-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 342,
+        "completion_tokens": 229,
+        "cost_usd": 0.002974
+      }
+    },
+    {
       "id": "peval-hard-reading-026",
       "track": "hard_reading",
       "prompt_hash": "a830cd773d146d90",
@@ -1844,6 +2032,25 @@
         "prompt_tokens": 257,
         "completion_tokens": 13,
         "cost_usd": 0.000644
+      }
+    },
+    {
+      "id": "peval-hard-reading-029",
+      "track": "hard_reading",
+      "prompt_hash": "bdd6454a9ee1ed15",
+      "prediction": "چون افزایش درآمد فقط ناشی از سه برابر شدن قیمت است، در حالی که فروش نصف شده و این نشان‌دهندهٔ افت تقاضا و ضعف واقعی عملکرد است، نه بهبود آن.",
+      "score": 1.0,
+      "details": {
+        "ideas": [
+          true
+        ]
+      },
+      "meta": {
+        "served_model": "claude-opus-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 279,
+        "completion_tokens": 168,
+        "cost_usd": 0.002238
       }
     },
     {
@@ -2949,139 +3156,13 @@
     }
   ],
   "scoring_version": 2,
-  "rescored_at": "2026-12-24T11:10:46+00:00",
+  "rescored_at": "2026-12-25T13:46:35+00:00",
   "dataset_version": "1.2",
-  "outdated_samples": [
+  "top_ups": [
     {
-      "id": "peval-hard-reasoning-003",
-      "track": "hard_reasoning",
-      "prompt_hash": "57cd27c21afff137",
-      "prediction": "الف",
-      "meta": {
-        "served_model": "claude-opus-5-5",
-        "finish_reason": "end_turn",
-        "prompt_tokens": 286,
-        "completion_tokens": 74,
-        "cost_usd": 0.001312
-      }
-    },
-    {
-      "id": "peval-hard-instruction-001",
-      "track": "hard_instruction",
-      "prompt_hash": "48a7b8ebef236fb3",
-      "prediction": "نتیجه: مطالعه گروهی با تبادل بازخورد میان اعضا، اشتباهات را زودتر آشکار می‌کند و درک مطلب را عمیق‌تر می‌سازد. وجود برنامه مشترک و تعهد به هم‌گروهی‌ها نیز تمرکز را افزایش می‌دهد و از پراکندگی ذهن جلوگیری می‌کند. افزون بر این، توضیح دادن مفاهیم به دیگران، آموخته‌ها را در ذهن ماندگارتر می‌کند.",
-      "meta": {
-        "served_model": "claude-opus-5-5",
-        "finish_reason": "end_turn",
-        "prompt_tokens": 159,
-        "completion_tokens": 244,
-        "cost_usd": 0.002758
-      }
-    },
-    {
-      "id": "peval-hard-instruction-003",
-      "track": "hard_instruction",
-      "prompt_hash": "848da38d9205208b",
-      "prediction": "**امنیت رمز عبور**\n\nرمز عبور نخستین سد دفاعی در برابر دسترسی غیرمجاز به حساب‌های کاربری است. برای افزایش امنیت آن، این نکات را رعایت کنید:\n\n- **طولانی و پیچیده باشد:** از ترکیب حروف بزرگ و کوچک، نمادها و واژه‌های بی‌ربط استفاده کنید.\n- **اطلاعات شخصی به کار نبرید:** نام، تاریخ تولد یا شماره تلفن به‌راحتی حدس زده می‌شوند.\n- **برای هر حساب، رمز عبور جداگانه بسازید:** اگر رمزی لو برود، بقیه حساب‌ها در امان می‌مانند.\n- **از مدیر رمز عبور کمک بگیرید:** این ابزارها رمزهای قوی می‌سازند و به‌طور امن نگهداری می‌کنند.\n- **احراز هویت چندمرحله‌ای را فعال کنید:** در این روش، علاوه بر رمز عبور، تأیید دیگری مانند کد پیامکی یا اپلیکیشن تأیید هویت لازم است.\n- **مراقب فیشینگ باشید:** رمز عبور خود را هرگز در پیوندهای مشکوک یا برای افراد ناشناس وارد نکنید.\n\nبا رعایت این اصول و استفاده از احراز هویت قوی، امنیت حساب‌های شما به‌طور چشمگیری افزایش می‌یابد.",
-      "meta": {
-        "served_model": "claude-opus-5-5",
-        "finish_reason": "end_turn",
-        "prompt_tokens": 130,
-        "completion_tokens": 692,
-        "cost_usd": 0.00718
-      }
-    },
-    {
-      "id": "peval-hard-reasoning-005",
-      "track": "hard_reasoning",
-      "prompt_hash": "6196a0a2246d2814",
-      "prediction": "**الف**",
-      "meta": {
-        "served_model": "claude-opus-5-5",
-        "finish_reason": "end_turn",
-        "prompt_tokens": 270,
-        "completion_tokens": 125,
-        "cost_usd": 0.00179
-      }
-    },
-    {
-      "id": "peval-hard-reasoning-024",
-      "track": "hard_reasoning",
-      "prompt_hash": "4d3ff560d127fb02",
-      "prediction": "**ت**",
-      "meta": {
-        "served_model": "claude-opus-5-5",
-        "finish_reason": "end_turn",
-        "prompt_tokens": 238,
-        "completion_tokens": 270,
-        "cost_usd": 0.003176
-      }
-    },
-    {
-      "id": "peval-hard-math-017",
-      "track": "hard_math",
-      "prompt_hash": "44b402af42fc2048",
-      "prediction": "۶۵",
-      "meta": {
-        "served_model": "claude-opus-5-5",
-        "finish_reason": "end_turn",
-        "prompt_tokens": 238,
-        "completion_tokens": 135,
-        "cost_usd": 0.001826
-      }
-    },
-    {
-      "id": "peval-hard-reading-011",
-      "track": "hard_reading",
-      "prompt_hash": "9fcf6624c3712f2a",
-      "prediction": "با حضور فقط نیمی از اعضا جلسه به حد نصاب لازم (۵۰٪ به‌علاوه یک) نرسیده، پس تصمیم رد پروژه از نظر آیین‌نامه اعتبار ندارد و باید در جلسه‌ای با حد نصاب کامل دوباره رأی‌گیری شود.",
-      "meta": {
-        "served_model": "claude-opus-5-5",
-        "finish_reason": "end_turn",
-        "prompt_tokens": 317,
-        "completion_tokens": 269,
-        "cost_usd": 0.003324
-      }
-    },
-    {
-      "id": "peval-hard-reading-014",
-      "track": "hard_reading",
-      "prompt_hash": "cd65cf1b9f1a3f65",
-      "prediction": "مغالطهٔ علت جعلی؛ یعنی فرض یک رابطهٔ علّی نادرست میان سد شمال و آب مسیر مرکز",
-      "meta": {
-        "served_model": "claude-opus-5-5",
-        "finish_reason": "end_turn",
-        "prompt_tokens": 356,
-        "completion_tokens": 131,
-        "cost_usd": 0.002022
-      }
-    },
-    {
-      "id": "peval-hard-reading-025",
-      "track": "hard_reading",
-      "prompt_hash": "cc3774bd2a2303bd",
-      "prediction": "",
-      "meta": {
-        "served_model": "claude-opus-5-5",
-        "finish_reason": "refusal",
-        "prompt_tokens": 194,
-        "completion_tokens": 0,
-        "cost_usd": 0.000388,
-        "refusal_category": "reasoning_extraction"
-      }
-    },
-    {
-      "id": "peval-hard-reading-029",
-      "track": "hard_reading",
-      "prompt_hash": "a505b145b46873dc",
-      "prediction": "چون افزایش درآمد فقط حاصل دو برابر شدن قیمت است و نه بهبود عملکرد، و نصف شدن تعداد فروش نشان می‌دهد مشتریان و سهم بازار کاهش یافته‌اند؛ پس درآمد به‌تنهایی معیار کافی برای سنجش عملکرد نیست.",
-      "meta": {
-        "served_model": "claude-opus-5-5",
-        "finish_reason": "end_turn",
-        "prompt_tokens": 279,
-        "completion_tokens": 237,
-        "cost_usd": 0.002928
-      }
+      "timestamp": "2026-12-24T23:35:17+00:00",
+      "items": 10,
+      "cost_usd": 0.026402
     }
   ]
 }

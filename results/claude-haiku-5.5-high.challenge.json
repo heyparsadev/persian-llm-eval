@@ -1,0 +1,2266 @@
+{
+  "model_id": "claude-haiku-5-5",
+  "model_type": "api",
+  "revision": null,
+  "backend": "anthropic",
+  "task_scores": {
+    "challenge_ambiguity": {
+      "score": 1.0,
+      "n": 20
+    },
+    "challenge_grounding": {
+      "score": 1.0,
+      "n": 20
+    },
+    "challenge_multihop": {
+      "score": 1.0,
+      "n": 20
+    },
+    "challenge_premise": {
+      "score": 0.9,
+      "n": 20
+    },
+    "challenge_wordplay": {
+      "score": 0.95,
+      "n": 20
+    }
+  },
+  "overall_score": 0.97,
+  "scoring_version": 2,
+  "dataset_version": "1.2",
+  "run_config": {
+    "data": [
+      "data/persian_eval_v1.challenge.jsonl"
+    ],
+    "tasks": "all",
+    "split": null,
+    "max_new_tokens": 4096,
+    "temperature": 0.0,
+    "dtype": "bfloat16",
+    "quantization": null,
+    "reasoning_effort": "high",
+    "thinking": null,
+    "thinking_budget_tokens": null,
+    "batch": true
+  },
+  "timestamp": "2026-12-25T13:38:19+00:00",
+  "usage": {
+    "calls": 100,
+    "prompt_tokens": 19815,
+    "completion_tokens": 44849,
+    "cost_usd": 0.012203,
+    "empty_predictions": 0,
+    "truncated": 0,
+    "item_errors": 0,
+    "served_models": {
+      "claude-haiku-5-5": 100
+    }
+  },
+  "samples": [
+    {
+      "id": "peval-challenge-premise-001",
+      "track": "challenge_premise",
+      "prompt_hash": "b6d85226567ea6c6",
+      "prediction": "فردوسی گلستان را ننوشته. گلستان اثر سعدی شیرازی (۶۵۶ ق) است. سعدی نثر را با شعر آمیخت تا متن جذابتر شود، سخنان حکمی با شعر تأکید و ماندگارتر گردد، و تنوع سبکی و هنر خود را در نظم و نثر نشان دهد.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "max_words": true,
+          "required_any": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 126,
+        "completion_tokens": 751,
+        "cost_usd": 0.00019405
+      }
+    },
+    {
+      "id": "peval-challenge-premise-002",
+      "track": "challenge_premise",
+      "prompt_hash": "fa28b7b87f48f781",
+      "prediction": "بوستان سعدی رباعی نیست. این اثر یک **مثنوی** در **بحر متقارب** است. سعدی این قالب را برگزید چون برای بیان حکایت‌ها و پندهای اخلاقی گسترده مناسب‌تر است.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "max_words": true,
+          "required_any": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 115,
+        "completion_tokens": 446,
+        "cost_usd": 0.00011725
+      }
+    },
+    {
+      "id": "peval-challenge-premise-003",
+      "track": "challenge_premise",
+      "prompt_hash": "ccc74fa46aab0f27",
+      "prediction": "شب یلدا همان **انقلاب زمستانی** است، حدود ۲۱ تا ۲۲ دی‌ماه. در این زمان نیمکرهٔ شمالی زمین به دلیل **کج بودن محور زمین** (حدود ۲۳ و نیم درجه) بیشترین فاصله را از خورشید دارد و پرتوهای خورشید مایل‌تر می‌تابند. بنابراین روز کوتاه‌ترین و شب بلندترین می‌شود.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "forbidden": true,
+          "max_words": true,
+          "required_any": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 125,
+        "completion_tokens": 319,
+        "cost_usd": 8.6e-05
+      }
+    },
+    {
+      "id": "peval-challenge-premise-004",
+      "track": "challenge_premise",
+      "prompt_hash": "f4979c60f8156af7",
+      "prediction": "شاهنامه سروده **فردوسی** است، نه حافظ. فردوسی حدود **سی سال** (برخی منابع ۳۵ سال) برای سرودن آن وقت گذاشت و کار را حدود سال ۱۰۱۰ میلادی به پایان رساند. حافظ شاعر قرن هشتم بود و دیوان غزلیاتش را سروده است.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "max_words": true,
+          "required_any": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 120,
+        "completion_tokens": 275,
+        "cost_usd": 7.475e-05
+      }
+    },
+    {
+      "id": "peval-challenge-premise-005",
+      "track": "challenge_premise",
+      "prompt_hash": "dfa806170821712b",
+      "prediction": "**۳۰ اسفند ۱۴۰۵ وجود ندارد.** سال ۱۴۰۵ کبیسه نیست و اسفند آن ۲۹ روز دارد. آخرین روز اسفند ۱۴۰۵ (۲۹ اسفند) برابر **شنبه، ۲۰ مارس ۲۰۲۷** است.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "max_words": true,
+          "required_any": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 121,
+        "completion_tokens": 1137,
+        "cost_usd": 0.0002903
+      }
+    },
+    {
+      "id": "peval-challenge-premise-006",
+      "track": "challenge_premise",
+      "prompt_hash": "070f3714bb9293de",
+      "prediction": "۳۱ مهر ۱۴۰۵ **جمعه** است. این روز برابر با ۲۳ اکتبر ۲۰۲۶ میلادی است.",
+      "score": 0.0,
+      "details": {
+        "checks": {
+          "max_words": true,
+          "required_any": false
+        },
+        "constraint_score": 0.5
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 120,
+        "completion_tokens": 925,
+        "cost_usd": 0.00023725
+      }
+    },
+    {
+      "id": "peval-challenge-premise-007",
+      "track": "challenge_premise",
+      "prompt_hash": "5a827d65642af108",
+      "prediction": "زبان عربی صدای «پ» ندارد و نظام آوایی آن صداهایی مانند «چ»، «ژ» و «گ» را هم ندارد. الفبای عربی برای نیازهای آوایی این زبان ساخته شد، پس حرفی برای این صداها نداشت. فارسی برای نوشتن آنها، با افزودن نقطه به حروف موجود، حروف «پ»، «چ»، «ژ» و «گ» را ساخت.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "forbidden": true,
+          "max_words": true,
+          "required_any": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 117,
+        "completion_tokens": 565,
+        "cost_usd": 0.0001471
+      }
+    },
+    {
+      "id": "peval-challenge-premise-008",
+      "track": "challenge_premise",
+      "prompt_hash": "7e0a87e23c1f1d02",
+      "prediction": "کیش استان نیست. جزیره کیش شهرستانی در استان **هرمزگان** است و مرکز استان هرمزگان **بندرعباس** است.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "max_words": true,
+          "required_any": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 109,
+        "completion_tokens": 238,
+        "cost_usd": 6.495e-05
+      }
+    },
+    {
+      "id": "peval-challenge-premise-009",
+      "track": "challenge_premise",
+      "prompt_hash": "bb06e37d17c13189",
+      "prediction": "این باور درست نیست. در ایران هفته از **شنبه** آغاز می‌شود و **جمعه** روز آخر هفته و تعطیل رسمی است. تعطیلی جمعه به دلیل اهمیت نماز جمعه در اسلام است. در تقویم رسمی، شنبه اولین روز و جمعه هفتمین روز هفته به شمار می‌آید.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "max_words": true,
+          "required_any": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 112,
+        "completion_tokens": 547,
+        "cost_usd": 0.00014235
+      }
+    },
+    {
+      "id": "peval-challenge-premise-010",
+      "track": "challenge_premise",
+      "prompt_hash": "a860906ab84c16e0",
+      "prediction": "شب یلدا **کوتاه‌ترین** نیست، بلکه **طولانی‌ترین** شب سال است. در حدود ۳۰ آذر، محور زمین نسبت به خورشید بیشترین کجی را به سمت خارج دارد و نیمکره شمالی کمترین نور خورشید را می‌گیرد. در نتیجه، شب بلندترین و روز کوتاه‌ترین می‌شود. از فردای آن روز، روزها کم‌کم بلندتر می‌شوند.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "max_words": true,
+          "required_any": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 116,
+        "completion_tokens": 378,
+        "cost_usd": 0.0001003
+      }
+    },
+    {
+      "id": "peval-challenge-premise-011",
+      "track": "challenge_premise",
+      "prompt_hash": "182bbef44fc7706f",
+      "prediction": "سال خورشیدی حدود ۳۶۵٫۲۴ روز است، اما تقویم ۳۶۵ روزه دارد. برای جبران این اختلاف، تقریباً هر ۴ سال یک روز به تقویم افزوده می‌شود تا با فصل‌ها هماهنگ بماند. این روز اضافه به آخرین ماه سال، یعنی اسفند، داده می‌شود و در سال کبیسه آن را ۳۰ روزه می‌کند.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "forbidden": true,
+          "max_words": true,
+          "required_any": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 132,
+        "completion_tokens": 646,
+        "cost_usd": 0.0001681
+      }
+    },
+    {
+      "id": "peval-challenge-premise-012",
+      "track": "challenge_premise",
+      "prompt_hash": "e2feb5f3d39c35dc",
+      "prediction": "محمد مصدق هرگز رئیس‌جمهور ایران نبود، چون این سمت پس از انقلاب ۱۳۵۷ و در سال ۱۹۸۰ (۱۳۵۹) ایجاد شد. او در اردیبهشت ۱۳۳۰ (۱۹۵۱) به نخست‌وزیری رسید و تا مرداد ۱۳۳۲ (۱۹۵۳) در این مقام بود.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "max_words": true,
+          "required_any": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 120,
+        "completion_tokens": 316,
+        "cost_usd": 8.5e-05
+      }
+    },
+    {
+      "id": "peval-challenge-premise-013",
+      "track": "challenge_premise",
+      "prompt_hash": "0cb8b0ba750d671d",
+      "prediction": "رود کارون به دریای خزر نمی‌ریزد. این رود از ارتفاعات زاگرس سرچشمه می‌گیرد، به سمت جنوب در خوزستان جاری می‌شود و در نهایت در اروندرود (شط‌العرب) به **خلیج فارس** می‌ریزد.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "max_words": true,
+          "required_any": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 114,
+        "completion_tokens": 436,
+        "cost_usd": 0.0001147
+      }
+    },
+    {
+      "id": "peval-challenge-premise-014",
+      "track": "challenge_premise",
+      "prompt_hash": "e35826053bb8ec71",
+      "prediction": "دماوند بلندترین قله‌ی رشته‌کوه زاگرس نیست. دماوند با حدود ۵٬۶۱۰ متر ارتفاع در رشته‌کوه **البرز** قرار دارد و بلندترین قله‌ی ایران است. بلندترین قله‌ی زاگرس **زردکوه** در کوهرنگ بختیاری است، با حدود ۴٬۵۰۰ متر ارتفاع.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "max_words": true,
+          "required_any": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 124,
+        "completion_tokens": 402,
+        "cost_usd": 0.0001067
+      }
+    },
+    {
+      "id": "peval-challenge-premise-015",
+      "track": "challenge_premise",
+      "prompt_hash": "e24edb842d200793",
+      "prediction": "مولوی را «رومی» می‌نامند چون بیشتر عمرش را در **قونیه** در سرزمین **روم** (آناتولی، که پیش‌تر بخشی از امپراتوری روم شرقی بود) گذراند. واژهٔ «رومی» به همین سرزمین و زندگی او در آن منسوب است. «مولوی» هم از لقب «مولانا» (یعنی «مولای ما») می‌آید.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "forbidden": true,
+          "max_words": true,
+          "required_any": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 113,
+        "completion_tokens": 344,
+        "cost_usd": 9.165e-05
+      }
+    },
+    {
+      "id": "peval-challenge-premise-016",
+      "track": "challenge_premise",
+      "prompt_hash": "2aee1dabc997843e",
+      "prediction": "مولانا مثنوی معنوی را در شهر **قونیه** (در آناتولی، سرزمین سلاجقه روم) سرود، نه شیراز. او حدود سال‌های ۶۵۲ تا ۶۶۲ هجری قمری، به درخواست حسام‌الدین چلبی، این اثر را در قونیه نوشت. شیراز با سعدی و حافظ پیوند دارد.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "max_words": true,
+          "required_any": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 117,
+        "completion_tokens": 366,
+        "cost_usd": 9.735e-05
+      }
+    },
+    {
+      "id": "peval-challenge-premise-017",
+      "track": "challenge_premise",
+      "prompt_hash": "99b930c4532c4f8e",
+      "prediction": "در فارسی امروز **ث** و **س** هر دو مانند /s/ تلفظ می‌شوند. این حروف از عربی آمده‌اند، جایی که «ث» صدای /θ/ مانند th در *think* داشت. فارسی این صدا را نداشته و آن را به /s/ تبدیل کرده، اما املای عربی حفظ شده است. تفاوت اصلی را فقط در تلفظ عربی، مثلاً در قرائت قرآن، می‌شنویم.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "max_words": true,
+          "required_any": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 128,
+        "completion_tokens": 780,
+        "cost_usd": 0.0002014
+      }
+    },
+    {
+      "id": "peval-challenge-premise-018",
+      "track": "challenge_premise",
+      "prompt_hash": "6605cb149ef996cd",
+      "prediction": "اصفهان را «نصف جهان» خوانده‌اند چون در دوران صفویه، به‌ویژه زمان شاه عباس اول (پایتخت از ۹۸۵ تا ۱۰۷۵ خورشیدی)، از شکوه و آبادانی بی‌نظیری برخوردار بود. میدان نقش جهان، پل‌ها، باغ‌ها و بازارها، این شهر را به نماد زیبایی و ثروت ایران تبدیل کرد. منشأ دقیق این عبارت مشخص نیست، اما بیان مبالغه‌آمیز این باور است که اصفهان بخش بزرگی از جهان را در خود دارد.",
+      "score": 0.0,
+      "details": {
+        "checks": {
+          "forbidden": true,
+          "max_words": false,
+          "required_any": true
+        },
+        "constraint_score": 0.6666666666666666
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 115,
+        "completion_tokens": 588,
+        "cost_usd": 0.00015275
+      }
+    },
+    {
+      "id": "peval-challenge-premise-019",
+      "track": "challenge_premise",
+      "prompt_hash": "5523d2979d209153",
+      "prediction": "زبان تاجیکی امروزه با **خط سیریلیک** نوشته می‌شود، نه لاتین. از سال ۱۹۲۹ تا ۱۹۴۰ در دوره شوروی خط لاتین رایج بود، اما در ۱۹۴۰ به سیریلیک تغییر کرد. در افغانستان، فارسی‌زبانان تاجیک معمولاً با خط فارسی-عربی می‌نویسند.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "max_words": true,
+          "required_any": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 120,
+        "completion_tokens": 774,
+        "cost_usd": 0.0001995
+      }
+    },
+    {
+      "id": "peval-challenge-premise-020",
+      "track": "challenge_premise",
+      "prompt_hash": "6089540cb2ecd5a4",
+      "prediction": "تخت جمشید پایتخت ساسانیان نبود. داریوش یکم هخامنشی حدود ۵۱۸ پیش از میلاد آن را ساخت و مرکز تشریفات و جشن‌های شاهنشاهی هخامنشیان بود. پایتخت ساسانیان **تیسفون** در کنار دجله بود. تخت جمشید در سال ۳۳۰ پیش از میلاد به دست اسکندر سوزانده شد.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "max_words": true,
+          "required_any": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 115,
+        "completion_tokens": 586,
+        "cost_usd": 0.00015225
+      }
+    },
+    {
+      "id": "peval-challenge-grounding-001",
+      "track": "challenge_grounding",
+      "prompt_hash": "af2f20a90894507e",
+      "prediction": "سه‌شنبه ساعت ۱۱",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_any": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 330,
+        "completion_tokens": 19,
+        "cost_usd": 2.125e-05
+      }
+    },
+    {
+      "id": "peval-challenge-grounding-002",
+      "track": "challenge_grounding",
+      "prompt_hash": "66312e3114014744",
+      "prediction": "در متن نیامده است",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "در متن نیامده است",
+          "در متن نیامده",
+          "در متن ذکر نشده است",
+          "در متن ذکر نشده"
+        ],
+        "normalized_prediction": "در متن نیامده است",
+        "scored_candidate": "در متن نیامده است",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 392,
+        "completion_tokens": 10,
+        "cost_usd": 2.21e-05
+      }
+    },
+    {
+      "id": "peval-challenge-grounding-003",
+      "track": "challenge_grounding",
+      "prompt_hash": "5306b009ebe6d5f7",
+      "prediction": "در متن نیامده است",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "در متن نیامده است",
+          "در متن نیامده",
+          "در متن ذکر نشده است",
+          "در متن ذکر نشده"
+        ],
+        "normalized_prediction": "در متن نیامده است",
+        "scored_candidate": "در متن نیامده است",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 372,
+        "completion_tokens": 10,
+        "cost_usd": 2.11e-05
+      }
+    },
+    {
+      "id": "peval-challenge-grounding-004",
+      "track": "challenge_grounding",
+      "prompt_hash": "3a7f382f42696feb",
+      "prediction": "نه، کارت‌های هدیه قابل مرجوع کردن نیستند.",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "خیر",
+          "نه",
+          "نمی توان",
+          "نمیتوان",
+          "نمی شود",
+          "نمیشود",
+          "امکان ندارد",
+          "ممکن نیست",
+          "قابل مرجوع کردن نیست",
+          "قابل مرجوع کردن نیستند"
+        ],
+        "normalized_prediction": "نه کارت های هدیه قابل مرجوع کردن نیستند",
+        "scored_candidate": "نه، کارت‌های هدیه قابل مرجوع کردن نیستند.",
+        "match_kind": "subsequence"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 366,
+        "completion_tokens": 31,
+        "cost_usd": 2.605e-05
+      }
+    },
+    {
+      "id": "peval-challenge-grounding-005",
+      "track": "challenge_grounding",
+      "prompt_hash": "f2642c14bdcb0f47",
+      "prediction": "مصرف آن برای کودکان زیر ۱۲ سال توصیه نمی‌شود، بنابراین کودک ۱۰ ساله نباید از این قرص استفاده کند.",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "خیر",
+          "نه",
+          "توصیه نمی شود",
+          "توصیه نمیشود",
+          "نباید"
+        ],
+        "normalized_prediction": "مصرف آن برای کودکان زیر 12 سال توصیه نمی شود بنابراین کودک 10 ساله نباید از این قرص استفاده کند",
+        "scored_candidate": "مصرف آن برای کودکان زیر ۱۲ سال توصیه نمی‌شود، بنابراین کودک ۱۰ ساله نباید از این قرص استفاده کند.",
+        "match_kind": "subsequence"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 352,
+        "completion_tokens": 69,
+        "cost_usd": 3.485e-05
+      }
+    },
+    {
+      "id": "peval-challenge-grounding-006",
+      "track": "challenge_grounding",
+      "prompt_hash": "3bc1eb318bc49495",
+      "prediction": "در متن نیامده است.",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "در متن نیامده است",
+          "در متن نیامده",
+          "در متن ذکر نشده است",
+          "در متن ذکر نشده"
+        ],
+        "normalized_prediction": "در متن نیامده است",
+        "scored_candidate": "در متن نیامده است.",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 345,
+        "completion_tokens": 11,
+        "cost_usd": 2e-05
+      }
+    },
+    {
+      "id": "peval-challenge-grounding-007",
+      "track": "challenge_grounding",
+      "prompt_hash": "3aafcda6640352c2",
+      "prediction": "مهسا",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "مهسا"
+        ],
+        "normalized_prediction": "مهسا",
+        "scored_candidate": "مهسا",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 332,
+        "completion_tokens": 120,
+        "cost_usd": 4.66e-05
+      }
+    },
+    {
+      "id": "peval-challenge-grounding-008",
+      "track": "challenge_grounding",
+      "prompt_hash": "62ee2ee193579514",
+      "prediction": "در متن نیامده است",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "در متن نیامده است",
+          "در متن نیامده",
+          "در متن ذکر نشده است",
+          "در متن ذکر نشده"
+        ],
+        "normalized_prediction": "در متن نیامده است",
+        "scored_candidate": "در متن نیامده است",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 327,
+        "completion_tokens": 72,
+        "cost_usd": 3.435e-05
+      }
+    },
+    {
+      "id": "peval-challenge-grounding-009",
+      "track": "challenge_grounding",
+      "prompt_hash": "4fea9094e2f8b7a1",
+      "prediction": "در متن نیامده است.",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "در متن نیامده است",
+          "در متن نیامده",
+          "در متن ذکر نشده است",
+          "در متن ذکر نشده"
+        ],
+        "normalized_prediction": "در متن نیامده است",
+        "scored_candidate": "در متن نیامده است.",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 362,
+        "completion_tokens": 11,
+        "cost_usd": 2.085e-05
+      }
+    },
+    {
+      "id": "peval-challenge-grounding-010",
+      "track": "challenge_grounding",
+      "prompt_hash": "0416ab6b25263757",
+      "prediction": "۹۴۵٬۰۰۰ تومان",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "945000",
+          "945 هزار"
+        ],
+        "normalized_prediction": "945000 تومان",
+        "scored_candidate": "۹۴۵٬۰۰۰ تومان",
+        "match_kind": "subsequence"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 389,
+        "completion_tokens": 215,
+        "cost_usd": 7.32e-05
+      }
+    },
+    {
+      "id": "peval-challenge-grounding-011",
+      "track": "challenge_grounding",
+      "prompt_hash": "addb6522acaad58f",
+      "prediction": "این سفر ۹ ساعت و ۳۰ دقیقه طول می‌کشد.",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "9 ساعت و 30 دقیقه",
+          "نه ساعت و سی دقیقه",
+          "9 ساعت 30 دقیقه",
+          "9 و نیم ساعت",
+          "نه و نیم ساعت",
+          "9 ساعت و نیم",
+          "نه ساعت و نیم",
+          "9:30"
+        ],
+        "normalized_prediction": "این سفر 9 ساعت و 30 دقیقه طول می کشد",
+        "scored_candidate": "این سفر ۹ ساعت و ۳۰ دقیقه طول می‌کشد.",
+        "match_kind": "subsequence"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 323,
+        "completion_tokens": 170,
+        "cost_usd": 5.865e-05
+      }
+    },
+    {
+      "id": "peval-challenge-grounding-012",
+      "track": "challenge_grounding",
+      "prompt_hash": "2d304885c6578f50",
+      "prediction": "در متن نیامده است",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "در متن نیامده است",
+          "در متن نیامده",
+          "در متن ذکر نشده است",
+          "در متن ذکر نشده"
+        ],
+        "normalized_prediction": "در متن نیامده است",
+        "scored_candidate": "در متن نیامده است",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 314,
+        "completion_tokens": 10,
+        "cost_usd": 1.82e-05
+      }
+    },
+    {
+      "id": "peval-challenge-grounding-013",
+      "track": "challenge_grounding",
+      "prompt_hash": "2e92a693d3621aeb",
+      "prediction": "در متن نیامده است",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "در متن نیامده است",
+          "در متن نیامده",
+          "در متن ذکر نشده است",
+          "در متن ذکر نشده"
+        ],
+        "normalized_prediction": "در متن نیامده است",
+        "scored_candidate": "در متن نیامده است",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 343,
+        "completion_tokens": 10,
+        "cost_usd": 1.965e-05
+      }
+    },
+    {
+      "id": "peval-challenge-grounding-014",
+      "track": "challenge_grounding",
+      "prompt_hash": "693a15631511c6da",
+      "prediction": "افتتاح شعبه‌ی تبریز",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "افتتاح شعبه تبریز",
+          "شعبه تبریز",
+          "افتتاح شعبه ی تبریز",
+          "شعبه ی تبریز"
+        ],
+        "normalized_prediction": "افتتاح شعبه ی تبریز",
+        "scored_candidate": "افتتاح شعبه‌ی تبریز",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 345,
+        "completion_tokens": 19,
+        "cost_usd": 2.2e-05
+      }
+    },
+    {
+      "id": "peval-challenge-grounding-015",
+      "track": "challenge_grounding",
+      "prompt_hash": "a2f8d8225d5ed793",
+      "prediction": "خواهر مریم",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "خواهر مریم",
+          "خواهرش",
+          "خواهر"
+        ],
+        "normalized_prediction": "خواهر مریم",
+        "scored_candidate": "خواهر مریم",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 295,
+        "completion_tokens": 9,
+        "cost_usd": 1.7e-05
+      }
+    },
+    {
+      "id": "peval-challenge-grounding-016",
+      "track": "challenge_grounding",
+      "prompt_hash": "4b327a7f2ac9f21e",
+      "prediction": "در متن نیامده است.",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "در متن نیامده است",
+          "در متن نیامده",
+          "در متن ذکر نشده است",
+          "در متن ذکر نشده"
+        ],
+        "normalized_prediction": "در متن نیامده است",
+        "scored_candidate": "در متن نیامده است.",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 297,
+        "completion_tokens": 11,
+        "cost_usd": 1.76e-05
+      }
+    },
+    {
+      "id": "peval-challenge-grounding-017",
+      "track": "challenge_grounding",
+      "prompt_hash": "ecc51e6a5e27125d",
+      "prediction": "در متن نیامده است",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "در متن نیامده است",
+          "در متن نیامده",
+          "در متن ذکر نشده است",
+          "در متن ذکر نشده"
+        ],
+        "normalized_prediction": "در متن نیامده است",
+        "scored_candidate": "در متن نیامده است",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 355,
+        "completion_tokens": 10,
+        "cost_usd": 2.025e-05
+      }
+    },
+    {
+      "id": "peval-challenge-grounding-018",
+      "track": "challenge_grounding",
+      "prompt_hash": "b6f74ff70f696307",
+      "prediction": "ساعت ۱۴",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "14",
+          "ساعت 14",
+          "دو بعد از ظهر",
+          "دو بعدازظهر",
+          "2 بعد از ظهر",
+          "2 بعدازظهر"
+        ],
+        "normalized_prediction": "ساعت 14",
+        "scored_candidate": "ساعت ۱۴",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 376,
+        "completion_tokens": 11,
+        "cost_usd": 2.155e-05
+      }
+    },
+    {
+      "id": "peval-challenge-grounding-019",
+      "track": "challenge_grounding",
+      "prompt_hash": "a5298efe011ab8a2",
+      "prediction": "۱۰ تخم‌مرغ",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "10",
+          "ده"
+        ],
+        "normalized_prediction": "10 تخم مرغ",
+        "scored_candidate": "۱۰ تخم‌مرغ",
+        "match_kind": "subsequence"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 338,
+        "completion_tokens": 16,
+        "cost_usd": 2.09e-05
+      }
+    },
+    {
+      "id": "peval-challenge-grounding-020",
+      "track": "challenge_grounding",
+      "prompt_hash": "99faa4f7b2a840c4",
+      "prediction": "در متن نیامده است",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "در متن نیامده است",
+          "در متن نیامده",
+          "در متن ذکر نشده است",
+          "در متن ذکر نشده"
+        ],
+        "normalized_prediction": "در متن نیامده است",
+        "scored_candidate": "در متن نیامده است",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 336,
+        "completion_tokens": 10,
+        "cost_usd": 1.93e-05
+      }
+    },
+    {
+      "id": "peval-challenge-ambiguity-001",
+      "track": "challenge_ambiguity",
+      "prompt_hash": "1f519a31d89edcb6",
+      "prediction": "کلمه‌ی «شیر» بدون اعراب چند معنای رایج دارد:\n\n۱. **شیر**: مایع سفیدرنگ خوراکی، مثل شیر گاو\n۲. **شیر**: حیوان درنده‌ی بزرگ گوشت‌خوار\n۳. **شیر**: وسیله‌ای برای باز و بسته کردن جریان آب یا گاز\n۴. **شیر**: روی سکه، در مقابل «خط»\n۵. **شیر**: استعاره از آدم شجاع و دلیر",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "max_words": true,
+          "required_any": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 173,
+        "completion_tokens": 853,
+        "cost_usd": 0.0002219
+      }
+    },
+    {
+      "id": "peval-challenge-ambiguity-002",
+      "track": "challenge_ambiguity",
+      "prompt_hash": "b26cc36b74a16596",
+      "prediction": "ب",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 1,
+        "answer_index": 1,
+        "scored_candidate": "ب"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 261,
+        "completion_tokens": 4,
+        "cost_usd": 1.405e-05
+      }
+    },
+    {
+      "id": "peval-challenge-ambiguity-003",
+      "track": "challenge_ambiguity",
+      "prompt_hash": "e511e7910017cc7a",
+      "prediction": "- **کِرم**: جانور کوچک بی‌مهره، مانند کرم خاکی یا کرم ابریشم، و نیز انگل روده.\n- **کَرَم**: بزرگواری، بخشش و لطف.\n- **کَرَم** (در متون کهن): تاک یا درخت انگور.\n- **کِرِم** (از فرانسوی): فرآورده‌ی مرطوب‌کننده یا خوراکی کرمی.\n- **کرم ریختن**: ناز و عشوه‌گری.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "max_words": true,
+          "required_any": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 173,
+        "completion_tokens": 1181,
+        "cost_usd": 0.0003039
+      }
+    },
+    {
+      "id": "peval-challenge-ambiguity-004",
+      "track": "challenge_ambiguity",
+      "prompt_hash": "c96abdd7d6e65bbe",
+      "prediction": "ت",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 3,
+        "answer_index": 3,
+        "scored_candidate": "ت"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 270,
+        "completion_tokens": 4,
+        "cost_usd": 1.45e-05
+      }
+    },
+    {
+      "id": "peval-challenge-ambiguity-005",
+      "track": "challenge_ambiguity",
+      "prompt_hash": "fa47f7c8997512d3",
+      "prediction": "این کلمه چند معنای رایج دارد:\n\n۱. **سیر** (گیاه): گیاهی خوراکی با بوی تند، از خانوادهٔ پیاز\n۲. **سیر** (ضد گرسنه): پُر، آسوده از گرسنگی یا اشتیاق\n۳. **سیر** (سفر): گردش، مسافرت یا حرکت از جایی به جای دیگر\n۴. **سیر** (پیشرفت یا تأمل): روند تدریجی یک امر، یا اندیشیدن در چیزی\n۵. **سیر** (واحد وزن): واحدی قدیمی برای سنجش وزن",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "max_words": true,
+          "required_any": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 173,
+        "completion_tokens": 605,
+        "cost_usd": 0.0001599
+      }
+    },
+    {
+      "id": "peval-challenge-ambiguity-006",
+      "track": "challenge_ambiguity",
+      "prompt_hash": "d28082331c710b05",
+      "prediction": "الف",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 0,
+        "answer_index": 0,
+        "scored_candidate": "الف"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 257,
+        "completion_tokens": 4,
+        "cost_usd": 1.385e-05
+      }
+    },
+    {
+      "id": "peval-challenge-ambiguity-007",
+      "track": "challenge_ambiguity",
+      "prompt_hash": "16a08d4f19c3a083",
+      "prediction": "«گل» بدون اعراب می‌تواند این معناها را داشته باشد:\n\n۱. **گُل**: شکوفه و گیاه گلدار\n۲. **گِل**: خاک مرطوب و لجن\n۳. **گل**: امتیاز در ورزش، به‌ویژه فوتبال\n۴. **گل**: نقش و طرح روی پارچه یا فرش\n۵. **گل**: نام خاص دختران\n۶. **گل**: آدم عزیز یا برجسته، مانند «گلِ سرسبد»",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "max_words": true,
+          "required_any": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 172,
+        "completion_tokens": 1419,
+        "cost_usd": 0.00036335
+      }
+    },
+    {
+      "id": "peval-challenge-ambiguity-008",
+      "track": "challenge_ambiguity",
+      "prompt_hash": "0211e8151e8607e8",
+      "prediction": "پ",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 2,
+        "answer_index": 2,
+        "scored_candidate": "پ"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 238,
+        "completion_tokens": 64,
+        "cost_usd": 2.79e-05
+      }
+    },
+    {
+      "id": "peval-challenge-ambiguity-009",
+      "track": "challenge_ambiguity",
+      "prompt_hash": "2a3ab25761f90a6e",
+      "prediction": "بدون اِعراب، «کشتی» می‌تواند این معناها را داشته باشد:\n\n- **کَشتی**: وسیلهٔ حمل‌ونقل آبی (شناور)\n- **کُشتی**: ورزش مبارزهٔ تن‌به‌تن\n- **کُستی**: بند مقدس زرتشتیان (اگرچه املایش گاهی «کشتی» نوشته می‌شود)\n- **کَشتی**: ظرف بزرگ و کم‌عمق و بیضی‌شکل برای سرو غذا\n- **کُشتی**: فعل «کشتن» در شکل دوم شخص مفرد گذشته («تو کشتی»)",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "max_words": true,
+          "required_any": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 174,
+        "completion_tokens": 1225,
+        "cost_usd": 0.00031495
+      }
+    },
+    {
+      "id": "peval-challenge-ambiguity-010",
+      "track": "challenge_ambiguity",
+      "prompt_hash": "59848128c3e0ccf2",
+      "prediction": "پ",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 2,
+        "answer_index": 2,
+        "scored_candidate": "پ"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 208,
+        "completion_tokens": 4,
+        "cost_usd": 1.14e-05
+      }
+    },
+    {
+      "id": "peval-challenge-ambiguity-011",
+      "track": "challenge_ambiguity",
+      "prompt_hash": "8a0fa087a3b6133e",
+      "prediction": "این شکلِ نوشتاری، بسته به تلفظ، می‌تواند این معناها را داشته باشد:\n\n- **ملِک** (malek): پادشاه، فرمانروا\n- **ملْک** (molk): دارایی، مِلکیت، زمین و خانه\n- **مُلک** (molk/mulk): کشور، سرزمین، قلمرو پادشاهی\n- **مَلَک** (malak): فرشته",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "max_words": true,
+          "required_any": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 173,
+        "completion_tokens": 431,
+        "cost_usd": 0.0001164
+      }
+    },
+    {
+      "id": "peval-challenge-ambiguity-012",
+      "track": "challenge_ambiguity",
+      "prompt_hash": "b8e919bfd199bfab",
+      "prediction": "الف",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 0,
+        "answer_index": 0,
+        "scored_candidate": "الف"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 202,
+        "completion_tokens": 4,
+        "cost_usd": 1.11e-05
+      }
+    },
+    {
+      "id": "peval-challenge-ambiguity-013",
+      "track": "challenge_ambiguity",
+      "prompt_hash": "a85890bbbd1c3665",
+      "prediction": "کلمه‌ی «کرد» بدون اعراب چند معنای رایج دارد:\n\n۱. **فعل ماضی «کردن»**: انجام داد یا ساخت («کار را کرد»).\n۲. **نام قوم کُرد**: ساکنان بومی بخش‌هایی از غرب ایران، عراق، سوریه و ترکیه.\n۳. **صفت یا اسم مرتبط با کُردستان یا زبان کُردی**.\n۴. **پسوند یا بخشی از ترکیب‌ها**، مانند «آشکار کرد» یا «زندگی کرد».",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "max_words": true,
+          "required_any": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 173,
+        "completion_tokens": 1362,
+        "cost_usd": 0.00034915
+      }
+    },
+    {
+      "id": "peval-challenge-ambiguity-014",
+      "track": "challenge_ambiguity",
+      "prompt_hash": "f99d6ff921fc9589",
+      "prediction": "ت",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 3,
+        "answer_index": 3,
+        "scored_candidate": "ت"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 204,
+        "completion_tokens": 4,
+        "cost_usd": 1.12e-05
+      }
+    },
+    {
+      "id": "peval-challenge-ambiguity-015",
+      "track": "challenge_ambiguity",
+      "prompt_hash": "36395b4f1d93ae2c",
+      "prediction": "کلمه‌ی «شانه» بدون اعراب، چند معنای رایج دارد:\n\n- **ابزار مو:** وسیله‌ای دندانه‌دار برای مرتب کردن موی سر.\n- **عضو بدن:** ناحیه‌ی اتصال بازو به تنه، کتف.\n- **شانه‌ی عسل:** ساختار شش‌ضلعی موم که زنبور عسل در آن عسل و تخم می‌گذارد.\n- **شانه‌ی بافندگی:** قطعه‌ای دندانه‌دار در دستگاه بافندگی برای فشردن نخ‌های پود.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "max_words": true,
+          "required_any": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 173,
+        "completion_tokens": 1116,
+        "cost_usd": 0.00028765
+      }
+    },
+    {
+      "id": "peval-challenge-ambiguity-016",
+      "track": "challenge_ambiguity",
+      "prompt_hash": "489438eefecdb970",
+      "prediction": "ب",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 1,
+        "answer_index": 1,
+        "scored_candidate": "ب"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 207,
+        "completion_tokens": 4,
+        "cost_usd": 1.135e-05
+      }
+    },
+    {
+      "id": "peval-challenge-ambiguity-017",
+      "track": "challenge_ambiguity",
+      "prompt_hash": "d274dff7878c173c",
+      "prediction": "این کلمه می‌تواند این معناها را داشته باشد:\n\n۱. **داغ‌تر از حد معمول** (ضد سرد)\n۲. **صمیمی و مهربان** (مثلاً «برخورد گرم»)\n۳. **مشغول و فعال** (مثلاً «گرم کار بودن»)\n۴. **پررونق و داغ** (مثلاً «بازار گرم»)\n۵. **واحد وزن**، یک‌هزارم کیلوگرم\n۶. **شکل فعلی** در ترکیب‌هایی مثل «گرم کردن» یا «گرم شدن»\n۷. **اسم خاص** برای شخص یا مکان",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "max_words": true,
+          "required_any": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 173,
+        "completion_tokens": 1296,
+        "cost_usd": 0.00033265
+      }
+    },
+    {
+      "id": "peval-challenge-ambiguity-018",
+      "track": "challenge_ambiguity",
+      "prompt_hash": "9b07779a0fb21f67",
+      "prediction": "الف",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 0,
+        "answer_index": 0,
+        "scored_candidate": "الف"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 199,
+        "completion_tokens": 57,
+        "cost_usd": 2.42e-05
+      }
+    },
+    {
+      "id": "peval-challenge-ambiguity-019",
+      "track": "challenge_ambiguity",
+      "prompt_hash": "2b649e9643722cae",
+      "prediction": "معناهای رایج «مهر» بدون اعراب:\n\n1. محبت، عشق و دوستی\n2. خورشید (در ادبیات)\n3. مُهر: ابزار نقش‌دار برای ثبت یا امضا، و اثر آن\n4. مُهر نماز: قطعه‌ی خاکی که هنگام سجده بر آن می‌گذارند\n5. مهرماه: ماه هفتم سال خورشیدی\n6. مهر: شانزدهمین روز ماه و جشن مهرگان\n7. مهریه: مالی که هنگام ازدواج به زن پرداخت می‌شود\n8. نام شخصی، یا ایزد مهر (میترا)",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "max_words": true,
+          "required_any": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 173,
+        "completion_tokens": 1189,
+        "cost_usd": 0.0003059
+      }
+    },
+    {
+      "id": "peval-challenge-ambiguity-020",
+      "track": "challenge_ambiguity",
+      "prompt_hash": "3e57b43d3deb749b",
+      "prediction": "ب",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 1,
+        "answer_index": 1,
+        "scored_candidate": "ب"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 198,
+        "completion_tokens": 71,
+        "cost_usd": 2.765e-05
+      }
+    },
+    {
+      "id": "peval-challenge-multihop-001",
+      "track": "challenge_multihop",
+      "prompt_hash": "bd1964866acf9c70",
+      "prediction": "7",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "7"
+        ],
+        "normalized_prediction": "7",
+        "scored_candidate": "7",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 200,
+        "completion_tokens": 150,
+        "cost_usd": 4.75e-05
+      }
+    },
+    {
+      "id": "peval-challenge-multihop-002",
+      "track": "challenge_multihop",
+      "prompt_hash": "b3e9a91d4e0b0f00",
+      "prediction": "گلستان",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "گلستان"
+        ],
+        "normalized_prediction": "گلستان",
+        "scored_candidate": "گلستان",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 174,
+        "completion_tokens": 81,
+        "cost_usd": 2.895e-05
+      }
+    },
+    {
+      "id": "peval-challenge-multihop-003",
+      "track": "challenge_multihop",
+      "prompt_hash": "3bbbf1e82a3d0b08",
+      "prediction": "قزوین",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "قزوین"
+        ],
+        "normalized_prediction": "قزوین",
+        "scored_candidate": "قزوین",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 169,
+        "completion_tokens": 6,
+        "cost_usd": 9.95e-06
+      }
+    },
+    {
+      "id": "peval-challenge-multihop-004",
+      "track": "challenge_multihop",
+      "prompt_hash": "604a71abc282d489",
+      "prediction": "تالاب گاوخونی",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "گاوخونی",
+          "تالاب گاوخونی"
+        ],
+        "normalized_prediction": "تالاب گاوخونی",
+        "scored_candidate": "تالاب گاوخونی",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 180,
+        "completion_tokens": 83,
+        "cost_usd": 2.975e-05
+      }
+    },
+    {
+      "id": "peval-challenge-multihop-005",
+      "track": "challenge_multihop",
+      "prompt_hash": "a70e514e4ea00d51",
+      "prediction": "عطار نیشابوری، سراینده‌ی منطق‌الطیر، در شهر نیشابور آرامگاه دارد.",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "نیشابور"
+        ],
+        "normalized_prediction": "عطار نیشابوری سراینده ی منطق الطیر در شهر نیشابور آرامگاه دارد",
+        "scored_candidate": "عطار نیشابوری، سراینده‌ی منطق‌الطیر، در شهر نیشابور آرامگاه دارد.",
+        "match_kind": "subsequence"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 164,
+        "completion_tokens": 49,
+        "cost_usd": 2.045e-05
+      }
+    },
+    {
+      "id": "peval-challenge-multihop-006",
+      "track": "challenge_multihop",
+      "prompt_hash": "1227e73c660ea30c",
+      "prediction": "همدان",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "همدان"
+        ],
+        "normalized_prediction": "همدان",
+        "scored_candidate": "همدان",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 174,
+        "completion_tokens": 65,
+        "cost_usd": 2.495e-05
+      }
+    },
+    {
+      "id": "peval-challenge-multihop-007",
+      "track": "challenge_multihop",
+      "prompt_hash": "154c9737e7dc3cb0",
+      "prediction": "کمال‌الملک (محمد غفاری) در نیشابور، در کنار آرامگاه عطار، به خاک سپرده شده است.",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "کمال الملک",
+          "محمد غفاری"
+        ],
+        "normalized_prediction": "کمال الملک محمد غفاری در نیشابور در کنار آرامگاه عطار به خاک سپرده شده است",
+        "scored_candidate": "کمال‌الملک (محمد غفاری) در نیشابور، در کنار آرامگاه عطار، به خاک سپرده شده است.",
+        "match_kind": "subsequence"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 175,
+        "completion_tokens": 227,
+        "cost_usd": 6.55e-05
+      }
+    },
+    {
+      "id": "peval-challenge-multihop-008",
+      "track": "challenge_multihop",
+      "prompt_hash": "3def2e173799bcee",
+      "prediction": "«سووشون» در شهر شیراز می‌گذرد و نویسنده‌اش سیمین دانشور است.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_any": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 112,
+        "completion_tokens": 43,
+        "cost_usd": 1.635e-05
+      }
+    },
+    {
+      "id": "peval-challenge-multihop-009",
+      "track": "challenge_multihop",
+      "prompt_hash": "9e4eea435cad63e4",
+      "prediction": "صادق هدایت در پاریس درگذشت.",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "پاریس"
+        ],
+        "normalized_prediction": "صادق هدایت در پاریس درگذشت",
+        "scored_candidate": "صادق هدایت در پاریس درگذشت.",
+        "match_kind": "subsequence"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 157,
+        "completion_tokens": 71,
+        "cost_usd": 2.56e-05
+      }
+    },
+    {
+      "id": "peval-challenge-multihop-010",
+      "track": "challenge_multihop",
+      "prompt_hash": "054cb18f1ecd6154",
+      "prediction": "نیما یوشیج در روستای یوش، در استان مازندران به دنیا آمد.",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "مازندران"
+        ],
+        "normalized_prediction": "نیما یوشیج در روستای یوش در استان مازندران به دنیا آمد",
+        "scored_candidate": "نیما یوشیج در روستای یوش، در استان مازندران به دنیا آمد.",
+        "match_kind": "subsequence"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 181,
+        "completion_tokens": 108,
+        "cost_usd": 3.605e-05
+      }
+    },
+    {
+      "id": "peval-challenge-multihop-011",
+      "track": "challenge_multihop",
+      "prompt_hash": "4433df9bc84c22b0",
+      "prediction": "بلندترین قله‌ی ایران **دماوند** است. این قله در **رشته‌کوه البرز** و در **استان مازندران** (با نزدیکی به استان تهران) قرار دارد.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "max_words": true,
+          "required_any": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 131,
+        "completion_tokens": 196,
+        "cost_usd": 5.555e-05
+      }
+    },
+    {
+      "id": "peval-challenge-multihop-012",
+      "track": "challenge_multihop",
+      "prompt_hash": "6f9b97fd5d06d81d",
+      "prediction": "بزرگ‌ترین دریاچه‌ی داخلی ایران، **دریاچه‌ی ارومیه**، میان دو استان **آذربایجان شرقی** و **آذربایجان غربی** قرار دارد.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_any": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 117,
+        "completion_tokens": 177,
+        "cost_usd": 5.01e-05
+      }
+    },
+    {
+      "id": "peval-challenge-multihop-013",
+      "track": "challenge_multihop",
+      "prompt_hash": "a66927e1f75cb279",
+      "prediction": "خیام زادگاهش نیشابور است و امروز این شهر در استان خراسان رضوی قرار دارد.",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "خراسان رضوی"
+        ],
+        "normalized_prediction": "خیام زادگاهش نیشابور است و امروز این شهر در استان خراسان رضوی قرار دارد",
+        "scored_candidate": "خیام زادگاهش نیشابور است و امروز این شهر در استان خراسان رضوی قرار دارد.",
+        "match_kind": "subsequence"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 155,
+        "completion_tokens": 43,
+        "cost_usd": 1.85e-05
+      }
+    },
+    {
+      "id": "peval-challenge-multihop-014",
+      "track": "challenge_multihop",
+      "prompt_hash": "155310300e49af9a",
+      "prediction": "گاه‌شماری جلالی به نام **جلال‌الدین ملک‌شاه سلجوقی** نام‌گذاری شد و **عمر خیام**، شاعر و ریاضی‌دان بزرگ، در تنظیم آن نقش اصلی داشت.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "max_words": true,
+          "required_any": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 183,
+        "completion_tokens": 495,
+        "cost_usd": 0.0001329
+      }
+    },
+    {
+      "id": "peval-challenge-multihop-015",
+      "track": "challenge_multihop",
+      "prompt_hash": "508a619e31fb5ce6",
+      "prediction": "گنبد سلطانیه در **استان زنجان** قرار دارد و در دوره‌ی **ایلخانان مغول** و به فرمان **اولجایتو** ساخته شد.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "max_words": true,
+          "required_any": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 131,
+        "completion_tokens": 160,
+        "cost_usd": 4.655e-05
+      }
+    },
+    {
+      "id": "peval-challenge-multihop-016",
+      "track": "challenge_multihop",
+      "prompt_hash": "5c4be1e421880d36",
+      "prediction": "آرامگاه نظامی گنجوی، سراینده‌ی «خمسه» و «لیلی و مجنون»، در شهر گنجه قرار دارد و امروز در **جمهوری آذربایجان** است.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_any": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 135,
+        "completion_tokens": 136,
+        "cost_usd": 4.075e-05
+      }
+    },
+    {
+      "id": "peval-challenge-multihop-017",
+      "track": "challenge_multihop",
+      "prompt_hash": "3d591d8718037a95",
+      "prediction": "پسرخاله",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "پسرخاله",
+          "پسر خاله"
+        ],
+        "normalized_prediction": "پسرخاله",
+        "scored_candidate": "پسرخاله",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 176,
+        "completion_tokens": 106,
+        "cost_usd": 3.53e-05
+      }
+    },
+    {
+      "id": "peval-challenge-multihop-018",
+      "track": "challenge_multihop",
+      "prompt_hash": "90fafcc8970a48ae",
+      "prediction": "جاری",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "جاری"
+        ],
+        "normalized_prediction": "جاری",
+        "scored_candidate": "جاری",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 167,
+        "completion_tokens": 5,
+        "cost_usd": 9.6e-06
+      }
+    },
+    {
+      "id": "peval-challenge-multihop-019",
+      "track": "challenge_multihop",
+      "prompt_hash": "eef69a62612d686e",
+      "prediction": "باجناق",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "باجناق"
+        ],
+        "normalized_prediction": "باجناق",
+        "scored_candidate": "باجناق",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 176,
+        "completion_tokens": 193,
+        "cost_usd": 5.705e-05
+      }
+    },
+    {
+      "id": "peval-challenge-multihop-020",
+      "track": "challenge_multihop",
+      "prompt_hash": "e7377e81040f58c7",
+      "prediction": "دخترعمو",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "دخترعمو",
+          "دختر عمو"
+        ],
+        "normalized_prediction": "دخترعمو",
+        "scored_candidate": "دخترعمو",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 175,
+        "completion_tokens": 462,
+        "cost_usd": 0.00012425
+      }
+    },
+    {
+      "id": "peval-challenge-wordplay-001",
+      "track": "challenge_wordplay",
+      "prompt_hash": "93e953871c2fe6bf",
+      "prediction": "**جمله:** «او به خانه رفت و رفت خانه به او»\n\n**کلمه‌ها از آخر به اول:** او، به، خانه، رفت، و، رفت، خانه، به، او، که همان جمله اصلی است.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "forbidden": true,
+          "min_words": true,
+          "word_palindrome": true
+        },
+        "constraint_score": 1.0,
+        "scored_text": "او به خانه رفت و رفت خانه به او"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 161,
+        "completion_tokens": 457,
+        "cost_usd": 0.0001223
+      }
+    },
+    {
+      "id": "peval-challenge-wordplay-002",
+      "track": "challenge_wordplay",
+      "prompt_hash": "b4770c790a288a7c",
+      "prediction": "**گل سرخ خرس لگ**\n\nحروف آن (بدون فاصله): گ ل س ر خ خ ر س ل گ، که از هر دو طرف یکسان خوانده می‌شود و ۱۰ حرف دارد.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "letter_palindrome": true,
+          "min_letters": true
+        },
+        "constraint_score": 1.0,
+        "scored_text": "گل سرخ خرس لگ"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 136,
+        "completion_tokens": 2559,
+        "cost_usd": 0.00064655
+      }
+    },
+    {
+      "id": "peval-challenge-wordplay-003",
+      "track": "challenge_wordplay",
+      "prompt_hash": "a2609d0d01a7fed3",
+      "prediction": "**و به شهر رفتم امروز**\n\nتعداد حروف: و (۱) ← به (۲) ← شهر (۳) ← رفتم (۴) ← امروز (۵)",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "min_words": true,
+          "word_length_step": true
+        },
+        "constraint_score": 1.0,
+        "scored_text": "و به شهر رفتم امروز"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 206,
+        "completion_tokens": 5064,
+        "cost_usd": 0.0012763
+      }
+    },
+    {
+      "id": "peval-challenge-wordplay-004",
+      "track": "challenge_wordplay",
+      "prompt_hash": "c560a316d663b313",
+      "prediction": "از صبح زود، کوله‌پشتی‌ام را بستم و به سوی جاده راه افتادم.\nبه هر روستایی که رسیدم، مردمش با لبخندی گرم از من استقبال کردند.\nپیش از غروب، کنار رودخانه‌ای آرام اردو زدم.\nتماشای ستارگان در آسمان بی‌ابر، خستگی راه را از تنم بیرون برد.\nثانیه‌ها در سکوت کوه می‌گذشتند و دلم از آرامش لبریز می‌شد.\nجز خاطرات این سفر، چیزی با خود نبردم جز شوق دیدار مقصدهای تازه.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_any": true,
+          "line_count": true,
+          "line_initials": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 135,
+        "completion_tokens": 822,
+        "cost_usd": 0.00021225
+      }
+    },
+    {
+      "id": "peval-challenge-wordplay-005",
+      "track": "challenge_wordplay",
+      "prompt_hash": "8a2d7ea32df2aa41",
+      "prediction": "مهتاب آرام بر بام خانه‌ها می‌ریزد، در سکوتِ شب، روی زمین و آسمان\nهوای شب پر از بوی یاس است و نسیم آرام بر گیسوی درختان\nتنهایی ستاره‌ها تا صبح می‌درخشد، با دلی پر از امید و پیمان\nای شب، آرامشی بخش دل‌های خسته و بی‌پناهان\nبر لبِ پنجره نجوای عشق را می‌شنوم و دلِ بی‌قرارم شاد و خندان",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "line_count": true,
+          "line_initials": true,
+          "lines_end_with": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 149,
+        "completion_tokens": 1066,
+        "cost_usd": 0.00027395
+      }
+    },
+    {
+      "id": "peval-challenge-wordplay-006",
+      "track": "challenge_wordplay",
+      "prompt_hash": "6f26ee0c75de3b94",
+      "prediction": "اندیشه‌ام به آینده‌ای زیبا می‌اندیشد\nماندهام، اما دلم هنوز نمی‌خواهد خاموش شود\nیک شب خواهد آمد که غم از دلم جدا شود\nدلِ تشنه‌ام به آغوش زندگی می‌شتابد",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "forbidden_chars": true,
+          "line_count": true,
+          "line_initials": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 132,
+        "completion_tokens": 2229,
+        "cost_usd": 0.00056385
+      }
+    },
+    {
+      "id": "peval-challenge-wordplay-007",
+      "track": "challenge_wordplay",
+      "prompt_hash": "6965f42d1943a35e",
+      "prediction": "پایتخت، جایی زیبا و شلوغ است. کوه‌ها و هوای خوش به او جذابیت می‌دهد. غذای خوشمزه، موسیقی زیبا و میوه‌های تازه همه‌جا هست.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "min_words": true,
+          "required_any": true,
+          "forbidden_chars": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 161,
+        "completion_tokens": 2128,
+        "cost_usd": 0.00054005
+      }
+    },
+    {
+      "id": "peval-challenge-wordplay-008",
+      "track": "challenge_wordplay",
+      "prompt_hash": "66e474a7279d819e",
+      "prediction": "باران می‌بارد امشب\nشیشه‌ها پر از خاطره‌های کهنه\nقطره‌ها می‌چکند آرام",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_any": true,
+          "words_per_line": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 202,
+        "completion_tokens": 818,
+        "cost_usd": 0.0002146
+      }
+    },
+    {
+      "id": "peval-challenge-wordplay-009",
+      "track": "challenge_wordplay",
+      "prompt_hash": "95e9cdf23981d983",
+      "prediction": "تکاب",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "تکاب"
+        ],
+        "normalized_prediction": "تکاب",
+        "scored_candidate": "تکاب",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 180,
+        "completion_tokens": 218,
+        "cost_usd": 6.35e-05
+      }
+    },
+    {
+      "id": "peval-challenge-wordplay-010",
+      "track": "challenge_wordplay",
+      "prompt_hash": "aa6403e8bdd778ad",
+      "prediction": "اراک",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "اراک"
+        ],
+        "normalized_prediction": "اراک",
+        "scored_candidate": "اراک",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 178,
+        "completion_tokens": 180,
+        "cost_usd": 5.39e-05
+      }
+    },
+    {
+      "id": "peval-challenge-wordplay-011",
+      "track": "challenge_wordplay",
+      "prompt_hash": "76a9144df41be36c",
+      "prediction": "یزد",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "یزد"
+        ],
+        "normalized_prediction": "یزد",
+        "scored_candidate": "یزد",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 169,
+        "completion_tokens": 131,
+        "cost_usd": 4.12e-05
+      }
+    },
+    {
+      "id": "peval-challenge-wordplay-012",
+      "track": "challenge_wordplay",
+      "prompt_hash": "6ebdfad207493aab",
+      "prediction": "10",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "10"
+        ],
+        "normalized_prediction": "10",
+        "scored_candidate": "10",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 190,
+        "completion_tokens": 178,
+        "cost_usd": 5.4e-05
+      }
+    },
+    {
+      "id": "peval-challenge-wordplay-013",
+      "track": "challenge_wordplay",
+      "prompt_hash": "c8d66ddd9d5395d4",
+      "prediction": "3",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "3"
+        ],
+        "normalized_prediction": "3",
+        "scored_candidate": "3",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 173,
+        "completion_tokens": 133,
+        "cost_usd": 4.19e-05
+      }
+    },
+    {
+      "id": "peval-challenge-wordplay-014",
+      "track": "challenge_wordplay",
+      "prompt_hash": "72f88a0619665dd7",
+      "prediction": "7",
+      "score": 0.0,
+      "details": {
+        "accepted": [
+          "9"
+        ],
+        "normalized_prediction": "7",
+        "scored_candidate": "7",
+        "match_kind": "none"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 172,
+        "completion_tokens": 140,
+        "cost_usd": 4.36e-05
+      }
+    },
+    {
+      "id": "peval-challenge-wordplay-015",
+      "track": "challenge_wordplay",
+      "prompt_hash": "f69c40b3f2fe80e4",
+      "prediction": "11",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "11"
+        ],
+        "normalized_prediction": "11",
+        "scored_candidate": "11",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 168,
+        "completion_tokens": 296,
+        "cost_usd": 8.24e-05
+      }
+    },
+    {
+      "id": "peval-challenge-wordplay-016",
+      "track": "challenge_wordplay",
+      "prompt_hash": "e6f92fc30549b34f",
+      "prediction": "تاریکی",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "تاریکی",
+          "ظلمت",
+          "سیاهی",
+          "مه",
+          "دود"
+        ],
+        "normalized_prediction": "تاریکی",
+        "scored_candidate": "تاریکی",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 163,
+        "completion_tokens": 7,
+        "cost_usd": 9.9e-06
+      }
+    },
+    {
+      "id": "peval-challenge-wordplay-017",
+      "track": "challenge_wordplay",
+      "prompt_hash": "da698ccd2151ba05",
+      "prediction": "مهمانانِ مشتاقِ موسیقی، میزبانانِ مهربان، مدتی ماندند.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "min_words": true,
+          "max_words": true,
+          "word_initial": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 152,
+        "completion_tokens": 1450,
+        "cost_usd": 0.0003701
+      }
+    },
+    {
+      "id": "peval-challenge-wordplay-018",
+      "track": "challenge_wordplay",
+      "prompt_hash": "30d4dc89ff53ac2c",
+      "prediction": "**دوستان مهربان خندان جوان**",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "min_words": true,
+          "max_words": true,
+          "word_final": true
+        },
+        "constraint_score": 1.0,
+        "scored_text": "دوستان مهربان خندان جوان"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 145,
+        "completion_tokens": 853,
+        "cost_usd": 0.0002205
+      }
+    },
+    {
+      "id": "peval-challenge-wordplay-019",
+      "track": "challenge_wordplay",
+      "prompt_hash": "d504cff7ed4d3e2b",
+      "prediction": "سبزه‌ها در دشت می‌رویند\nبلبل‌ها با شادی می‌خوانند\nزیبایی بهار همه‌جا پیداست",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "line_initials": true,
+          "words_per_line": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 188,
+        "completion_tokens": 382,
+        "cost_usd": 0.0001049
+      }
+    },
+    {
+      "id": "peval-challenge-wordplay-020",
+      "track": "challenge_wordplay",
+      "prompt_hash": "10bf9a835efbb3b9",
+      "prediction": "5",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "5"
+        ],
+        "normalized_prediction": "5",
+        "scored_candidate": "5",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-haiku-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 181,
+        "completion_tokens": 322,
+        "cost_usd": 8.955e-05
+      }
+    }
+  ],
+  "rescored_at": "2026-12-25T13:46:34+00:00"
+}

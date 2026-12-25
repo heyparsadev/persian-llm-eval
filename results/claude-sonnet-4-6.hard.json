@@ -6,26 +6,26 @@
   "task_scores": {
     "hard_culture": {
       "score": 1.0,
-      "n": 26
+      "n": 28
     },
     "hard_instruction": {
       "score": 1.0,
-      "n": 23
+      "n": 30
     },
     "hard_math": {
-      "score": 0.9230769230769231,
-      "n": 26
+      "score": 0.9310344827586207,
+      "n": 29
     },
     "hard_reading": {
       "score": 1.0,
-      "n": 21
+      "n": 29
     },
     "hard_reasoning": {
-      "score": 0.95,
-      "n": 20
+      "score": 0.9310344827586207,
+      "n": 29
     }
   },
-  "overall_score": 0.9746153846153846,
+  "overall_score": 0.9724137931034482,
   "run_config": {
     "data": [
       "data/persian_eval_v1.hard.jsonl"
@@ -65,6 +65,25 @@
       }
     },
     {
+      "id": "peval-hard-reasoning-003",
+      "track": "hard_reasoning",
+      "prompt_hash": "aebd7186da730e27",
+      "prediction": "الف و ب",
+      "score": 0.0,
+      "details": {
+        "predicted_index": null,
+        "answer_index": 0,
+        "scored_candidate": "الف و ب"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-4-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 283,
+        "completion_tokens": 8,
+        "cost_usd": 0.0004845
+      }
+    },
+    {
       "id": "peval-hard-reasoning-004",
       "track": "hard_reasoning",
       "prompt_hash": "096f0117ed0a075b",
@@ -89,7 +108,8 @@
           "کاهش ۴ درصد",
           "کاهش 4 درصد",
           "-4 درصد",
-          "منفی 4 درصد"
+          "منفی 4 درصد",
+          "کاهش ۴ درصدی"
         ],
         "normalized_prediction": "4 درصد کاهش",
         "scored_candidate": "۴ درصد کاهش",
@@ -192,6 +212,30 @@
       }
     },
     {
+      "id": "peval-hard-instruction-001",
+      "track": "hard_instruction",
+      "prompt_hash": "b75af6ecbfa71d5c",
+      "prediction": "نتیجه: مطالعه گروهی به دانش‌آموزان کمک می‌کند تا از بازخورد یکدیگر بهره‌مند شوند و با تمرکز بیشتر بر مطالب دشوار، درک عمیق‌تری از موضوعات کسب کنند.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "forbidden": true,
+          "min_words": true,
+          "max_words": true,
+          "required_prefix": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-sonnet-4-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 181,
+        "completion_tokens": 106,
+        "cost_usd": 0.0010665
+      }
+    },
+    {
       "id": "peval-hard-instruction-002",
       "track": "hard_instruction",
       "prompt_hash": "586c398df424481f",
@@ -205,6 +249,29 @@
           "required_prefix": true
         },
         "constraint_score": 1.0
+      }
+    },
+    {
+      "id": "peval-hard-instruction-003",
+      "track": "hard_instruction",
+      "prompt_hash": "60507969623bb87d",
+      "prediction": "**امنیت رمز عبور**\n\nانتخاب یک **رمز عبور** قوی و منحصربه‌فرد، پایه‌ی امنیت دیجیتال است. فرآیند **احراز هویت** زمانی مطمئن‌تر می‌شود که رمز عبور شامل ترکیبی از حروف، نمادها و کاراکترهای متنوع باشد و به‌طور منظم تغییر کند.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "forbidden": true,
+          "min_words": true,
+          "max_words": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-sonnet-4-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 152,
+        "completion_tokens": 152,
+        "cost_usd": 0.001368
       }
     },
     {
@@ -272,6 +339,63 @@
       }
     },
     {
+      "id": "peval-hard-reasoning-005",
+      "track": "hard_reasoning",
+      "prompt_hash": "abde68d9d419c14e",
+      "prediction": "الف",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 0,
+        "answer_index": 0,
+        "scored_candidate": "الف"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-4-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 278,
+        "completion_tokens": 5,
+        "cost_usd": 0.0004545
+      }
+    },
+    {
+      "id": "peval-hard-reasoning-006",
+      "track": "hard_reasoning",
+      "prompt_hash": "3698887404f3200e",
+      "prediction": "ب)",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 1,
+        "answer_index": 1,
+        "scored_candidate": "ب)"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-4-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 211,
+        "completion_tokens": 6,
+        "cost_usd": 0.0003615
+      }
+    },
+    {
+      "id": "peval-hard-reasoning-007",
+      "track": "hard_reasoning",
+      "prompt_hash": "1a0992715fdb3689",
+      "prediction": "پ",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 2,
+        "answer_index": 2,
+        "scored_candidate": "پ"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-4-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 297,
+        "completion_tokens": 5,
+        "cost_usd": 0.000483
+      }
+    },
+    {
       "id": "peval-hard-reasoning-008",
       "track": "hard_reasoning",
       "prompt_hash": "99fb7a0f346ed044",
@@ -332,6 +456,25 @@
       }
     },
     {
+      "id": "peval-hard-reasoning-013",
+      "track": "hard_reasoning",
+      "prompt_hash": "eacae3e169cd997c",
+      "prediction": "الف",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 0,
+        "answer_index": 0,
+        "scored_candidate": "الف"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-4-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 259,
+        "completion_tokens": 5,
+        "cost_usd": 0.000426
+      }
+    },
+    {
       "id": "peval-hard-reasoning-015",
       "track": "hard_reasoning",
       "prompt_hash": "c4c647232d2816f8",
@@ -341,6 +484,25 @@
         "predicted_index": 2,
         "answer_index": 0,
         "scored_candidate": "پ"
+      }
+    },
+    {
+      "id": "peval-hard-reasoning-016",
+      "track": "hard_reasoning",
+      "prompt_hash": "3a213485ad026b9f",
+      "prediction": "ت",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 3,
+        "answer_index": 3,
+        "scored_candidate": "ت"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-4-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 240,
+        "completion_tokens": 5,
+        "cost_usd": 0.0003975
       }
     },
     {
@@ -380,6 +542,25 @@
       }
     },
     {
+      "id": "peval-hard-reasoning-020",
+      "track": "hard_reasoning",
+      "prompt_hash": "67cb27480f3be4f7",
+      "prediction": "ت",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 3,
+        "answer_index": 3,
+        "scored_candidate": "ت"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-4-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 273,
+        "completion_tokens": 5,
+        "cost_usd": 0.000447
+      }
+    },
+    {
       "id": "peval-hard-reasoning-021",
       "track": "hard_reasoning",
       "prompt_hash": "fb38ddc5929b1650",
@@ -413,6 +594,44 @@
         "predicted_index": 2,
         "answer_index": 2,
         "scored_candidate": "پ"
+      }
+    },
+    {
+      "id": "peval-hard-reasoning-024",
+      "track": "hard_reasoning",
+      "prompt_hash": "e4df4303533ca997",
+      "prediction": "ت",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 3,
+        "answer_index": 3,
+        "scored_candidate": "ت"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-4-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 239,
+        "completion_tokens": 5,
+        "cost_usd": 0.000396
+      }
+    },
+    {
+      "id": "peval-hard-reasoning-025",
+      "track": "hard_reasoning",
+      "prompt_hash": "e495aa1565b34114",
+      "prediction": "فوتبال فقط: ۱۲ - ۵ = ۷\nوالیبال فقط: ۹ - ۵ = ۴\nجمع: ۷ + ۴ = ۱۱\n\nالف",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 0,
+        "answer_index": 0,
+        "scored_candidate": "الف"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-4-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 199,
+        "completion_tokens": 72,
+        "cost_usd": 0.0008385
       }
     },
     {
@@ -533,7 +752,10 @@
           "۲.۶۷",
           "2.67",
           "۲ و ۲/۳ ساعت",
-          "2 و ۲/۳"
+          "2 و ۲/۳",
+          "دو و دوسوم",
+          "۲ و دو سوم",
+          "۲ و دوسوم"
         ],
         "normalized_prediction": "8/3",
         "scored_candidate": "۸/۳",
@@ -710,6 +932,30 @@
       }
     },
     {
+      "id": "peval-hard-math-017",
+      "track": "hard_math",
+      "prompt_hash": "3b19fbea2d641329",
+      "prediction": "65",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "۶۵",
+          "65",
+          "شصت و پنج"
+        ],
+        "normalized_prediction": "65",
+        "scored_candidate": "65",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-4-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 213,
+        "completion_tokens": 5,
+        "cost_usd": 0.000357
+      }
+    },
+    {
       "id": "peval-hard-math-018",
       "track": "hard_math",
       "prompt_hash": "5833aa4d140e1cdc",
@@ -726,6 +972,30 @@
         "normalized_prediction": "154",
         "scored_candidate": "۱۵۴",
         "match_kind": "exact"
+      }
+    },
+    {
+      "id": "peval-hard-math-019",
+      "track": "hard_math",
+      "prompt_hash": "8e073df6c553b296",
+      "prediction": "1/6",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "۱/۶",
+          "1/6",
+          "یک ششم"
+        ],
+        "normalized_prediction": "1/6",
+        "scored_candidate": "1/6",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-4-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 241,
+        "completion_tokens": 7,
+        "cost_usd": 0.000414
       }
     },
     {
@@ -823,6 +1093,30 @@
       }
     },
     {
+      "id": "peval-hard-math-025",
+      "track": "hard_math",
+      "prompt_hash": "fca13caa1f2e6667",
+      "prediction": "۲۵ متر",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "۲۵",
+          "25",
+          "بیست و پنج"
+        ],
+        "normalized_prediction": "25 متر",
+        "scored_candidate": "۲۵ متر",
+        "match_kind": "subsequence"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-4-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 176,
+        "completion_tokens": 11,
+        "cost_usd": 0.0003465
+      }
+    },
+    {
       "id": "peval-hard-math-026",
       "track": "hard_math",
       "prompt_hash": "735353fd58efddd1",
@@ -902,6 +1196,26 @@
       }
     },
     {
+      "id": "peval-hard-reading-006",
+      "track": "hard_reading",
+      "prompt_hash": "37f67f7fd7d1b1ab",
+      "prediction": "خواب کافی و حمایت تحصیلی خانواده، متغیرهای مخدوش‌کننده‌ای هستند که رابطه علّی صبحانه با نمره را زیر سوال می‌برند.",
+      "score": 1.0,
+      "details": {
+        "ideas": [
+          true,
+          true
+        ]
+      },
+      "meta": {
+        "served_model": "claude-sonnet-4-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 335,
+        "completion_tokens": 78,
+        "cost_usd": 0.0010875
+      }
+    },
+    {
       "id": "peval-hard-reading-007",
       "track": "hard_reading",
       "prompt_hash": "4fb7f8a03b887ef0",
@@ -926,6 +1240,26 @@
       }
     },
     {
+      "id": "peval-hard-reading-009",
+      "track": "hard_reading",
+      "prompt_hash": "54167c9a52d9712b",
+      "prediction": "دیر باز شدن قفل در ورودی پارک.",
+      "score": 1.0,
+      "details": {
+        "ideas": [
+          true,
+          true
+        ]
+      },
+      "meta": {
+        "served_model": "claude-sonnet-4-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 307,
+        "completion_tokens": 23,
+        "cost_usd": 0.000633
+      }
+    },
+    {
       "id": "peval-hard-reading-010",
       "track": "hard_reading",
       "prompt_hash": "0340db5dbb0bdfb4",
@@ -935,6 +1269,25 @@
         "ideas": [
           true
         ]
+      }
+    },
+    {
+      "id": "peval-hard-reading-011",
+      "track": "hard_reading",
+      "prompt_hash": "d7e7b7a554d470ec",
+      "prediction": "جلسه فاقد حد نصاب قانونی بوده، پس تصمیم رد پروژه فاقد اعتبار و باطل است.",
+      "score": 1.0,
+      "details": {
+        "ideas": [
+          true
+        ]
+      },
+      "meta": {
+        "served_model": "claude-sonnet-4-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 304,
+        "completion_tokens": 53,
+        "cost_usd": 0.0008535
       }
     },
     {
@@ -960,6 +1313,45 @@
         "ideas": [
           true
         ]
+      }
+    },
+    {
+      "id": "peval-hard-reading-014",
+      "track": "hard_reading",
+      "prompt_hash": "a4bc9d9496b324f7",
+      "prediction": "مغالطه علیت کاذب (Post hoc / رابطه علّی اشتباه بین دو متغیر بی‌ارتباط)",
+      "score": 1.0,
+      "details": {
+        "ideas": [
+          true
+        ]
+      },
+      "meta": {
+        "served_model": "claude-sonnet-4-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 362,
+        "completion_tokens": 50,
+        "cost_usd": 0.000918
+      }
+    },
+    {
+      "id": "peval-hard-reading-015",
+      "track": "hard_reading",
+      "prompt_hash": "7b6b72ace4eb6910",
+      "prediction": "نبود قطعه یدکی در بازار.",
+      "score": 1.0,
+      "details": {
+        "ideas": [
+          true,
+          true
+        ]
+      },
+      "meta": {
+        "served_model": "claude-sonnet-4-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 275,
+        "completion_tokens": 19,
+        "cost_usd": 0.000555
       }
     },
     {
@@ -1074,6 +1466,25 @@
       }
     },
     {
+      "id": "peval-hard-reading-025",
+      "track": "hard_reading",
+      "prompt_hash": "8b16a61db10804d8",
+      "prediction": "کاربرانی که روی عناوین سوالی کلیک می‌کردند از قبل کنجکاوتر بودند، نه اینکه خود عنوان سوالی باعث ماندن بیشتر می‌شد؛ پس تغییر همه عناوین این مزیت انتخابی را از بین برد.",
+      "score": 1.0,
+      "details": {
+        "ideas": [
+          true
+        ]
+      },
+      "meta": {
+        "served_model": "claude-sonnet-4-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 341,
+        "completion_tokens": 111,
+        "cost_usd": 0.001344
+      }
+    },
+    {
       "id": "peval-hard-reading-026",
       "track": "hard_reading",
       "prompt_hash": "a830cd773d146d90",
@@ -1095,6 +1506,68 @@
         "ideas": [
           true
         ]
+      }
+    },
+    {
+      "id": "peval-hard-reading-029",
+      "track": "hard_reading",
+      "prompt_hash": "bdd6454a9ee1ed15",
+      "prediction": "افزایش درآمد ناشی از گران‌شدن قیمت بوده نه بهبود عملکرد، چون تعداد مشتریان و فروش واقعی کاهش یافته است.",
+      "score": 1.0,
+      "details": {
+        "ideas": [
+          true
+        ]
+      },
+      "meta": {
+        "served_model": "claude-sonnet-4-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 278,
+        "completion_tokens": 70,
+        "cost_usd": 0.000942
+      }
+    },
+    {
+      "id": "peval-hard-reading-030",
+      "track": "hard_reading",
+      "prompt_hash": "a81499752114e4ea",
+      "prediction": "تیم‌های حریف در بازی‌های خارج از خانه قوی‌تر بوده‌اند یا تیم در سفرهای طولانی خسته‌تر شده است.",
+      "score": 1.0,
+      "details": {
+        "ideas": [
+          true
+        ]
+      },
+      "meta": {
+        "served_model": "claude-sonnet-4-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 291,
+        "completion_tokens": 66,
+        "cost_usd": 0.0009315
+      }
+    },
+    {
+      "id": "peval-hard-instruction-005",
+      "track": "hard_instruction",
+      "prompt_hash": "8cf61830fc209cfb",
+      "prediction": "درک می‌کنم که قطعی اینترنت آزاردهنده است. موضوع شما را پیگیری می‌کنیم و در اسرع وقت یک راهکار مناسب برای رفع این مشکل ارائه خواهیم داد.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "forbidden": true,
+          "min_words": true,
+          "max_words": true,
+          "required_prefix": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-sonnet-4-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 181,
+        "completion_tokens": 90,
+        "cost_usd": 0.0009465
       }
     },
     {
@@ -1252,6 +1725,31 @@
       }
     },
     {
+      "id": "peval-hard-instruction-015",
+      "track": "hard_instruction",
+      "prompt_hash": "6087f8eb6de38767",
+      "prediction": "استاد گرامی،\n\nبا پایان این نیمسال، از راهنمایی‌های ارزشمند و صبر بی‌دریغ شما سپاسگزارم. حضور شما در این مسیر علمی، انگیزه‌ای ماندگار در ذهن و قلبم برجای گذاشت.\n\nارادتمند شما",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "forbidden": true,
+          "min_words": true,
+          "max_words": true,
+          "required_prefix": true,
+          "required_suffix": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-sonnet-4-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 203,
+        "completion_tokens": 119,
+        "cost_usd": 0.001197
+      }
+    },
+    {
       "id": "peval-hard-instruction-016",
       "track": "hard_instruction",
       "prompt_hash": "c2e582d6330f9b42",
@@ -1371,6 +1869,30 @@
       }
     },
     {
+      "id": "peval-hard-instruction-023",
+      "track": "hard_instruction",
+      "prompt_hash": "de3288936601191e",
+      "prediction": "جناب آقای دکتر رضایی، با احترام از شما دعوت می‌کنیم در یک گفت‌وگوی صمیمی در پادکست ما شرکت کنید. حضور شما می‌تواند تجربه ارزشمندی برای مخاطبان ما باشد و مشتاقانه منتظر پاسخ شما هستیم.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "forbidden": true,
+          "min_words": true,
+          "max_words": true,
+          "starts_with": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-sonnet-4-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 229,
+        "completion_tokens": 127,
+        "cost_usd": 0.001296
+      }
+    },
+    {
       "id": "peval-hard-instruction-024",
       "track": "hard_instruction",
       "prompt_hash": "37881b5226cd75e0",
@@ -1436,6 +1958,54 @@
           "required_prefix": true
         },
         "constraint_score": 1.0
+      }
+    },
+    {
+      "id": "peval-hard-instruction-028",
+      "track": "hard_instruction",
+      "prompt_hash": "1506f36662da97f1",
+      "prediction": "پیرو ایمیل شما، جزئیات تکمیلی گزارش مربوطه به پیوست ارسال می‌گردد. خلاصه اجرایی، داده‌های آماری و نتایج تحلیلی در سند پیوست‌شده درج شده است. امیدوارم اطلاعات ارائه‌شده راهگشا باشد.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "forbidden": true,
+          "min_words": true,
+          "max_words": true,
+          "required_prefix": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-sonnet-4-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 231,
+        "completion_tokens": 127,
+        "cost_usd": 0.001299
+      }
+    },
+    {
+      "id": "peval-hard-instruction-029",
+      "track": "hard_instruction",
+      "prompt_hash": "1bcc3d9d85f5b112",
+      "prediction": "همکاران گرامی،\n\nشما را به یک نشست **هم‌فکری** صمیمانه درباره **فرهنگ سازمانی** دعوت می‌کنیم. این فرصتی است تا ایده‌ها و دیدگاه‌های ارزشمند خود را با یکدیگر به اشتراک بگذاریم و آینده‌ای بهتر برای سازمانمان بسازیم.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "forbidden": true,
+          "min_words": true,
+          "max_words": true,
+          "required_prefix": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-sonnet-4-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 213,
+        "completion_tokens": 145,
+        "cost_usd": 0.001407
       }
     },
     {
@@ -1549,6 +2119,25 @@
         "predicted_index": 1,
         "answer_index": 1,
         "scored_candidate": "ب"
+      }
+    },
+    {
+      "id": "peval-hard-culture-015",
+      "track": "hard_culture",
+      "prompt_hash": "b8f9b863a62fa9e8",
+      "prediction": "پ",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 2,
+        "answer_index": 2,
+        "scored_candidate": "پ"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-4-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 266,
+        "completion_tokens": 5,
+        "cost_usd": 0.0004365
       }
     },
     {
@@ -1672,6 +2261,25 @@
       }
     },
     {
+      "id": "peval-hard-culture-026",
+      "track": "hard_culture",
+      "prompt_hash": "55ac5229a659ee99",
+      "prediction": "ب",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 1,
+        "answer_index": 1,
+        "scored_candidate": "ب"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-4-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 217,
+        "completion_tokens": 5,
+        "cost_usd": 0.000363
+      }
+    },
+    {
       "id": "peval-hard-culture-027",
       "track": "hard_culture",
       "prompt_hash": "95a36de04dad9100",
@@ -1721,182 +2329,13 @@
     }
   ],
   "scoring_version": 2,
-  "rescored_at": "2026-12-24T11:10:46+00:00",
+  "rescored_at": "2026-12-25T13:46:35+00:00",
   "dataset_version": "1.2",
-  "outdated_samples": [
+  "top_ups": [
     {
-      "id": "peval-hard-reasoning-003",
-      "track": "hard_reasoning",
-      "prompt_hash": "57cd27c21afff137",
-      "prediction": "الف و ب"
-    },
-    {
-      "id": "peval-hard-instruction-001",
-      "track": "hard_instruction",
-      "prompt_hash": "48a7b8ebef236fb3",
-      "prediction": "نتیجه: مطالعه گروهی یکی از روش‌های مؤثر یادگیری است که مزایای چشمگیری برای دانش‌آموزان و دانشجویان دارد. در این شیوه، هر فرد می‌تواند بازخورد فوری از سایر اعضای گروه دریافت کند و نقاط ضعف خود را سریع‌تر شناسایی نماید. این بازخورد متقابل باعث می‌شود مطالب پیچیده با درک عمیق‌تری فراگرفته شوند.\n\nهمچنین، وقتی افراد در یک محیط گروهی مطالعه می‌کنند، سطح تمرکز آن‌ها افزایش می‌یابد؛ زیرا حضور"
-    },
-    {
-      "id": "peval-hard-instruction-003",
-      "track": "hard_instruction",
-      "prompt_hash": "848da38d9205208b",
-      "prediction": "## امنیت رمز عبور\n\n**رمز عبور** یکی از مهم‌ترین ابزارهای حفاظت از اطلاعات شخصی و حساب‌های کاربری است. انتخاب یک رمز عبور قوی و منحصربه‌فرد می‌تواند از دسترسی غیرمجاز به اطلاعات شما جلوگیری کند.\n\n### ویژگی‌های یک رمز عبور مناسب\n\n- ترکیبی از حروف بزرگ و کوچک، اعداد و نمادهای خاص باشد\n- به اندازه کافی طولانی باشد\n- از کلمات ساده و قابل حدس مانند نام یا تاریخ تولد پرهیز شود\n- برای هر حسا"
-    },
-    {
-      "id": "peval-hard-reasoning-005",
-      "track": "hard_reasoning",
-      "prompt_hash": "6196a0a2246d2814",
-      "prediction": "الف"
-    },
-    {
-      "id": "peval-hard-reasoning-006",
-      "track": "hard_reasoning",
-      "prompt_hash": "182def9d42c6231a",
-      "prediction": "ب"
-    },
-    {
-      "id": "peval-hard-reasoning-007",
-      "track": "hard_reasoning",
-      "prompt_hash": "61852602551bfdf9",
-      "prediction": "پ"
-    },
-    {
-      "id": "peval-hard-reasoning-013",
-      "track": "hard_reasoning",
-      "prompt_hash": "bbc03083d7e96af8",
-      "prediction": "الف"
-    },
-    {
-      "id": "peval-hard-reasoning-016",
-      "track": "hard_reasoning",
-      "prompt_hash": "a709659ab03ec9ad",
-      "prediction": "ت"
-    },
-    {
-      "id": "peval-hard-reasoning-020",
-      "track": "hard_reasoning",
-      "prompt_hash": "31235bd618e9e259",
-      "prediction": "ت"
-    },
-    {
-      "id": "peval-hard-reasoning-024",
-      "track": "hard_reasoning",
-      "prompt_hash": "4d3ff560d127fb02",
-      "prediction": "ت"
-    },
-    {
-      "id": "peval-hard-reasoning-025",
-      "track": "hard_reasoning",
-      "prompt_hash": "b6942f68f7880544",
-      "prediction": "با استفاده از اصل شمول و طرد:\n\n- فقط فوتبال: ۱۲ - ۵ = ۷\n- فقط والیبال: ۹ - ۵ = ۴\n- فقط یکی از دو ورزش: ۷ + ۴ = **۱۱**\n\n**الف**"
-    },
-    {
-      "id": "peval-hard-math-017",
-      "track": "hard_math",
-      "prompt_hash": "5f00fe49c465a2f0",
-      "prediction": "۳۰"
-    },
-    {
-      "id": "peval-hard-math-019",
-      "track": "hard_math",
-      "prompt_hash": "aecc0cf4514c3a61",
-      "prediction": "۱/۳"
-    },
-    {
-      "id": "peval-hard-math-025",
-      "track": "hard_math",
-      "prompt_hash": "0de640d64ebb1da3",
-      "prediction": "۵ متر"
-    },
-    {
-      "id": "peval-hard-reading-006",
-      "track": "hard_reading",
-      "prompt_hash": "b1f6be62017255cd",
-      "prediction": "خانواده‌های منظم با حمایت تحصیلی بیشتر و خواب کافی."
-    },
-    {
-      "id": "peval-hard-reading-009",
-      "track": "hard_reading",
-      "prompt_hash": "2c3a4a27a7d0f788",
-      "prediction": "دیر باز شدن قفل در ورودی پارک"
-    },
-    {
-      "id": "peval-hard-reading-011",
-      "track": "hard_reading",
-      "prompt_hash": "9fcf6624c3712f2a",
-      "prediction": "چون نصاب جلسه (حد نصاب رسمیت) رعایت نشده، رأی‌گیری فاقد اعتبار است و رد پروژه از نظر آیین‌نامه باطل می‌باشد."
-    },
-    {
-      "id": "peval-hard-reading-014",
-      "track": "hard_reading",
-      "prompt_hash": "30fb414932c86128",
-      "prediction": "خطای همبستگی کاذب (فرض رابطه علّی میان دو متغیر مستقل)"
-    },
-    {
-      "id": "peval-hard-reading-015",
-      "track": "hard_reading",
-      "prompt_hash": "f128e3f3c5751eca",
-      "prediction": "نبود قطعه یدکی در بازار."
-    },
-    {
-      "id": "peval-hard-reading-025",
-      "track": "hard_reading",
-      "prompt_hash": "257217bb4a5036fa",
-      "prediction": "کاربران به خاطر محتوای جذاب‌تر آن صفحه‌ها می‌ماندند، نه صرفاً به دلیل سوالی بودن عنوان؛ تغییر فرم عنوان بدون بهبود محتوا تأثیری نداشت."
-    },
-    {
-      "id": "peval-hard-reading-029",
-      "track": "hard_reading",
-      "prompt_hash": "a505b145b46873dc",
-      "prediction": "افزایش درآمد ناشی از گران‌شدن قیمت بوده نه بهبود عملکرد، چون تعداد مشتریان و فروش واقعی کاهش یافته است."
-    },
-    {
-      "id": "peval-hard-reading-030",
-      "track": "hard_reading",
-      "prompt_hash": "12ae1bde5b990b20",
-      "prediction": "تیم‌های حریف در بازی‌های خارج از خانه قوی‌تر بوده‌اند، یا عوامل دیگری مانند خستگی سفر، داوری، یا آب‌وهوا نقش داشته‌اند، نه خود زمین خانگی."
-    },
-    {
-      "id": "peval-hard-instruction-005",
-      "track": "hard_instruction",
-      "prompt_hash": "487d407ac60c4758",
-      "prediction": "درک می‌کنم که قطعی اینترنت آزاردهنده است. موضوع شما را پیگیری می‌کنیم و در اسرع وقت راهکار مناسبی ارائه خواهیم داد. از صبر و شکیبایی شما سپاسگزاریم."
-    },
-    {
-      "id": "peval-hard-instruction-015",
-      "track": "hard_instruction",
-      "prompt_hash": "bbe00ac3809f7fa9",
-      "prediction": "استاد گرامی،\n\nاز راهنمایی‌های ارزشمند شما در طول این نیمسال سپاسگزارم. حضور پرمهر و دانش شما چراغ راه من بود و آموخته‌هایم را برای همیشه گرامی خواهم داشت.\n\nارادتمند شما"
-    },
-    {
-      "id": "peval-hard-instruction-023",
-      "track": "hard_instruction",
-      "prompt_hash": "a98ccaa4c5ea80fb",
-      "prediction": "جناب آقای محترم، با احترام از شما دعوت می‌کنیم در یک گفت‌وگوی تخصصی در قالب پادکست ما شرکت کنید. حضور شما می‌تواند ارزش بسیاری برای مخاطبان ما داشته باشد. منتظر پاسخ شما هستیم."
-    },
-    {
-      "id": "peval-hard-instruction-028",
-      "track": "hard_instruction",
-      "prompt_hash": "586a8591f1893496",
-      "prediction": "پیرو ایمیل شما، جزئیات تکمیلی مربوط به گزارش درخواستی در فایل پیوست ارسال شده است. لطفاً مستندات ضمیمه را مطالعه فرمایید و در صورت نیاز به توضیحات بیشتر، اطلاع دهید."
-    },
-    {
-      "id": "peval-hard-instruction-029",
-      "track": "hard_instruction",
-      "prompt_hash": "ae7c22cf33030f9d",
-      "prediction": "همکاران گرامی،\n\nشما را به یک نشست **هم‌فکری** صمیمانه درباره **فرهنگ سازمانی** دعوت می‌کنیم. این فرصتی است تا ایده‌ها و پیشنهادهای ارزشمند خود را با یکدیگر در میان بگذاریم و آینده‌ای بهتر برای سازمانمان بسازیم."
-    },
-    {
-      "id": "peval-hard-culture-015",
-      "track": "hard_culture",
-      "prompt_hash": "fcaec6767745bac0",
-      "prediction": "پ"
-    },
-    {
-      "id": "peval-hard-culture-026",
-      "track": "hard_culture",
-      "prompt_hash": "8000a2ee5dba7679",
-      "prediction": "ب"
+      "timestamp": "2026-12-24T23:35:29+00:00",
+      "items": 29,
+      "cost_usd": 0.02205
     }
   ],
   "dropped_samples": [

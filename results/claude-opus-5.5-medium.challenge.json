@@ -6,7 +6,7 @@
   "task_scores": {
     "challenge_ambiguity": {
       "score": 1.0,
-      "n": 10
+      "n": 20
     },
     "challenge_grounding": {
       "score": 1.0,
@@ -14,7 +14,7 @@
     },
     "challenge_multihop": {
       "score": 1.0,
-      "n": 17
+      "n": 20
     },
     "challenge_premise": {
       "score": 0.9,
@@ -44,9 +44,9 @@
   "timestamp": "2026-10-08T14:59:14+00:00",
   "usage": {
     "calls": 100,
-    "prompt_tokens": 19607,
-    "completion_tokens": 21228,
-    "cost_usd": 0.251494,
+    "prompt_tokens": 19815,
+    "completion_tokens": 18828,
+    "cost_usd": 0.22791,
     "empty_predictions": 0,
     "truncated": 0,
     "item_errors": 0,
@@ -981,6 +981,27 @@
       }
     },
     {
+      "id": "peval-challenge-ambiguity-001",
+      "track": "challenge_ambiguity",
+      "prompt_hash": "1f519a31d89edcb6",
+      "prediction": "واژه‌ی «شیر» بدون جمله می‌تواند این معناها را داشته باشد:\n\n۱. **شیر (جانور):** درنده‌ای از گربه‌سانان.\n۲. **شیر (نوشیدنی):** مایع سفیدی که پستانداران ماده تولید می‌کنند.\n۳. **شیر (آب/گاز):** وسیله‌ای برای باز و بسته کردن جریان آب یا گاز.\n۴. **شیر (مجازی):** انسان دلیر و نیرومند.\n۵. **شیر (سکه):** یک روی سکه در بازی «شیر یا خط».",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "max_words": true,
+          "required_any": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-opus-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 173,
+        "completion_tokens": 342,
+        "cost_usd": 0.003766
+      }
+    },
+    {
       "id": "peval-challenge-ambiguity-002",
       "track": "challenge_ambiguity",
       "prompt_hash": "b26cc36b74a16596",
@@ -997,6 +1018,27 @@
         "prompt_tokens": 261,
         "completion_tokens": 5,
         "cost_usd": 0.000572
+      }
+    },
+    {
+      "id": "peval-challenge-ambiguity-003",
+      "track": "challenge_ambiguity",
+      "prompt_hash": "e511e7910017cc7a",
+      "prediction": "- **کِرم**: جانور کوچک و نرم‌تنِ بی‌پا (مثل کرم خاکی). در محاوره، «کرم داشتن/ریختن» یعنی آزار رساندن یا شیطنت عمدی.\n- **کَرَم**: بخشندگی، جوانمردی و لطف.\n- **کِرِم**: مادهٔ آرایشی یا بهداشتی (کرم دست)، خامه یا دسرِ خامه‌ای، و نیز رنگ نخودیِ روشن.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "max_words": true,
+          "required_any": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-opus-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 173,
+        "completion_tokens": 387,
+        "cost_usd": 0.004216
       }
     },
     {
@@ -1019,6 +1061,27 @@
       }
     },
     {
+      "id": "peval-challenge-ambiguity-005",
+      "track": "challenge_ambiguity",
+      "prompt_hash": "fa47f7c8997512d3",
+      "prediction": "- **سیر** (sir): گیاه و ادویه‌ی تند و بودار\n- **سیر** (sir): پُر و بی‌نیاز از خوردن؛ مجازاً «خسته و بیزار» (از چیزی سیر شدن)\n- **سیر** (sir): پُررنگ و تیره (آبی سیر)\n- **سیر** (sir): واحد قدیمی وزن، حدود ۷۵ گرم\n- **سِیر** (seyr): گردش و تماشا (سیر و سیاحت)\n- **سِیر** (seyr): روند و جریان (سیر تاریخی)\n- **سِیر** (seyr): سفر معنوی در عرفان (سیر و سلوک)",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "max_words": true,
+          "required_any": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-opus-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 173,
+        "completion_tokens": 439,
+        "cost_usd": 0.004736
+      }
+    },
+    {
       "id": "peval-challenge-ambiguity-006",
       "track": "challenge_ambiguity",
       "prompt_hash": "d28082331c710b05",
@@ -1035,6 +1098,27 @@
         "prompt_tokens": 257,
         "completion_tokens": 16,
         "cost_usd": 0.000674
+      }
+    },
+    {
+      "id": "peval-challenge-ambiguity-007",
+      "track": "challenge_ambiguity",
+      "prompt_hash": "16a08d4f19c3a083",
+      "prediction": "**«گل» بدون اِعراب می‌تواند این معناها را داشته باشد:**\n\n1. **گُل**: بخش رنگین و معطر گیاه، شکوفه (مثل گل سرخ).\n2. **گُل**: امتیازی که در فوتبال و ورزش‌های مشابه با ورود توپ به دروازه به دست می‌آید.\n3. **گِل**: مخلوط خاک و آب؛ لای و خاکِ نرم و شکل‌پذیر (مثل گِل کوزه‌گری).\n\nهمچنین «گُل» در ترکیب‌های کنایی دیده می‌شود، مانند «گل کردن» به معنای مشهور یا آشکار شدن.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "max_words": true,
+          "required_any": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-opus-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 172,
+        "completion_tokens": 538,
+        "cost_usd": 0.005724
       }
     },
     {
@@ -1057,6 +1141,27 @@
       }
     },
     {
+      "id": "peval-challenge-ambiguity-009",
+      "track": "challenge_ambiguity",
+      "prompt_hash": "2a3ab25761f90a6e",
+      "prediction": "- **کَشتی**: ناو و قایقِ بزرگ (ship)\n- **کُشتی**: ورزشِ کشتی (wrestling)\n- **کُشتی**: فعلِ «کشتن»، یعنی «تو کشتی» (you killed)\n- **کُشتی**: کمربندِ مقدسِ زرتشتیان (هم‌چنین «کُستی»)\n- **کِشتی**: «کِشت» با «یِ» نکره، یعنی «یک کِشت/زراعت» (کم‌کاربردتر)",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "max_words": true,
+          "required_any": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-opus-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 174,
+        "completion_tokens": 578,
+        "cost_usd": 0.006128
+      }
+    },
+    {
       "id": "peval-challenge-ambiguity-010",
       "track": "challenge_ambiguity",
       "prompt_hash": "59848128c3e0ccf2",
@@ -1073,6 +1178,27 @@
         "prompt_tokens": 208,
         "completion_tokens": 46,
         "cost_usd": 0.000876
+      }
+    },
+    {
+      "id": "peval-challenge-ambiguity-011",
+      "track": "challenge_ambiguity",
+      "prompt_hash": "8a0fa087a3b6133e",
+      "prediction": "**«ملک» بدون اِعراب:**\n\n- **مِلک**: دارایی، زمین، خانه یا مستغلات (مثل «مِلکِ شخصی»)\n- **مُلک**: سرزمین، کشور؛ پادشاهی و فرمانروایی\n- **مَلِک**: پادشاه، فرمانروا؛ همچنین نام یا نام‌خانوادگی\n- **مَلَک**: فرشته",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "max_words": true,
+          "required_any": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-opus-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 173,
+        "completion_tokens": 272,
+        "cost_usd": 0.003066
       }
     },
     {
@@ -1095,6 +1221,27 @@
       }
     },
     {
+      "id": "peval-challenge-ambiguity-013",
+      "track": "challenge_ambiguity",
+      "prompt_hash": "a85890bbbd1c3665",
+      "prediction": "- **کَرد**: فعل گذشته از «کردن» (انجام داد، ساخت)\n- **کُرد**: فرد یا قوم کُرد\n- **کُرد** (کهن): چوپان، صحرانشین\n- **کَرد**: کَرت، قطعه‌ای از زمین کشاورزی\n- **کِرد** (کهن): کار، عمل، کردار",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "max_words": true,
+          "required_any": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-opus-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 173,
+        "completion_tokens": 415,
+        "cost_usd": 0.004496
+      }
+    },
+    {
       "id": "peval-challenge-ambiguity-014",
       "track": "challenge_ambiguity",
       "prompt_hash": "f99d6ff921fc9589",
@@ -1111,6 +1258,27 @@
         "prompt_tokens": 204,
         "completion_tokens": 4,
         "cost_usd": 0.000448
+      }
+    },
+    {
+      "id": "peval-challenge-ambiguity-015",
+      "track": "challenge_ambiguity",
+      "prompt_hash": "36395b4f1d93ae2c",
+      "prediction": "۱. **عضو بدن**: بالای بازو، کتف («شانه‌اش درد می‌کند»)\n۲. **ابزار مو**: وسیله‌ی مرتب‌کردن مو، و «شانه کردن» به معنای مرتب‌کردن مو\n۳. **شانه‌ی عسل**: خانه‌های مومی زنبور\n۴. **شانه‌ی تخم‌مرغ**: ظرف یا جعبه‌ی تخم‌مرغ\n۵. **شانه‌ی فشنگ**: خشاب\n۶. **شانه‌ی جاده**: حاشیه‌ی کنار جاده\n۷. **ابزار بافندگی**: دفتین یا شانه‌ی دستگاه بافت\n۸. **ابزار کشاورزی**: چنگک یا شن‌کش",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "max_words": true,
+          "required_any": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-opus-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 173,
+        "completion_tokens": 624,
+        "cost_usd": 0.006586
       }
     },
     {
@@ -1133,6 +1301,27 @@
       }
     },
     {
+      "id": "peval-challenge-ambiguity-017",
+      "track": "challenge_ambiguity",
+      "prompt_hash": "d274dff7878c173c",
+      "prediction": "- **گَرْم**: دارای حرارت، مخالفِ سرد (هوای گرم).\n- **گَرْم** (مجازی): صمیمی و مهربان (برخورد گرم)؛ پرشور (استقبال گرم)؛ سرگرم و مشغول (گرمِ صحبت)؛ در گفتار عامیانه، کمی مست.\n- **گِرَم**: یکای جرم (صد گرم).\n- **گَرَم** (شعری): کوتاه‌شده‌ی «اگرم»، یعنی «اگر مرا» یا «اگر من».\n- **گَرَم** (کهن): غم و اندوه.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "max_words": true,
+          "required_any": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-opus-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 173,
+        "completion_tokens": 628,
+        "cost_usd": 0.006626
+      }
+    },
+    {
       "id": "peval-challenge-ambiguity-018",
       "track": "challenge_ambiguity",
       "prompt_hash": "9b07779a0fb21f67",
@@ -1149,6 +1338,27 @@
         "prompt_tokens": 199,
         "completion_tokens": 30,
         "cost_usd": 0.000698
+      }
+    },
+    {
+      "id": "peval-challenge-ambiguity-019",
+      "track": "challenge_ambiguity",
+      "prompt_hash": "2b649e9643722cae",
+      "prediction": "- **مِهر**: محبت و دوستی\n- **مِهر**: خورشید (ادبی)\n- **مِهر**: هفتمین ماه سال خورشیدی\n- **مِهر**: میترا، ایزد باستانی ایرانی\n- **مُهر**: نشان یا اثرِ ثبت‌شده (مُهرِ اداری)\n- **مُهر**: سنگ یا گِلِ نماز\n- **مَهر**: مهریه یا کابین در ازدواج",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "max_words": true,
+          "required_any": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-opus-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 173,
+        "completion_tokens": 294,
+        "cost_usd": 0.003286
       }
     },
     {
@@ -1391,6 +1601,27 @@
       }
     },
     {
+      "id": "peval-challenge-multihop-011",
+      "track": "challenge_multihop",
+      "prompt_hash": "4433df9bc84c22b0",
+      "prediction": "بلندترین قله‌ی ایران، **دماوند** با ارتفاع حدود ۵۶۱۰ متر است. این قله در **رشته‌کوه البرز** و در **استان مازندران** (شهرستان آمل) قرار دارد.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "max_words": true,
+          "required_any": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-opus-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 131,
+        "completion_tokens": 124,
+        "cost_usd": 0.001502
+      }
+    },
+    {
       "id": "peval-challenge-multihop-012",
       "track": "challenge_multihop",
       "prompt_hash": "6f9b97fd5d06d81d",
@@ -1430,6 +1661,48 @@
         "prompt_tokens": 155,
         "completion_tokens": 45,
         "cost_usd": 0.00076
+      }
+    },
+    {
+      "id": "peval-challenge-multihop-014",
+      "track": "challenge_multihop",
+      "prompt_hash": "155310300e49af9a",
+      "prediction": "گاه‌شماری جلالی به نام **جلال‌الدین ملک‌شاه سلجوقی** نام‌گذاری شد و **عمر خیام**، شاعر و ریاضی‌دان نامدار، همراه با گروهی از ستاره‌شناسان در تنظیم آن نقش اصلی داشت.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "max_words": true,
+          "required_any": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-opus-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 183,
+        "completion_tokens": 171,
+        "cost_usd": 0.002076
+      }
+    },
+    {
+      "id": "peval-challenge-multihop-015",
+      "track": "challenge_multihop",
+      "prompt_hash": "508a619e31fb5ce6",
+      "prediction": "گنبد سلطانیه در **استان زنجان** است و در دوره‌ی **ایلخانان مغول** به دستور **سلطان محمد خدابنده (اولجایتو)** بین سال‌های حدود ۱۳۰۲ تا ۱۳۱۲ میلادی ساخته شد.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "max_words": true,
+          "required_any": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-opus-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 131,
+        "completion_tokens": 163,
+        "cost_usd": 0.001892
       }
     },
     {
@@ -1989,177 +2262,13 @@
     }
   ],
   "scoring_version": 2,
-  "rescored_at": "2026-12-24T11:10:46+00:00",
+  "rescored_at": "2026-12-25T00:21:01+00:00",
   "dataset_version": "1.2",
-  "outdated_samples": [
+  "top_ups": [
     {
-      "id": "peval-challenge-ambiguity-001",
-      "track": "challenge_ambiguity",
-      "prompt_hash": "69b083b7e7890137",
-      "prediction": "## معناهای رایج «شیر»\n\n1. **شیر (حیوان):** گربه‌سانِ بزرگ، «سلطان جنگل».\n2. **شیر (نوشیدنی):** مایع سفیدی که پستانداران ماده تولید می‌کنند، مثل شیر گاو یا شیر مادر.\n3. **شیر (آب، گاز و...):** وسیله‌ای برای باز و بسته کردن جریان آب یا گاز، مثل شیر آب یا شیر گاز. در فنی به آن **شیر/دریچه** (والو) هم می‌گویند.\n\n## معناهای فرعی یا مجازی\n\n- **آدم دلیر و شجاع:** مثل «فلانی شیر است».\n- **یک روی سکه:** در «شیر یا خط».\n- **برج شیر (اسد):** یکی از دوازده برج فلکی.\n\nهر سه معنای اصلی معمولاً یکسان، یعنی «شیر» (shir)، تلفظ می‌شوند. برای همین تشخیص معنا فقط از روی جمله و بافت ممکن است.",
-      "meta": {
-        "served_model": "claude-opus-5-5",
-        "finish_reason": "end_turn",
-        "prompt_tokens": 157,
-        "completion_tokens": 519,
-        "cost_usd": 0.005504
-      }
-    },
-    {
-      "id": "peval-challenge-ambiguity-003",
-      "track": "challenge_ambiguity",
-      "prompt_hash": "9387f56513017864",
-      "prediction": "**معناهای رایج «کرم» بدون اِعراب:**\n\n1. **کِرم (kerm):** جانور نرم‌تن بی‌پا، مثل کرم خاکی، کرم ابریشم یا لارو حشرات.\n2. **کِرم (kerm)، عامیانه:** میل به آزار و شیطنت، مثل «کرم داره» یا «کرم ریختن».\n3. **کِرِم (kerem):** ماده‌ی آرایشی یا بهداشتی مثل کرم پوست و کرم کفش، یا خوراکی مثل کرم کارامل.\n4. **کِرِم (kerem):** نام رنگ، یعنی رنگ شیری متمایل به زرد.\n5. **کَرَم (karam):** بخشندگی، جوانمردی و لطف، مثل «از کرم شما».\n6. **کَرْم (karm)، ادبی:** درخت انگور یا تاکستان.",
-      "meta": {
-        "served_model": "claude-opus-5-5",
-        "finish_reason": "end_turn",
-        "prompt_tokens": 157,
-        "completion_tokens": 612,
-        "cost_usd": 0.006434
-      }
-    },
-    {
-      "id": "peval-challenge-ambiguity-005",
-      "track": "challenge_ambiguity",
-      "prompt_hash": "60d489716e7d3bfe",
-      "prediction": "- **سیر (sir)، گیاه:** گیاهی با بوی تند که در آشپزی به کار می‌رود.\n- **سیر (sir)، ضدِ گرسنه:** کسی که دیگر گرسنه نیست.\n- **سیر (sir)، بیزار و خسته:** دل‌زده از چیزی، مثل «از این کار سیر شدم».\n- **سیر (sir)، رنگ تیره:** رنگ پررنگ و عمیق، مثل «آبیِ سیر»، در برابر «روشن».\n- **سیر (sir)، واحد وزن:** واحد قدیمی وزن، برابر با حدود ۷۵ گرم.\n- **سِیر (seyr)، حرکت و روند:** گردش، سفر یا جریان پیشرفت، مثل «سیر و سفر» و «سیر تاریخی».\n- **سِیَر (siyar)، زندگی‌نامه‌ها:** جمعِ «سیره»، به معنای شرح زندگی و رفتار بزرگان (کاربرد ادبی و دینی).",
-      "meta": {
-        "served_model": "claude-opus-5-5",
-        "finish_reason": "end_turn",
-        "prompt_tokens": 157,
-        "completion_tokens": 742,
-        "cost_usd": 0.007734
-      }
-    },
-    {
-      "id": "peval-challenge-ambiguity-007",
-      "track": "challenge_ambiguity",
-      "prompt_hash": "ce23b218cc034657",
-      "prediction": "**معناهای رایج «گل»:**\n\n1. **گُل**: بخش رنگین و معطر گیاه (مثل گل سرخ).\n2. **گِل**: آمیزه‌ی خاک و آب (مثل گل‌آلود و خانه‌ی گلی).\n3. **گُل**: امتیاز در فوتبال و ورزش‌های مشابه (گل زدن).\n4. **گُل**: تکه‌ی سوزان یا خاکستر سرِ چیزی (گلِ آتش، گلِ سیگار).\n5. **گُل**: نقش و طرح تزئینی (گل‌های قالی، پارچه‌ی گل‌دار).\n6. **گُل** (مجازی): کسی یا چیزی خوب و دوست‌داشتنی (گلِ من، گل‌پسر).\n7. **گُل** (عامیانه): ماری‌جوانا.",
-      "meta": {
-        "served_model": "claude-opus-5-5",
-        "finish_reason": "end_turn",
-        "prompt_tokens": 156,
-        "completion_tokens": 735,
-        "cost_usd": 0.007662
-      }
-    },
-    {
-      "id": "peval-challenge-ambiguity-009",
-      "track": "challenge_ambiguity",
-      "prompt_hash": "129e92f3943f7d5e",
-      "prediction": "**کَشتی**: شناور بزرگ آبی، مثل «کشتی تفریحی».\n\n**کُشتی**:\n- ورزش زورآزمایی میان دو نفر، مثل «کشتی آزاد».\n- فعل گذشته‌ی دوم‌شخص مفرد از «کشتن»، یعنی «تو کشتی».\n- کمربند آیینی زرتشتیان (به شکل «کُستی» هم نوشته می‌شود).\n\n**کِشتی** (کم‌کاربرد):\n- «کِشت» + «یِ» نکره، یعنی «یک کِشت».\n- در فارسی کهن، به معنای «کاشتی» (از «کِشتن»).",
-      "meta": {
-        "served_model": "claude-opus-5-5",
-        "finish_reason": "end_turn",
-        "prompt_tokens": 158,
-        "completion_tokens": 770,
-        "cost_usd": 0.008016
-      }
-    },
-    {
-      "id": "peval-challenge-ambiguity-011",
-      "track": "challenge_ambiguity",
-      "prompt_hash": "304c0f2926604449",
-      "prediction": "**معناهای رایج «ملک» (بسته به خوانش):**\n\n1. **مَلِک** (malek): پادشاه، فرمانروا. مثال: «ملک‌الشعرا». نام کوچک مردانه هم هست.\n2. **مَلَک** (malak): فرشته.\n3. **مِلک** (melk): دارایی، به‌ویژه زمین، خانه یا ملکِ غیرمنقول. مثال: «بنگاه املاک».\n4. **مُلک** (molk):\n   - کشور، سرزمین، قلمرو.\n   - پادشاهی و فرمانروایی.\n   - در عرفان، عالَم مادی در برابر «ملکوت».",
-      "meta": {
-        "served_model": "claude-opus-5-5",
-        "finish_reason": "end_turn",
-        "prompt_tokens": 157,
-        "completion_tokens": 494,
-        "cost_usd": 0.005254
-      }
-    },
-    {
-      "id": "peval-challenge-ambiguity-013",
-      "track": "challenge_ambiguity",
-      "prompt_hash": "ed938130bf5c5cb5",
-      "prediction": "- **کَرد**: فعل ماضی سوم‌شخص مفرد از «کردن»، یعنی «انجام داد». مثال: «کار را تمام کرد.»\n- **کُرد**: نام قوم و مردم کردتبار، یا یک فرد از این قوم. مثال: «او کُرد است.»\n- **کَرد**: گونه‌ای از «کَرت»، یعنی قطعه‌ای از زمین کشاورزی یا باغچه. مثال: «یک کرد سبزی کاشت.»\n- **کُرد** (کهن و ادبی): به معنای چوپان یا صحرانشین، در متون قدیم.",
-      "meta": {
-        "served_model": "claude-opus-5-5",
-        "finish_reason": "end_turn",
-        "prompt_tokens": 157,
-        "completion_tokens": 661,
-        "cost_usd": 0.006924
-      }
-    },
-    {
-      "id": "peval-challenge-ambiguity-015",
-      "track": "challenge_ambiguity",
-      "prompt_hash": "395f34cce5446577",
-      "prediction": "«شانه» تقریباً همیشه «شانِه» خوانده می‌شود و معناهای رایجش این‌هاست:\n\n۱. **بخشی از بدن:** محل اتصال بازو به تنه؛ کتف و دوش.\n۲. **ابزار مو:** وسیله‌ی دندانه‌دار برای مرتب کردن مو یا ریش.\n۳. **شانه‌ی تخم‌مرغ:** ظرف مقوایی یا پلاستیکی برای نگه‌داری تخم‌مرغ، و نیز واحد شمارش آن (مثلاً «یک شانه» یعنی ۳۰ عدد).\n۴. **شانه‌ی عسل:** ساختار مومیِ خانه‌خانه‌ی کندوی زنبور.\n۵. **شانه‌ی فشنگ:** نواری که چند فشنگ را کنار هم نگه می‌دارد و برای پر کردن خشاب به کار می‌رود.\n۶. **شانه‌ی بافندگی:** قطعه‌ی دندانه‌دار دستگاه بافندگی که پود را می‌کوبد و نخ‌های تار را منظم می‌کند.\n۷. **کناره‌ی راه یا کوه:** حاشیه‌ی جاده («شانه‌ی خاکی») یا یال و برآمدگی کوه.\n۸. **ستاک فعل «شانه کردن»:** یعنی مو را با شانه مرتب کردن.\n\n**یک خوانش متفاوت:** در ترکیب‌های عربی، «شانه» ممکن است شکلِ بی‌همزه‌ی «شأنه» به معنای «مقام و منزلتِ او» باشد، مثل «جلّ شانه» (بزرگ است مقام او).",
-      "meta": {
-        "served_model": "claude-opus-5-5",
-        "finish_reason": "end_turn",
-        "prompt_tokens": 157,
-        "completion_tokens": 1131,
-        "cost_usd": 0.011624
-      }
-    },
-    {
-      "id": "peval-challenge-ambiguity-017",
-      "track": "challenge_ambiguity",
-      "prompt_hash": "ac8085f1360244d9",
-      "prediction": "**«گرم» بدون اِعراب دو خوانش اصلی دارد:**\n\n1. **گَرم** (garm)\n   - **دمای بالا:** هوای گرم، چای گرم\n   - **صمیمی و مهربان:** برخورد گرم، استقبال گرم\n   - **پرشور و پرحرارت:** بحث گرم\n   - **مشغول و سرگرم:** گرمِ کار بودن\n   - **در طب سنتی، طبع گرم:** خرما گرم است.\n\n2. **گِرَم** (geram)\n   - **واحد جرم (گرم):** صد گرم پنیر",
-      "meta": {
-        "served_model": "claude-opus-5-5",
-        "finish_reason": "end_turn",
-        "prompt_tokens": 157,
-        "completion_tokens": 701,
-        "cost_usd": 0.007324
-      }
-    },
-    {
-      "id": "peval-challenge-ambiguity-019",
-      "track": "challenge_ambiguity",
-      "prompt_hash": "fe33a8e200219e26",
-      "prediction": "- **مِهر**\n  - محبت، عشق و دوستی\n  - خورشید\n  - ماه هفتم سال خورشیدی (مهرماه)\n  - ایزد مهر یا میترا در آیین ایرانی باستان\n  - نام خاص (برای افراد)\n\n- **مُهر**\n  - ابزار یا نقشی برای تأیید و امضا، مثل مهر اداری یا مُهر و موم\n  - مهرِ نماز (تکه‌ای گِل یا تربت که هنگام سجده بر آن پیشانی می‌گذارند)\n  - نشانه و اثر، مثل «مُهرِ تأیید»\n\n- **مَهر**\n  - مهریه یا کابین (مالی که هنگام ازدواج برای زن تعیین می‌شود)\n\n- **مُهر** (کم‌کاربرد در فارسی)\n  - کرّه‌اسب (از عربی)",
-      "meta": {
-        "served_model": "claude-opus-5-5",
-        "finish_reason": "end_turn",
-        "prompt_tokens": 157,
-        "completion_tokens": 553,
-        "cost_usd": 0.005844
-      }
-    },
-    {
-      "id": "peval-challenge-multihop-011",
-      "track": "challenge_multihop",
-      "prompt_hash": "361c46647f687760",
-      "prediction": "بلندترین قله‌ی ایران **دماوند** (حدود ۵۶۱۰ متر) است که در **رشته‌کوه البرز** و در **استان مازندران** (شهرستان آمل) قرار دارد.",
-      "meta": {
-        "served_model": "claude-opus-5-5",
-        "finish_reason": "end_turn",
-        "prompt_tokens": 115,
-        "completion_tokens": 120,
-        "cost_usd": 0.00143
-      }
-    },
-    {
-      "id": "peval-challenge-multihop-014",
-      "track": "challenge_multihop",
-      "prompt_hash": "03500120ff325539",
-      "prediction": "گاه‌شماری جلالی به نام **جلال‌الدین ملکشاه سلجوقی** نام‌گذاری شد و **عمر خیام** نیشابوری در تنظیم آن نقش برجسته‌ای داشت.",
-      "meta": {
-        "served_model": "claude-opus-5-5",
-        "finish_reason": "end_turn",
-        "prompt_tokens": 167,
-        "completion_tokens": 139,
-        "cost_usd": 0.001724
-      }
-    },
-    {
-      "id": "peval-challenge-multihop-015",
-      "track": "challenge_multihop",
-      "prompt_hash": "d84b2198ef318472",
-      "prediction": "گنبد سلطانیه در **استان زنجان** قرار دارد و در دوره‌ی **ایلخانان** به فرمان **اولجایتو (سلطان محمد خدابنده)** در اوایل قرن هشتم هجری (حدود ۱۳۰۲ تا ۱۳۱۲ میلادی) ساخته شد. این بنا در فهرست میراث جهانی یونسکو ثبت شده است.",
-      "meta": {
-        "served_model": "claude-opus-5-5",
-        "finish_reason": "end_turn",
-        "prompt_tokens": 115,
-        "completion_tokens": 198,
-        "cost_usd": 0.00221
-      }
+      "timestamp": "2026-12-24T23:35:13+00:00",
+      "items": 13,
+      "cost_usd": 0.0541
     }
   ]
 }

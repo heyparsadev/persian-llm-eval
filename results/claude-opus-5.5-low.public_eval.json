@@ -6,15 +6,15 @@
   "task_scores": {
     "culture": {
       "score": 1.0,
-      "n": 29
+      "n": 30
     },
     "instruction": {
       "score": 1.0,
-      "n": 28
+      "n": 30
     },
     "knowledge": {
       "score": 1.0,
-      "n": 27
+      "n": 30
     },
     "reading": {
       "score": 1.0,
@@ -22,7 +22,7 @@
     },
     "short_qa": {
       "score": 1.0,
-      "n": 28
+      "n": 29
     }
   },
   "overall_score": 1.0,
@@ -44,9 +44,9 @@
   "timestamp": "2026-10-08T14:59:07+00:00",
   "usage": {
     "calls": 149,
-    "prompt_tokens": 27405,
-    "completion_tokens": 9760,
-    "cost_usd": 0.15241,
+    "prompt_tokens": 27311,
+    "completion_tokens": 9646,
+    "cost_usd": 0.151082,
     "empty_predictions": 0,
     "truncated": 0,
     "item_errors": 0,
@@ -129,6 +129,31 @@
         "prompt_tokens": 153,
         "completion_tokens": 4,
         "cost_usd": 0.000346
+      }
+    },
+    {
+      "id": "peval-public-shortqa-001",
+      "track": "short_qa",
+      "prompt_hash": "29e340b518083cce",
+      "prediction": "تقویم هجری خورشیدی (تقویم جلالی)",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "هجری شمسی",
+          "هجری خورشیدی",
+          "شمسی",
+          "خورشیدی"
+        ],
+        "normalized_prediction": "تقویم هجری خورشیدی تقویم جلالی",
+        "scored_candidate": "تقویم هجری خورشیدی (تقویم جلالی)",
+        "match_kind": "subsequence"
+      },
+      "meta": {
+        "served_model": "claude-opus-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 147,
+        "completion_tokens": 25,
+        "cost_usd": 0.000544
       }
     },
     {
@@ -295,6 +320,52 @@
         "prompt_tokens": 117,
         "completion_tokens": 105,
         "cost_usd": 0.001284
+      }
+    },
+    {
+      "id": "peval-public-instruction-002",
+      "track": "instruction",
+      "prompt_hash": "b5e62e64a2aef29f",
+      "prediction": "اول برای هر روز یک برنامه مطالعه مشخص بنویس، زمان‌های استراحت کوتاه بگذار و در پایان روز آموخته‌هایت را مرور کن.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "min_words": true,
+          "max_words": true,
+          "required_prefix": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-opus-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 133,
+        "completion_tokens": 72,
+        "cost_usd": 0.000986
+      }
+    },
+    {
+      "id": "peval-public-instruction-003",
+      "track": "instruction",
+      "prompt_hash": "14b115459cb298ee",
+      "prediction": "بازیافت فرایندی است که مواد مصرف‌شده مانند کاغذ و پلاستیک و شیشه را دوباره به چرخه تولید برمی‌گرداند. این کار منابع طبیعی را حفظ می‌کند و از آلودگی محیط زیست می‌کاهد.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "forbidden": true,
+          "min_words": true,
+          "max_words": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-opus-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 138,
+        "completion_tokens": 439,
+        "cost_usd": 0.004666
       }
     },
     {
@@ -567,6 +638,25 @@
       }
     },
     {
+      "id": "peval-public-knowledge-014",
+      "track": "knowledge",
+      "prompt_hash": "f94eb6130c0ea283",
+      "prediction": "ب",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 1,
+        "answer_index": 1,
+        "scored_candidate": "ب"
+      },
+      "meta": {
+        "served_model": "claude-opus-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 143,
+        "completion_tokens": 18,
+        "cost_usd": 0.000466
+      }
+    },
+    {
       "id": "peval-public-knowledge-015",
       "track": "knowledge",
       "prompt_hash": "49341e8ffb914269",
@@ -602,6 +692,25 @@
         "prompt_tokens": 204,
         "completion_tokens": 4,
         "cost_usd": 0.000448
+      }
+    },
+    {
+      "id": "peval-public-knowledge-017",
+      "track": "knowledge",
+      "prompt_hash": "14bec37f60250907",
+      "prediction": "الف",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 0,
+        "answer_index": 0,
+        "scored_candidate": "الف"
+      },
+      "meta": {
+        "served_model": "claude-opus-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 156,
+        "completion_tokens": 60,
+        "cost_usd": 0.000912
       }
     },
     {
@@ -697,6 +806,25 @@
         "prompt_tokens": 164,
         "completion_tokens": 4,
         "cost_usd": 0.000368
+      }
+    },
+    {
+      "id": "peval-public-knowledge-023",
+      "track": "knowledge",
+      "prompt_hash": "9aab771924df0cc5",
+      "prediction": "پ",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 2,
+        "answer_index": 2,
+        "scored_candidate": "پ"
+      },
+      "meta": {
+        "served_model": "claude-opus-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 141,
+        "completion_tokens": 4,
+        "cost_usd": 0.000322
       }
     },
     {
@@ -2995,6 +3123,25 @@
       }
     },
     {
+      "id": "peval-public-culture-029",
+      "track": "culture",
+      "prompt_hash": "344a270f6be18b8c",
+      "prediction": "الف",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 0,
+        "answer_index": 0,
+        "scored_candidate": "الف"
+      },
+      "meta": {
+        "served_model": "claude-opus-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 178,
+        "completion_tokens": 4,
+        "cost_usd": 0.000396
+      }
+    },
+    {
       "id": "peval-public-culture-030",
       "track": "culture",
       "prompt_hash": "52cdd67d01a2889e",
@@ -3017,97 +3164,11 @@
   "scoring_version": 2,
   "rescored_at": "2026-12-24T11:10:46+00:00",
   "dataset_version": "1.2",
-  "outdated_samples": [
+  "top_ups": [
     {
-      "id": "peval-public-shortqa-001",
-      "track": "short_qa",
-      "prompt_hash": "a776e905a3fc7fc7",
-      "prediction": "هجری خورشیدی (هجری شمسی یا تقویم جلالی)",
-      "meta": {
-        "served_model": "claude-opus-5-5",
-        "finish_reason": "end_turn",
-        "prompt_tokens": 149,
-        "completion_tokens": 30,
-        "cost_usd": 0.000598
-      }
-    },
-    {
-      "id": "peval-public-instruction-002",
-      "track": "instruction",
-      "prompt_hash": "df833679f0fd3384",
-      "prediction": "اول یک برنامه ساده و منظم برای مطالعه بنویس و هر روز در ساعت مشخصی طبق آن پیش برو.",
-      "meta": {
-        "served_model": "claude-opus-5-5",
-        "finish_reason": "end_turn",
-        "prompt_tokens": 112,
-        "completion_tokens": 54,
-        "cost_usd": 0.000764
-      }
-    },
-    {
-      "id": "peval-public-instruction-003",
-      "track": "instruction",
-      "prompt_hash": "4a55670cc826cc6e",
-      "prediction": "بازیافت یعنی تبدیل مواد مصرف‌شده به محصولات تازه. با بازیافت کاغذ از قطع درختان جلوگیری می‌شود. این کار مصرف آب و انرژی را کاهش می‌دهد و حجم زباله را کم می‌کند. هر فرد می‌تواند با جداسازی کاغذ و پلاستیک و شیشه از زباله‌های دیگر به حفظ محیط زیست کمک کند.",
-      "meta": {
-        "served_model": "claude-opus-5-5",
-        "finish_reason": "end_turn",
-        "prompt_tokens": 117,
-        "completion_tokens": 204,
-        "cost_usd": 0.002274
-      }
-    },
-    {
-      "id": "peval-public-knowledge-014",
-      "track": "knowledge",
-      "prompt_hash": "ae5c12b09471988a",
-      "prediction": "ب",
-      "meta": {
-        "served_model": "claude-opus-5-5",
-        "finish_reason": "end_turn",
-        "prompt_tokens": 180,
-        "completion_tokens": 4,
-        "cost_usd": 0.0004
-      }
-    },
-    {
-      "id": "peval-public-knowledge-017",
-      "track": "knowledge",
-      "prompt_hash": "ebf3f1da9e44f11b",
-      "prediction": "**الف**",
-      "meta": {
-        "served_model": "claude-opus-5-5",
-        "finish_reason": "end_turn",
-        "prompt_tokens": 209,
-        "completion_tokens": 88,
-        "cost_usd": 0.001298
-      }
-    },
-    {
-      "id": "peval-public-knowledge-023",
-      "track": "knowledge",
-      "prompt_hash": "db4e8badefb5e96e",
-      "prediction": "**پ**\n\nگزینه‌ها با پرسش هم‌خوانی ندارند. پرسش دربارهٔ بخشی از شاهنامه است، اما گزینه‌ها نام شاعرند. تنها گزینهٔ مرتبط «فردوسی» است. در پاسخ به خودِ پرسش، دورهٔ پادشاهی کیخسرو و جنگ‌های ایران و توران، از جمله داستان‌های رستم، از پربیت‌ترین بخش‌های شاهنامه است.",
-      "meta": {
-        "served_model": "claude-opus-5-5",
-        "finish_reason": "end_turn",
-        "prompt_tokens": 180,
-        "completion_tokens": 352,
-        "cost_usd": 0.00388
-      }
-    },
-    {
-      "id": "peval-public-culture-029",
-      "track": "culture",
-      "prompt_hash": "cd7cb24763a17041",
-      "prediction": "الف",
-      "meta": {
-        "served_model": "claude-opus-5-5",
-        "finish_reason": "end_turn",
-        "prompt_tokens": 183,
-        "completion_tokens": 4,
-        "cost_usd": 0.000406
-      }
+      "timestamp": "2026-12-24T23:35:09+00:00",
+      "items": 7,
+      "cost_usd": 0.008292
     }
   ]
 }

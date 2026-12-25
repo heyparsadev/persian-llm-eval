@@ -6,26 +6,26 @@
   "task_scores": {
     "culture": {
       "score": 1.0,
-      "n": 28
+      "n": 30
     },
     "instruction": {
-      "score": 0.9565217391304348,
-      "n": 23
+      "score": 0.9666666666666667,
+      "n": 30
     },
     "knowledge": {
       "score": 1.0,
-      "n": 26
+      "n": 30
     },
     "reading": {
       "score": 1.0,
-      "n": 29
+      "n": 30
     },
     "short_qa": {
       "score": 1.0,
-      "n": 22
+      "n": 29
     }
   },
-  "overall_score": 0.9913043478260869,
+  "overall_score": 0.9933333333333334,
   "run_config": {
     "data": [
       "data/persian_eval_v1.public_eval.jsonl"
@@ -86,6 +86,31 @@
         "predicted_index": 1,
         "answer_index": 1,
         "scored_candidate": "ب"
+      }
+    },
+    {
+      "id": "peval-public-shortqa-001",
+      "track": "short_qa",
+      "prompt_hash": "29e340b518083cce",
+      "prediction": "تقویم هجری شمسی (جلالی)",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "هجری شمسی",
+          "هجری خورشیدی",
+          "شمسی",
+          "خورشیدی"
+        ],
+        "normalized_prediction": "تقویم هجری شمسی جلالی",
+        "scored_candidate": "تقویم هجری شمسی (جلالی)",
+        "match_kind": "subsequence"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-4-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 146,
+        "completion_tokens": 20,
+        "cost_usd": 0.000369
       }
     },
     {
@@ -199,6 +224,52 @@
       }
     },
     {
+      "id": "peval-public-instruction-002",
+      "track": "instruction",
+      "prompt_hash": "b5e62e64a2aef29f",
+      "prediction": "اول یک برنامه منظم برای مطالعه تنظیم کن تا ذهنت آماده یادگیری شود.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "min_words": true,
+          "max_words": true,
+          "required_prefix": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-sonnet-4-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 132,
+        "completion_tokens": 46,
+        "cost_usd": 0.000543
+      }
+    },
+    {
+      "id": "peval-public-instruction-003",
+      "track": "instruction",
+      "prompt_hash": "14b115459cb298ee",
+      "prediction": "بازیافت فرآیندی است که در آن مواد دور ریخته شده مانند کاغذ و پلاستیک دوباره به چرخه تولید بازمی‌گردند و از آلودگی محیط زیست جلوگیری می‌شود.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "forbidden": true,
+          "min_words": true,
+          "max_words": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-sonnet-4-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 137,
+        "completion_tokens": 91,
+        "cost_usd": 0.000888
+      }
+    },
+    {
       "id": "peval-public-instruction-004",
       "track": "instruction",
       "prompt_hash": "7bd1f48f4c397c72",
@@ -274,6 +345,25 @@
       }
     },
     {
+      "id": "peval-public-knowledge-006",
+      "track": "knowledge",
+      "prompt_hash": "e6a51bdb759fa10a",
+      "prediction": "ب",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 1,
+        "answer_index": 1,
+        "scored_candidate": "ب"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-4-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 155,
+        "completion_tokens": 5,
+        "cost_usd": 0.00027
+      }
+    },
+    {
       "id": "peval-public-knowledge-007",
       "track": "knowledge",
       "prompt_hash": "52ebee8bfbb15a3f",
@@ -331,6 +421,25 @@
         "predicted_index": 2,
         "answer_index": 2,
         "scored_candidate": "پ"
+      }
+    },
+    {
+      "id": "peval-public-knowledge-012",
+      "track": "knowledge",
+      "prompt_hash": "c88208ad6cdee30a",
+      "prediction": "ت",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 3,
+        "answer_index": 3,
+        "scored_candidate": "ت"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-4-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 150,
+        "completion_tokens": 5,
+        "cost_usd": 0.0002625
       }
     },
     {
@@ -514,6 +623,44 @@
       }
     },
     {
+      "id": "peval-public-knowledge-028",
+      "track": "knowledge",
+      "prompt_hash": "d6ded9d634ce9901",
+      "prediction": "ت",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 3,
+        "answer_index": 3,
+        "scored_candidate": "ت"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-4-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 171,
+        "completion_tokens": 5,
+        "cost_usd": 0.000294
+      }
+    },
+    {
+      "id": "peval-public-knowledge-029",
+      "track": "knowledge",
+      "prompt_hash": "4c76afdeda183019",
+      "prediction": "الف",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 0,
+        "answer_index": 0,
+        "scored_candidate": "الف"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-4-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 191,
+        "completion_tokens": 5,
+        "cost_usd": 0.000324
+      }
+    },
+    {
       "id": "peval-public-knowledge-030",
       "track": "knowledge",
       "prompt_hash": "76afc32dd35b98c3",
@@ -558,6 +705,28 @@
         "normalized_prediction": "مشهد",
         "scored_candidate": "مشهد",
         "match_kind": "exact"
+      }
+    },
+    {
+      "id": "peval-public-shortqa-007",
+      "track": "short_qa",
+      "prompt_hash": "d4318a9fd5a996e5",
+      "prediction": "تنگه هرمز",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "تنگه هرمز"
+        ],
+        "normalized_prediction": "تنگه هرمز",
+        "scored_candidate": "تنگه هرمز",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-4-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 162,
+        "completion_tokens": 11,
+        "cost_usd": 0.0003255
       }
     },
     {
@@ -655,6 +824,28 @@
         "normalized_prediction": "تابستان",
         "scored_candidate": "تابستان",
         "match_kind": "exact"
+      }
+    },
+    {
+      "id": "peval-public-shortqa-014",
+      "track": "short_qa",
+      "prompt_hash": "a97fcb35cbe28326",
+      "prediction": "سفید",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "سفید"
+        ],
+        "normalized_prediction": "سفید",
+        "scored_candidate": "سفید",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-4-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 160,
+        "completion_tokens": 6,
+        "cost_usd": 0.000285
       }
     },
     {
@@ -769,6 +960,28 @@
       }
     },
     {
+      "id": "peval-public-shortqa-021",
+      "track": "short_qa",
+      "prompt_hash": "bb4bfd7809b4ef38",
+      "prediction": "سبز",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "سبز"
+        ],
+        "normalized_prediction": "سبز",
+        "scored_candidate": "سبز",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-4-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 181,
+        "completion_tokens": 6,
+        "cost_usd": 0.0003165
+      }
+    },
+    {
       "id": "peval-public-shortqa-022",
       "track": "short_qa",
       "prompt_hash": "35d17eb3d5a577da",
@@ -783,6 +996,30 @@
         "normalized_prediction": "بطن چپ",
         "scored_candidate": "بطن چپ",
         "match_kind": "exact"
+      }
+    },
+    {
+      "id": "peval-public-shortqa-023",
+      "track": "short_qa",
+      "prompt_hash": "d7d28f5f665d5aa7",
+      "prediction": "پل سی‌وسه‌پل (پل الله‌وردی‌خان)",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "سی و سه پل",
+          "سی‌و‌سه پل",
+          "پل سی و سه پل"
+        ],
+        "normalized_prediction": "پل سی وسه پل پل الله وردی خان",
+        "scored_candidate": "پل سی‌وسه‌پل (پل الله‌وردی‌خان)",
+        "match_kind": "spacing"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-4-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 204,
+        "completion_tokens": 31,
+        "cost_usd": 0.0005385
       }
     },
     {
@@ -820,6 +1057,28 @@
       }
     },
     {
+      "id": "peval-public-shortqa-026",
+      "track": "short_qa",
+      "prompt_hash": "696f1574dcfaa8b5",
+      "prediction": "استان هرمزگان",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "هرمزگان"
+        ],
+        "normalized_prediction": "استان هرمزگان",
+        "scored_candidate": "استان هرمزگان",
+        "match_kind": "subsequence"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-4-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 150,
+        "completion_tokens": 11,
+        "cost_usd": 0.0003075
+      }
+    },
+    {
       "id": "peval-public-shortqa-028",
       "track": "short_qa",
       "prompt_hash": "881d785b18a5043d",
@@ -836,6 +1095,29 @@
         "normalized_prediction": "اقیانوس آرام",
         "scored_candidate": "اقیانوس آرام",
         "match_kind": "exact"
+      }
+    },
+    {
+      "id": "peval-public-shortqa-029",
+      "track": "short_qa",
+      "prompt_hash": "2ea12aa555306e47",
+      "prediction": "می‌روم",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "می‌روم",
+          "میروم"
+        ],
+        "normalized_prediction": "می روم",
+        "scored_candidate": "می‌روم",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-4-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 179,
+        "completion_tokens": 8,
+        "cost_usd": 0.0003285
       }
     },
     {
@@ -1034,6 +1316,26 @@
           true,
           true
         ]
+      }
+    },
+    {
+      "id": "peval-public-reading-019",
+      "track": "reading",
+      "prompt_hash": "7b14565a8540fe09",
+      "prediction": "مشاهده الگوی رفتار مشتری‌ها (بیشتر مشتری‌ها صبح زود می‌آیند).",
+      "score": 1.0,
+      "details": {
+        "ideas": [
+          true,
+          true
+        ]
+      },
+      "meta": {
+        "served_model": "claude-sonnet-4-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 252,
+        "completion_tokens": 50,
+        "cost_usd": 0.000753
       }
     },
     {
@@ -1351,6 +1653,29 @@
       }
     },
     {
+      "id": "peval-public-instruction-016",
+      "track": "instruction",
+      "prompt_hash": "084e1a9fb1cc0844",
+      "prediction": "سلام، خواهش می‌کنم یک جلسه کاری برای فردا **ساعت ۱۴:۰۰** رزرو کنید. موضوع بررسی پروژه جدید است. منتظر تأیید شما هستم. با تشکر.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "forbidden": true,
+          "min_words": true,
+          "max_words": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-sonnet-4-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 195,
+        "completion_tokens": 92,
+        "cost_usd": 0.0009825
+      }
+    },
+    {
       "id": "peval-public-instruction-017",
       "track": "instruction",
       "prompt_hash": "4d7891a1e1d89169",
@@ -1364,6 +1689,51 @@
           "required_prefix": true
         },
         "constraint_score": 1.0
+      }
+    },
+    {
+      "id": "peval-public-instruction-018",
+      "track": "instruction",
+      "prompt_hash": "4637ea8843a1798c",
+      "prediction": "تبریک می‌گویم، موفقیتت نتیجه تلاش و پشتکار بی‌نظیر تو است.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "min_words": true,
+          "max_words": true,
+          "required_prefix": true,
+          "required_suffix": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-sonnet-4-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 142,
+        "completion_tokens": 47,
+        "cost_usd": 0.0005655
+      }
+    },
+    {
+      "id": "peval-public-instruction-019",
+      "track": "instruction",
+      "prompt_hash": "fd5a8b62e87747ab",
+      "prediction": "سلام،\nلطفاً فردا **ناهار** را برای ۵ نفر آماده کنید. غذا باید **ساعت** ۱۲ حاضر باشد. منو: خورشت قیمه با برنج.\nممنون 🙏",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "min_words": true,
+          "max_words": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-sonnet-4-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 158,
+        "completion_tokens": 89,
+        "cost_usd": 0.0009045
       }
     },
     {
@@ -1443,6 +1813,51 @@
           "required_prefix": true
         },
         "constraint_score": 1.0
+      }
+    },
+    {
+      "id": "peval-public-instruction-025",
+      "track": "instruction",
+      "prompt_hash": "aa9e5af6de554752",
+      "prediction": "یادگیری زبان دوم فرصت‌های شغلی و ارتباطی بیشتری برای شما فراهم می‌کند.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "forbidden": true,
+          "min_words": true,
+          "max_words": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-sonnet-4-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 157,
+        "completion_tokens": 51,
+        "cost_usd": 0.000618
+      }
+    },
+    {
+      "id": "peval-public-instruction-026",
+      "track": "instruction",
+      "prompt_hash": "e058e6b23d626fbf",
+      "prediction": "ممنون از دعوتت! متأسفانه امروز یه قرار قبلی دارم، حتماً یه وقت دیگه.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "min_words": true,
+          "max_words": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-sonnet-4-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 159,
+        "completion_tokens": 50,
+        "cost_usd": 0.0006135
       }
     },
     {
@@ -1629,6 +2044,25 @@
       }
     },
     {
+      "id": "peval-public-culture-015",
+      "track": "culture",
+      "prompt_hash": "0a6cffb8641f2bca",
+      "prediction": "پ",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 2,
+        "answer_index": 2,
+        "scored_candidate": "پ"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-4-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 202,
+        "completion_tokens": 5,
+        "cost_usd": 0.0003405
+      }
+    },
+    {
       "id": "peval-public-culture-016",
       "track": "culture",
       "prompt_hash": "54aa200659956b22",
@@ -1662,6 +2096,25 @@
         "predicted_index": 1,
         "answer_index": 1,
         "scored_candidate": "ب"
+      }
+    },
+    {
+      "id": "peval-public-culture-019",
+      "track": "culture",
+      "prompt_hash": "01ef36f2888db301",
+      "prediction": "پ",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 2,
+        "answer_index": 2,
+        "scored_candidate": "پ"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-4-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 239,
+        "completion_tokens": 5,
+        "cost_usd": 0.000396
       }
     },
     {
@@ -1800,132 +2253,11 @@
   "scoring_version": 2,
   "rescored_at": "2026-12-24T11:10:46+00:00",
   "dataset_version": "1.2",
-  "outdated_samples": [
+  "top_ups": [
     {
-      "id": "peval-public-shortqa-001",
-      "track": "short_qa",
-      "prompt_hash": "a776e905a3fc7fc7",
-      "prediction": "تقویم هجری شمسی (جلالی)"
-    },
-    {
-      "id": "peval-public-instruction-002",
-      "track": "instruction",
-      "prompt_hash": "df833679f0fd3384",
-      "prediction": "**اول یک برنامه مشخص برای مطالعه تنظیم کن، بعد با ذهنی آرام و متمرکز شروع به خواندن کن.**"
-    },
-    {
-      "id": "peval-public-instruction-003",
-      "track": "instruction",
-      "prompt_hash": "4a55670cc826cc6e",
-      "prediction": "بازیافت فرآیندی است که در آن مواد دور ریخته شده مانند کاغذ و پلاستیک و فلز دوباره به چرخه تولید بازمی‌گردند. این کار به کاهش زباله و حفظ منابع طبیعی کمک می‌کند و محیط زیست را سالم‌تر نگه می‌دارد."
-    },
-    {
-      "id": "peval-public-knowledge-006",
-      "track": "knowledge",
-      "prompt_hash": "75a78d74e1b308cc",
-      "prediction": "ب"
-    },
-    {
-      "id": "peval-public-knowledge-012",
-      "track": "knowledge",
-      "prompt_hash": "b8bbe20cb5af0755",
-      "prediction": "ت"
-    },
-    {
-      "id": "peval-public-knowledge-028",
-      "track": "knowledge",
-      "prompt_hash": "684ded696d20df47",
-      "prediction": "ت"
-    },
-    {
-      "id": "peval-public-knowledge-029",
-      "track": "knowledge",
-      "prompt_hash": "9789d504eb0f6f15",
-      "prediction": "الف"
-    },
-    {
-      "id": "peval-public-shortqa-007",
-      "track": "short_qa",
-      "prompt_hash": "b0bd9177199b64b0",
-      "prediction": "تنگه هرمز"
-    },
-    {
-      "id": "peval-public-shortqa-014",
-      "track": "short_qa",
-      "prompt_hash": "e413ac177ea1516c",
-      "prediction": "سفید"
-    },
-    {
-      "id": "peval-public-shortqa-021",
-      "track": "short_qa",
-      "prompt_hash": "881f5a9183c46007",
-      "prediction": "سبز"
-    },
-    {
-      "id": "peval-public-shortqa-023",
-      "track": "short_qa",
-      "prompt_hash": "4f8f126bd8edf5ac",
-      "prediction": "پل خواجو و پل سی‌وسه‌پل (الله‌وردی‌خان)"
-    },
-    {
-      "id": "peval-public-shortqa-026",
-      "track": "short_qa",
-      "prompt_hash": "0ec4976deed585c7",
-      "prediction": "هرمزگان"
-    },
-    {
-      "id": "peval-public-shortqa-029",
-      "track": "short_qa",
-      "prompt_hash": "cdf674b098a601ca",
-      "prediction": "می‌روم"
-    },
-    {
-      "id": "peval-public-reading-019",
-      "track": "reading",
-      "prompt_hash": "eb78ff5d80c85481",
-      "prediction": "مشاهده الگوی رفتار مشتریان (بیشتر مشتری‌ها صبح زود می‌آیند)."
-    },
-    {
-      "id": "peval-public-instruction-016",
-      "track": "instruction",
-      "prompt_hash": "7590c6b24f61fcc3",
-      "prediction": "سلام، خواهش می‌کنم یک **جلسه** برای فردا **ساعت ۱۰** صبح رزرو کنید. موضوع بررسی پروژه جدید است. منتظر تأیید شما هستم. با تشکر."
-    },
-    {
-      "id": "peval-public-instruction-018",
-      "track": "instruction",
-      "prompt_hash": "ea25aeec3822f456",
-      "prediction": "تبریک به خاطر این موفقیت بزرگ! افتخار داشتن دوستی مثل تو برای من بسیار ارزشمند است."
-    },
-    {
-      "id": "peval-public-instruction-019",
-      "track": "instruction",
-      "prompt_hash": "4748e32996aa6465",
-      "prediction": "سلام،\nلطفاً فردا **ناهار** را برای ۱۰ نفر آماده کنید. غذا باید **ساعت** ۱۲ حاضر باشد.\nممنون 🙏"
-    },
-    {
-      "id": "peval-public-instruction-025",
-      "track": "instruction",
-      "prompt_hash": "4a7584cf4dc6254d",
-      "prediction": "یادگیری زبان دوم فرصت‌های شغلی و اجتماعی بیشتری را در اختیار شما قرار می‌دهد و دریچه‌ای تازه به فرهنگ‌های مختلف جهان می‌گشاید."
-    },
-    {
-      "id": "peval-public-instruction-026",
-      "track": "instruction",
-      "prompt_hash": "0e763919068b6882",
-      "prediction": "ممنون از دعوتت، متأسفانه آن روز برنامه‌ی دیگری دارم. امیدوارم دفعه‌ی بعد بتوانم بیایم!"
-    },
-    {
-      "id": "peval-public-culture-015",
-      "track": "culture",
-      "prompt_hash": "02a38f772b9c2bae",
-      "prediction": "پ"
-    },
-    {
-      "id": "peval-public-culture-019",
-      "track": "culture",
-      "prompt_hash": "ac49ae549625e8e9",
-      "prediction": "پ"
+      "timestamp": "2026-12-24T23:35:32+00:00",
+      "items": 21,
+      "cost_usd": 0.010226
     }
   ],
   "dropped_samples": [

@@ -25,11 +25,11 @@
       "n": 25
     },
     "practical_writing": {
-      "score": 0.7894736842105263,
-      "n": 19
+      "score": 0.76,
+      "n": 25
     }
   },
-  "overall_score": 0.8982456140350877,
+  "overall_score": 0.8933333333333334,
   "run_config": {
     "data": [
       "data/persian_eval_v1.practical.jsonl"
@@ -48,9 +48,9 @@
   "timestamp": "2026-10-08T14:59:44+00:00",
   "usage": {
     "calls": 150,
-    "prompt_tokens": 33041,
-    "completion_tokens": 10491,
-    "cost_usd": 0.085496,
+    "prompt_tokens": 33191,
+    "completion_tokens": 10295,
+    "cost_usd": 0.084666,
     "empty_predictions": 0,
     "truncated": 0,
     "item_errors": 0,
@@ -190,6 +190,50 @@
       }
     },
     {
+      "id": "peval-practical-writing-007",
+      "track": "practical_writing",
+      "prompt_hash": "09092ce37fe54565",
+      "prediction": "ظرفیت ۱٫۷ لیتری، مناسب برای تهیه چای و نوشیدنی برای کل خانواده.\nجوشش سریع با قدرت ۲۲۰۰ وات و خاموشی خودکار برای ایمنی بیشتر.\nبدنه استیل مقاوم همراه با ۱۸ ماه گارانتی معتبر.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "max_words": true,
+          "line_count": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 184,
+        "completion_tokens": 134,
+        "cost_usd": 0.000854
+      }
+    },
+    {
+      "id": "peval-practical-writing-008",
+      "track": "practical_writing",
+      "prompt_hash": "a6f6536e2698cc98",
+      "prediction": "استاد گرامی، جناب آقای دکتر رضایی\n\nبا سلام و احترام،\nاینجانب دانشجوی دوره‌ی کارشناسی ارشد هستم و به فعالیت‌های پژوهشی آزمایشگاه شما علاقه‌ی ویژه‌ای دارم. مشتاقم به‌عنوان دستیار پژوهشی با شما همکاری کنم. رزومه‌ی خود را برای بررسی پیوست کرده‌ام. در صورت صلاحدید، ممنون می‌شوم فرصتی برای گفت‌وگو فراهم فرمایید.\n\nبا سپاس و احترام\n[نام و نام خانوادگی]",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "max_words": true,
+          "starts_with": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 240,
+        "completion_tokens": 245,
+        "cost_usd": 0.001465
+      }
+    },
+    {
       "id": "peval-practical-writing-009",
       "track": "practical_writing",
       "prompt_hash": "8f7f1258e901830b",
@@ -252,6 +296,29 @@
         "prompt_tokens": 138,
         "completion_tokens": 78,
         "cost_usd": 0.000528
+      }
+    },
+    {
+      "id": "peval-practical-writing-012",
+      "track": "practical_writing",
+      "prompt_hash": "ad420e8a82db1da3",
+      "prediction": "با عرض پوزش، به دلیل قطعی اینترنت نتوانستم در جلسه‌ی امروز حضور داشته باشم. بابت این اتفاق و ایجاد وقفه صمیمانه عذرخواهی می‌کنم. پیشنهاد می‌کنم جلسه‌ی جبرانی را شنبه ساعت ۱۰ برگزار کنیم. اگر این زمان برایتان مناسب است، لطفاً اعلام بفرمایید. سپاسگزارم.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "max_words": true,
+          "required_any": true,
+          "starts_with": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 228,
+        "completion_tokens": 184,
+        "cost_usd": 0.001148
       }
     },
     {
@@ -365,6 +432,27 @@
       }
     },
     {
+      "id": "peval-practical-writing-018",
+      "track": "practical_writing",
+      "prompt_hash": "a5a57c69518b6c08",
+      "prediction": "لطفاً فاکتور مربوط به شهریورماه را در پیوست ملاحظه فرمایید.",
+      "score": 0.0,
+      "details": {
+        "checks": {
+          "max_words": true,
+          "required_any": false
+        },
+        "constraint_score": 0.5
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 138,
+        "completion_tokens": 41,
+        "cost_usd": 0.000343
+      }
+    },
+    {
       "id": "peval-practical-writing-019",
       "track": "practical_writing",
       "prompt_hash": "f28b467ab3fd8193",
@@ -383,6 +471,29 @@
         "prompt_tokens": 171,
         "completion_tokens": 154,
         "cost_usd": 0.000941
+      }
+    },
+    {
+      "id": "peval-practical-writing-020",
+      "track": "practical_writing",
+      "prompt_hash": "9195d3b43bcd1497",
+      "prediction": "۱. آب را در کتری بجوشانید و قوری را با کمی آب جوش گرم کنید.\n۲. آب قوری را خالی کنید و برای هر نفر یک قاشق چای خشک در آن بریزید.\n۳. آب جوش را روی چای بریزید، قوری را روی کتری بگذارید و ۱۵ تا ۲۰ دقیقه دم بکشد.\n۴. چای را در استکان بریزید، با آب جوش رقیق کنید و با قند سرو کنید.",
+      "score": 0.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "max_words": false,
+          "required_any": true,
+          "line_count": true
+        },
+        "constraint_score": 0.75
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 155,
+        "completion_tokens": 182,
+        "cost_usd": 0.001065
       }
     },
     {
@@ -448,6 +559,28 @@
         "prompt_tokens": 143,
         "completion_tokens": 80,
         "cost_usd": 0.000543
+      }
+    },
+    {
+      "id": "peval-practical-writing-024",
+      "track": "practical_writing",
+      "prompt_hash": "295b669ea0b416d8",
+      "prediction": "معلم عزیزم، روز شما مبارک! 🌷\nممنونم که با صبر و مهربانی، راه زندگی را به من آموختید و همیشه یادتان در دلم زنده است.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "max_words": true,
+          "line_count": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-5",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 148,
+        "completion_tokens": 73,
+        "cost_usd": 0.000513
       }
     },
     {
@@ -1535,7 +1668,9 @@
       "score": 1.0,
       "details": {
         "accepted": [
-          "4000000"
+          "4000000",
+          "4 میلیون",
+          "چهار میلیون"
         ],
         "normalized_prediction": "4000000",
         "scored_candidate": "۴٬۰۰۰٬۰۰۰",
@@ -3261,86 +3396,13 @@
     }
   ],
   "scoring_version": 2,
-  "rescored_at": "2026-12-24T11:10:46+00:00",
+  "rescored_at": "2026-12-25T00:59:24+00:00",
   "dataset_version": "1.2",
-  "outdated_samples": [
+  "top_ups": [
     {
-      "id": "peval-practical-writing-007",
-      "track": "practical_writing",
-      "prompt_hash": "535f29db2f19615b",
-      "prediction": "ظرفیت ۱٫۷ لیتری و بدنه استیل ضدزنگ، مناسب برای تهیه چای و نوشیدنی برای کل خانواده.\nجوشش سریع با قدرت ۲۲۰۰ وات و قطع خودکار برق هنگام جوش آمدن یا خالی‌بودن آب.\nارائه با ۱۸ ماه گارانتی معتبر و خدمات پس از فروش.",
-      "meta": {
-        "served_model": "claude-sonnet-5-5",
-        "finish_reason": "end_turn",
-        "prompt_tokens": 159,
-        "completion_tokens": 160,
-        "cost_usd": 0.000959
-      }
-    },
-    {
-      "id": "peval-practical-writing-008",
-      "track": "practical_writing",
-      "prompt_hash": "0da7a19a4efdb38f",
-      "prediction": "**موضوع: درخواست همکاری به‌عنوان دستیار پژوهشی**\n\nاستاد گرامی، جناب آقای دکتر رضایی\n\nبا سلام و احترام،\n\nاینجانب [نام و نام خانوادگی]، دانشجوی [رشته و مقطع] دانشگاه [نام دانشگاه]، به فعالیت‌های پژوهشی آزمایشگاه شما علاقه‌مندم و مایلم به‌عنوان دستیار پژوهشی با تیم شما همکاری کنم. رزومه‌ی خود را پیوست کرده‌ام. در صورت صلاحدید، آماده‌ام در جلسه‌ای حضوری یا آنلاین توضیحات بیشتری ارائه دهم.\n\nبا تشکر و احترام\n[نام و نام خانوادگی]\n[شماره تماس]",
-      "meta": {
-        "served_model": "claude-sonnet-5-5",
-        "finish_reason": "end_turn",
-        "prompt_tokens": 216,
-        "completion_tokens": 302,
-        "cost_usd": 0.001726
-      }
-    },
-    {
-      "id": "peval-practical-writing-012",
-      "track": "practical_writing",
-      "prompt_hash": "8f4d12b062b0b3c2",
-      "prediction": "موضوع: عذرخواهی بابت غیبت در جلسه\n\nسلام،\n\nبا عرض پوزش بابت غیبت در جلسه‌ی امروز. به دلیل قطعی اینترنت نتوانستم حاضر شوم. پیشنهاد می‌کنم جلسه‌ی جبرانی را شنبه ساعت ۱۰ برگزار کنیم. در صورت موافقت، لطفاً تأیید بفرمایید.\n\nبا احترام",
-      "meta": {
-        "served_model": "claude-sonnet-5-5",
-        "finish_reason": "end_turn",
-        "prompt_tokens": 205,
-        "completion_tokens": 168,
-        "cost_usd": 0.001045
-      }
-    },
-    {
-      "id": "peval-practical-writing-018",
-      "track": "practical_writing",
-      "prompt_hash": "211a180d23564caa",
-      "prediction": "«خواهشمند است صورت‌حساب مربوط به شهریورماه را در پیوست ملاحظه فرمایید.»\n\nنسخه‌ی کوتاه‌تر: «صورت‌حساب شهریورماه در پیوست تقدیم می‌شود.»",
-      "meta": {
-        "served_model": "claude-sonnet-5-5",
-        "finish_reason": "end_turn",
-        "prompt_tokens": 106,
-        "completion_tokens": 99,
-        "cost_usd": 0.000601
-      }
-    },
-    {
-      "id": "peval-practical-writing-020",
-      "track": "practical_writing",
-      "prompt_hash": "9129d08b598f6364",
-      "prediction": "۱. آب را در کتری بجوشانید و قوری را با کمی آب جوش گرم کنید.\n۲. آب قوری را خالی کنید و به ازای هر نفر یک قاشق چای خشک در قوری بریزید.\n۳. آب جوش را روی چای بریزید، قوری را روی کتری یا سماور بگذارید و ۱۵ تا ۲۰ دقیقه بگذارید دم بکشد.\n۴. چای را در استکان بریزید و با آب جوش رقیق کنید تا به رنگ دلخواه برسد.",
-      "meta": {
-        "served_model": "claude-sonnet-5-5",
-        "finish_reason": "end_turn",
-        "prompt_tokens": 130,
-        "completion_tokens": 200,
-        "cost_usd": 0.00113
-      }
-    },
-    {
-      "id": "peval-practical-writing-024",
-      "track": "practical_writing",
-      "prompt_hash": "2a4d6dc5e299ec68",
-      "prediction": "معلم عزیزم، روز شما مبارک؛ هر آنچه امروز می‌دانم و هر قدمی که در مسیر زندگی برمی‌دارم، مدیون صبر و دانش شماست.\nسپاس از اینکه فقط درس ندادید و با مهربانی و باور به من، راه درست زیستن را هم آموختید.",
-      "meta": {
-        "served_model": "claude-sonnet-5-5",
-        "finish_reason": "end_turn",
-        "prompt_tokens": 127,
-        "completion_tokens": 126,
-        "cost_usd": 0.000757
-      }
+      "timestamp": "2026-12-25T00:58:52+00:00",
+      "items": 6,
+      "cost_usd": 0.005388
     }
   ]
 }

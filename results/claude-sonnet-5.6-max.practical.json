@@ -1,0 +1,3401 @@
+{
+  "model_id": "claude-sonnet-5-6",
+  "model_type": "api",
+  "revision": null,
+  "backend": "anthropic",
+  "task_scores": {
+    "practical_creative": {
+      "score": 1.0,
+      "n": 25
+    },
+    "practical_editing": {
+      "score": 1.0,
+      "n": 25
+    },
+    "practical_extraction": {
+      "score": 1.0,
+      "n": 25
+    },
+    "practical_numbers": {
+      "score": 1.0,
+      "n": 25
+    },
+    "practical_pragmatics": {
+      "score": 1.0,
+      "n": 25
+    },
+    "practical_writing": {
+      "score": 1.0,
+      "n": 25
+    }
+  },
+  "overall_score": 1.0,
+  "scoring_version": 2,
+  "dataset_version": "1.2",
+  "run_config": {
+    "data": [
+      "data/persian_eval_v1.practical.jsonl"
+    ],
+    "tasks": "all",
+    "split": null,
+    "max_new_tokens": 4096,
+    "temperature": 0.0,
+    "dtype": "bfloat16",
+    "quantization": null,
+    "reasoning_effort": "max",
+    "thinking": null,
+    "thinking_budget_tokens": null,
+    "batch": true
+  },
+  "timestamp": "2026-12-25T13:43:20+00:00",
+  "usage": {
+    "calls": 150,
+    "prompt_tokens": 33341,
+    "completion_tokens": 102308,
+    "cost_usd": 0.544881,
+    "empty_predictions": 0,
+    "truncated": 0,
+    "item_errors": 0,
+    "served_models": {
+      "claude-sonnet-5-6": 150
+    }
+  },
+  "samples": [
+    {
+      "id": "peval-practical-writing-001",
+      "track": "practical_writing",
+      "prompt_hash": "365f0f43cc15ffe7",
+      "prediction": "با سلام و احترام\n\nمدیر محترم،\nبه استحضار می‌رسانم به دلیل انجام یک کار شخصی، متقاضی یک روز مرخصی در تاریخ ۱۵ مهر هستم. پیش از آن، کارهای ضروری را انجام می‌دهم و موارد لازم را هماهنگ می‌کنم. خواهشمندم با این درخواست موافقت فرمایید.\n\nبا سپاس",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "max_words": true,
+          "starts_with": true,
+          "ends_with": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 200,
+        "completion_tokens": 1574,
+        "cost_usd": 0.00807
+      }
+    },
+    {
+      "id": "peval-practical-writing-002",
+      "track": "practical_writing",
+      "prompt_hash": "e7e1a1b502180d42",
+      "prediction": "سلام و وقت بخیر. من [نام و نام خانوادگی] هستم. لطفاً در صورت امکان نوبتم را از سه‌شنبه به پنج‌شنبه ساعت ۱۷ منتقل کنید. پیشاپیش از همکاری‌تان سپاسگزارم.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "max_words": true,
+          "required_any": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 202,
+        "completion_tokens": 757,
+        "cost_usd": 0.003987
+      }
+    },
+    {
+      "id": "peval-practical-writing-003",
+      "track": "practical_writing",
+      "prompt_hash": "e70be76b47932ced",
+      "prediction": "با سلام و احترام،\n\nبه اطلاع می‌رسانم که به دلیل بیماری، فردا امکان حضور در محل کار را ندارم. خواهشمند است در صورت امکان، با یک روز مرخصی اینجانب موافقت فرمایید.\n\nبا تشکر",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "forbidden": true,
+          "required_any": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 166,
+        "completion_tokens": 674,
+        "cost_usd": 0.003536
+      }
+    },
+    {
+      "id": "peval-practical-writing-004",
+      "track": "practical_writing",
+      "prompt_hash": "33ade3b157365161",
+      "prediction": "«فردا عصر میای خونه‌مون؟»\n\nیا خودمونی‌تر: «فردا عصری پاشو بیا پیشمون!»",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "forbidden": true,
+          "required_any": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 146,
+        "completion_tokens": 528,
+        "cost_usd": 0.002786
+      }
+    },
+    {
+      "id": "peval-practical-writing-005",
+      "track": "practical_writing",
+      "prompt_hash": "2105e60c8340732e",
+      "prediction": "مشتری گرامی، سلام.\nبابت تأخیر یک‌هفته‌ای در رسیدن سفارشتان صمیمانه عذرخواهی می‌کنیم و ناراحتی شما را کاملاً درک می‌کنیم. سفارش شما حداکثر تا ۴۸ ساعت آینده ارسال می‌شود. از صبر و همراهی‌تان سپاسگزاریم.\n\nبا احترام، پشتیبانی فروشگاه",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "forbidden": true,
+          "max_words": true,
+          "required_any": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 231,
+        "completion_tokens": 1022,
+        "cost_usd": 0.005341
+      }
+    },
+    {
+      "id": "peval-practical-writing-006",
+      "track": "practical_writing",
+      "prompt_hash": "538a5173d81deb7e",
+      "prediction": "آب محله‌ی نارمک روز ۲۰ آبان از ساعت ۹ صبح تا ۳ بعدازظهر به‌دلیل تعمیر خط اصلی انتقال قطع می‌شود؛ لطفاً آب ذخیره کنید.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "max_words": true,
+          "required_any": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 312,
+        "completion_tokens": 973,
+        "cost_usd": 0.005177
+      }
+    },
+    {
+      "id": "peval-practical-writing-007",
+      "track": "practical_writing",
+      "prompt_hash": "09092ce37fe54565",
+      "prediction": "ظرفیت [۱٫۷] لیتر، مناسب برای پذیرایی از همه‌ی خانواده.\nقطع‌کن خودکار پس از جوش آمدن آب، برای ایمنی بیشتر.\n[۱۸] ماه گارانتی معتبر، برای خریدی مطمئن و آسوده.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "max_words": true,
+          "line_count": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 185,
+        "completion_tokens": 2684,
+        "cost_usd": 0.013605
+      }
+    },
+    {
+      "id": "peval-practical-writing-008",
+      "track": "practical_writing",
+      "prompt_hash": "a6f6536e2698cc98",
+      "prediction": "استاد گرامی، جناب آقای دکتر رضایی\n\nبا سلام و احترام،\n\nاینجانب [نام و نام خانوادگی]، دانشجوی [مقطع و رشته] در دانشگاه [نام دانشگاه] هستم. با توجه به علاقه‌ام به حوزه‌ی پژوهشی شما، مایلم به‌عنوان دستیار پژوهشی در آزمایشگاهتان همکاری کنم. رزومه خود را پیوست کرده‌ام. سپاسگزار می‌شوم در صورت صلاحدید، فرصتی برای گفت‌وگو در اختیارم قرار دهید.\n\nبا تشکر\n[نام و نام خانوادگی]",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "max_words": true,
+          "starts_with": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 241,
+        "completion_tokens": 2416,
+        "cost_usd": 0.012321
+      }
+    },
+    {
+      "id": "peval-practical-writing-009",
+      "track": "practical_writing",
+      "prompt_hash": "8f7f1258e901830b",
+      "prediction": "نصف جهان یه طرف، این گوشه‌ی دنج و یه فنجون قهوه یه طرف ☕️🤎\n\n#اصفهان #کافه",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "max_words": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 146,
+        "completion_tokens": 734,
+        "cost_usd": 0.003816
+      }
+    },
+    {
+      "id": "peval-practical-writing-010",
+      "track": "practical_writing",
+      "prompt_hash": "b4d38c96213a40fa",
+      "prediction": "همکار گرامی،\nدرگذشت پدر بزرگوارتان را صمیمانه تسلیت می‌گویم. برای آن مرحوم رحمت و مغفرت، و برای شما و خانواده محترمتان صبر و سلامتی آرزومندم.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "forbidden": true,
+          "max_words": true,
+          "required_any": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 163,
+        "completion_tokens": 1046,
+        "cost_usd": 0.005393
+      }
+    },
+    {
+      "id": "peval-practical-writing-011",
+      "track": "practical_writing",
+      "prompt_hash": "be679d766e8dc832",
+      "prediction": "رفیق جونم، عروسیت مبارک! 🎉 از ته دل برات خوشحالم. الهی همیشه کنار هم بخندین و به پای هم پیر شین. خیلی دوستت دارم! ❤️",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "max_words": true,
+          "required_any": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 139,
+        "completion_tokens": 610,
+        "cost_usd": 0.003189
+      }
+    },
+    {
+      "id": "peval-practical-writing-012",
+      "track": "practical_writing",
+      "prompt_hash": "ad420e8a82db1da3",
+      "prediction": "با عرض پوزش، امروز به دلیل قطعی اینترنت نتوانستم در جلسه حضور داشته باشم. اگر برایتان مناسب است، جلسه‌ی جبرانی را شنبه ساعت ۱۰ برگزار کنیم. منتظر تأیید شما هستم.\n\nبا احترام",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "max_words": true,
+          "required_any": true,
+          "starts_with": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 229,
+        "completion_tokens": 932,
+        "cost_usd": 0.004889
+      }
+    },
+    {
+      "id": "peval-practical-writing-013",
+      "track": "practical_writing",
+      "prompt_hash": "1798cec2d06dc534",
+      "prediction": "خانم احمدی گرامی، سلام.\nیادآوری می‌کنیم نوبت شما در کلینیک، ۲۶ آبان ساعت ۱۶:۳۰ است.\nبرای لغو نوبت، عدد ۱ را ارسال کنید.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "max_words": true,
+          "required_any": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 195,
+        "completion_tokens": 1013,
+        "cost_usd": 0.00526
+      }
+    },
+    {
+      "id": "peval-practical-writing-014",
+      "track": "practical_writing",
+      "prompt_hash": "9917310235c9737b",
+      "prediction": "**اجاره‌ی آپارتمان در شیراز**\n\nآپارتمان ۷۵ متری دوخوابه، مناسب زوج‌ها و خانواده‌های کوچک.\nبرای هماهنگی بازدید و دریافت اطلاعات بیشتر تماس بگیرید.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "forbidden": true,
+          "max_words": true,
+          "required_any": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 194,
+        "completion_tokens": 1413,
+        "cost_usd": 0.007259
+      }
+    },
+    {
+      "id": "peval-practical-writing-015",
+      "track": "practical_writing",
+      "prompt_hash": "c07ae44cead6680d",
+      "prediction": "با سلام\n\nشهردار محترم منطقه [شماره]\n\nبه استحضار می‌رساند چراغ‌های «خیابان بهار» یک هفته است که خاموش‌اند. این وضعیت موجب نگرانی ساکنان و کاهش ایمنی رفت‌وآمد شبانه شده است. خواهشمند است دستور فرمایید مشکل در اسرع وقت بررسی و رفع شود.\n\nبا تشکر و احترام\n[نام و نام خانوادگی]\n[شماره تماس]",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "forbidden": true,
+          "max_words": true,
+          "starts_with": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 187,
+        "completion_tokens": 2467,
+        "cost_usd": 0.012522
+      }
+    },
+    {
+      "id": "peval-practical-writing-016",
+      "track": "practical_writing",
+      "prompt_hash": "90cee203fbe46e87",
+      "prediction": "با ۵ سال سابقه در حسابداری، متعهد به ارائه‌ی گزارش‌های مالی دقیق و شفاف هستم و به تصمیم‌گیری آگاهانه‌ی سازمان کمک می‌کنم.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "max_words": true,
+          "required_any": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 185,
+        "completion_tokens": 1029,
+        "cost_usd": 0.00533
+      }
+    },
+    {
+      "id": "peval-practical-writing-017",
+      "track": "practical_writing",
+      "prompt_hash": "d10e7fc03d1e99f6",
+      "prediction": "**فروش دوچرخه‌ی کوهستان سایز ۲۶**",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "max_words": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 156,
+        "completion_tokens": 417,
+        "cost_usd": 0.002241
+      }
+    },
+    {
+      "id": "peval-practical-writing-018",
+      "track": "practical_writing",
+      "prompt_hash": "a5a57c69518b6c08",
+      "prediction": "احتراماً، صورت‌حساب ماه سپتامبر به پیوست تقدیم می‌شود.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "max_words": true,
+          "required_any": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 139,
+        "completion_tokens": 426,
+        "cost_usd": 0.002269
+      }
+    },
+    {
+      "id": "peval-practical-writing-019",
+      "track": "practical_writing",
+      "prompt_hash": "f28b467ab3fd8193",
+      "prediction": "سلام رفیق جان، ممنون که روم حساب کردی. خیلی دلم می‌خواست کمکت کنم، ولی راستش الان دستم تنگه و نمی‌تونم. اگه کار دیگه‌ای از دستم برمیاد، حتماً بگو؛ کنارتم. 🌹",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "max_words": true,
+          "required_any": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 172,
+        "completion_tokens": 1208,
+        "cost_usd": 0.006212
+      }
+    },
+    {
+      "id": "peval-practical-writing-020",
+      "track": "practical_writing",
+      "prompt_hash": "9195d3b43bcd1497",
+      "prediction": "آب تازه را در کتری کاملاً بجوشانید.\nقوری را با آب جوش گرم کنید، خالی کنید و چای خشک در آن بریزید.\nروی چای آب جوش بریزید و قوری را ۱۰ تا ۱۵ دقیقه روی کتری با شعله‌ی ملایم بگذارید.\nکمی چای دم‌کشیده در استکان بریزید و با آب جوش به رنگ دلخواه برسانید.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "max_words": true,
+          "required_any": true,
+          "line_count": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 156,
+        "completion_tokens": 2070,
+        "cost_usd": 0.010506
+      }
+    },
+    {
+      "id": "peval-practical-writing-021",
+      "track": "practical_writing",
+      "prompt_hash": "c65cdad74db7e566",
+      "prediction": "با سلام و سپاس از پیام شما،\n\nاز ۲۰ تا ۳۰ آبان در مرخصی هستم و در دسترس نیستم. لطفاً در این مدت با آقای کریمی ([ایمیل/تلفن]) تماس بگیرید.\n\nبا احترام\n[نام شما]",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "max_words": true,
+          "required_any": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 165,
+        "completion_tokens": 1160,
+        "cost_usd": 0.005965
+      }
+    },
+    {
+      "id": "peval-practical-writing-022",
+      "track": "practical_writing",
+      "prompt_hash": "74208be73d462f6d",
+      "prediction": "«سلام همسایه‌ی عزیز، شبتون بخیر. ببخشید مزاحم می‌شم، دیروقته و صدای آهنگتون تا خونه‌ی ما میاد. ممکنه لطفاً صداش رو کم کنید؟ خیلی ممنونم.»",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "forbidden": true,
+          "required_any": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 165,
+        "completion_tokens": 612,
+        "cost_usd": 0.003225
+      }
+    },
+    {
+      "id": "peval-practical-writing-023",
+      "track": "practical_writing",
+      "prompt_hash": "e5575342948ddc0f",
+      "prediction": "هر ۸ ساعت یه دونه کپسول بعد از غذا بخورید، یعنی روزی سه‌تا؛ مثلاً ۷ صبح، ۳ بعدازظهر و ۱۱ شب.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "forbidden": true,
+          "max_words": true,
+          "required_any": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 144,
+        "completion_tokens": 1332,
+        "cost_usd": 0.006804
+      }
+    },
+    {
+      "id": "peval-practical-writing-024",
+      "track": "practical_writing",
+      "prompt_hash": "295b669ea0b416d8",
+      "prediction": "معلم عزیزم، روزتان مبارک؛ چراغی که در ذهنم روشن کردید، هنوز راهنمای من است.\nاز صبر و مهربانی‌تان سپاسگزارم؛ شما فقط درس ندادید، یادم دادید خودم را باور کنم.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "max_words": true,
+          "line_count": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 149,
+        "completion_tokens": 1630,
+        "cost_usd": 0.008299
+      }
+    },
+    {
+      "id": "peval-practical-writing-025",
+      "track": "practical_writing",
+      "prompt_hash": "62b6e463aec02f2e",
+      "prediction": "همکار گرامی،\n\nبا احترام، از شما دعوت می‌کنیم در جشن شب یلدای شرکت همراه ما باشید تا بلندترین شب سال را با شادی و صمیمیت در کنار هم سپری کنیم.\n\n**زمان:** ۳۰ آذر، ساعت ۱۸\n**مکان:** سالن اجتماعات\n\nمنتظر حضور گرمتان هستیم.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "max_words": true,
+          "required_any": true,
+          "ends_with": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 195,
+        "completion_tokens": 1740,
+        "cost_usd": 0.008895
+      }
+    },
+    {
+      "id": "peval-practical-editing-001",
+      "track": "practical_editing",
+      "prompt_hash": "3145990856104a49",
+      "prediction": "سلام خوبی",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "سلام خوبی"
+        ],
+        "normalized_prediction": "سلام خوبی",
+        "scored_candidate": "سلام خوبی",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 235,
+        "completion_tokens": 530,
+        "cost_usd": 0.002885
+      }
+    },
+    {
+      "id": "peval-practical-editing-002",
+      "track": "practical_editing",
+      "prompt_hash": "2b5e2d34df88c747",
+      "prediction": "من فردا میام",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "من فردا میام"
+        ],
+        "normalized_prediction": "من فردا میام",
+        "scored_candidate": "من فردا میام",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 238,
+        "completion_tokens": 527,
+        "cost_usd": 0.002873
+      }
+    },
+    {
+      "id": "peval-practical-editing-003",
+      "track": "practical_editing",
+      "prompt_hash": "5aca8eea4328576f",
+      "prediction": "جلسه ساعت ده شروع میشه",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "جلسه ساعت ده شروع میشه"
+        ],
+        "normalized_prediction": "جلسه ساعت ده شروع میشه",
+        "scored_candidate": "جلسه ساعت ده شروع میشه",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 243,
+        "completion_tokens": 1184,
+        "cost_usd": 0.006163
+      }
+    },
+    {
+      "id": "peval-practical-editing-004",
+      "track": "practical_editing",
+      "prompt_hash": "732b454cb8817e4c",
+      "prediction": "لطفا فایل را برای من بفرست",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "لطفا فایل را برای من بفرست"
+        ],
+        "normalized_prediction": "لطفا فایل را برای من بفرست",
+        "scored_candidate": "لطفا فایل را برای من بفرست",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 247,
+        "completion_tokens": 784,
+        "cost_usd": 0.004167
+      }
+    },
+    {
+      "id": "peval-practical-editing-005",
+      "track": "practical_editing",
+      "prompt_hash": "dcbce9ecea7ace27",
+      "prediction": "کد تخفیف برای خرید بعدی شما ارسال شد",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "کد تخفیف برای خرید بعدی شما ارسال شد"
+        ],
+        "normalized_prediction": "کد تخفیف برای خرید بعدی شما ارسال شد",
+        "scored_candidate": "کد تخفیف برای خرید بعدی شما ارسال شد",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 251,
+        "completion_tokens": 966,
+        "cost_usd": 0.005081
+      }
+    },
+    {
+      "id": "peval-practical-editing-006",
+      "track": "practical_editing",
+      "prompt_hash": "e8d9d108b7f2414d",
+      "prediction": "امروز هوا خیلی سرد است",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "امروز هوا خیلی سرد است"
+        ],
+        "normalized_prediction": "امروز هوا خیلی سرد است",
+        "scored_candidate": "امروز هوا خیلی سرد است",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 244,
+        "completion_tokens": 631,
+        "cost_usd": 0.003399
+      }
+    },
+    {
+      "id": "peval-practical-editing-007",
+      "track": "practical_editing",
+      "prompt_hash": "785955b55293a015",
+      "prediction": "google",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "google",
+          "گوگل"
+        ],
+        "normalized_prediction": "google",
+        "scored_candidate": "google",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 233,
+        "completion_tokens": 427,
+        "cost_usd": 0.002368
+      }
+    },
+    {
+      "id": "peval-practical-editing-008",
+      "track": "practical_editing",
+      "prompt_hash": "5c7c871d9675c49b",
+      "prediction": "password",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "password",
+          "پسورد"
+        ],
+        "normalized_prediction": "password",
+        "scored_candidate": "password",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 235,
+        "completion_tokens": 369,
+        "cost_usd": 0.00208
+      }
+    },
+    {
+      "id": "peval-practical-editing-009",
+      "track": "practical_editing",
+      "prompt_hash": "30f0af20682c01c1",
+      "prediction": "سلام، امروز هوا خیلی گرمه",
+      "score": 1.0,
+      "details": {
+        "best_answer": "سلام، امروز هوا خیلی گرمه",
+        "scored_candidate": "سلام، امروز هوا خیلی گرمه"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 185,
+        "completion_tokens": 186,
+        "cost_usd": 0.001115
+      }
+    },
+    {
+      "id": "peval-practical-editing-010",
+      "track": "practical_editing",
+      "prompt_hash": "9ff778c35d36883d",
+      "prediction": "می‌خوام یه قهوه بگیرم، تو چی می‌خوای؟",
+      "score": 1.0,
+      "details": {
+        "best_answer": "می‌خوام یه قهوه بگیرم، تو چی می‌خوای؟",
+        "scored_candidate": "می‌خوام یه قهوه بگیرم، تو چی می‌خوای؟"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 192,
+        "completion_tokens": 220,
+        "cost_usd": 0.001292
+      }
+    },
+    {
+      "id": "peval-practical-editing-011",
+      "track": "practical_editing",
+      "prompt_hash": "755a73aaadd0b729",
+      "prediction": "فردا ساعت ۸ جلوی دانشگاه منتظرتم",
+      "score": 1.0,
+      "details": {
+        "best_answer": "فردا ساعت ۸ جلوی دانشگاه منتظرتم",
+        "scored_candidate": "فردا ساعت ۸ جلوی دانشگاه منتظرتم"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 194,
+        "completion_tokens": 344,
+        "cost_usd": 0.001914
+      }
+    },
+    {
+      "id": "peval-practical-editing-012",
+      "track": "practical_editing",
+      "prompt_hash": "850145e299ee8408",
+      "prediction": "قربونت برم، دستت درد نکنه",
+      "score": 1.0,
+      "details": {
+        "best_answer": "قربونت برم، دستت درد نکنه",
+        "scored_candidate": "قربونت برم، دستت درد نکنه"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 188,
+        "completion_tokens": 178,
+        "cost_usd": 0.001078
+      }
+    },
+    {
+      "id": "peval-practical-editing-013",
+      "track": "practical_editing",
+      "prompt_hash": "1a310ab2bb9105af",
+      "prediction": "کتابو یادت نره بیاری",
+      "score": 1.0,
+      "details": {
+        "best_answer": "کتابو یادت نره بیاری",
+        "scored_candidate": "کتابو یادت نره بیاری"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 183,
+        "completion_tokens": 231,
+        "cost_usd": 0.001338
+      }
+    },
+    {
+      "id": "peval-practical-editing-014",
+      "track": "practical_editing",
+      "prompt_hash": "331333b29d972999",
+      "prediction": "بچه‌ها در حیاط مدرسه فوتبال بازی می‌کردند.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "forbidden": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 143,
+        "completion_tokens": 199,
+        "cost_usd": 0.001138
+      }
+    },
+    {
+      "id": "peval-practical-editing-015",
+      "track": "practical_editing",
+      "prompt_hash": "f385d77a73771a97",
+      "prediction": "او برای خواستگاری به منزل آنها رفت.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "forbidden": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 132,
+        "completion_tokens": 494,
+        "cost_usd": 0.002602
+      }
+    },
+    {
+      "id": "peval-practical-editing-016",
+      "track": "practical_editing",
+      "prompt_hash": "eec581ffee9596cb",
+      "prediction": "گزارش جلسه را روی میز مدیر گذاشتم.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "forbidden": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 136,
+        "completion_tokens": 293,
+        "cost_usd": 0.001601
+      }
+    },
+    {
+      "id": "peval-practical-editing-017",
+      "track": "practical_editing",
+      "prompt_hash": "677a9b717973477f",
+      "prediction": "این اتفاق برای همه‌ی ما درس عبرتی بود.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "forbidden": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 138,
+        "completion_tokens": 236,
+        "cost_usd": 0.001318
+      }
+    },
+    {
+      "id": "peval-practical-editing-018",
+      "track": "practical_editing",
+      "prompt_hash": "ca270d34ea276e3f",
+      "prediction": "بعد از سخنرانی، همه از جایشان برخاستند.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "forbidden": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 136,
+        "completion_tokens": 282,
+        "cost_usd": 0.001546
+      }
+    },
+    {
+      "id": "peval-practical-editing-019",
+      "track": "practical_editing",
+      "prompt_hash": "01d645752107f1dc",
+      "prediction": "این دستگاه نقص فنی دارد و استفاده از آن نقض قانون است.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "forbidden": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 143,
+        "completion_tokens": 322,
+        "cost_usd": 0.001753
+      }
+    },
+    {
+      "id": "peval-practical-editing-020",
+      "track": "practical_editing",
+      "prompt_hash": "b2288c07fe9fed11",
+      "prediction": "ما می‌خواهیم کتاب‌ها را به کتابخانه ببریم.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_exact": true,
+          "forbidden_exact": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 184,
+        "completion_tokens": 281,
+        "cost_usd": 0.001589
+      }
+    },
+    {
+      "id": "peval-practical-editing-021",
+      "track": "practical_editing",
+      "prompt_hash": "7cd16d196d509d5b",
+      "prediction": "دانش‌آموزان در کلاس‌ها نشسته‌اند.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_exact": true,
+          "forbidden_exact": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 178,
+        "completion_tokens": 354,
+        "cost_usd": 0.001948
+      }
+    },
+    {
+      "id": "peval-practical-editing-022",
+      "track": "practical_editing",
+      "prompt_hash": "188ed08db8f7fcef",
+      "prediction": "این بزرگ‌ترین مشکل ما در سال‌های اخیر است.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_exact": true,
+          "forbidden_exact": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 182,
+        "completion_tokens": 324,
+        "cost_usd": 0.001802
+      }
+    },
+    {
+      "id": "peval-practical-editing-023",
+      "track": "practical_editing",
+      "prompt_hash": "3a8707bc77ae52fb",
+      "prediction": "آن‌ها نمی‌توانند فردا بیایند.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_exact": true,
+          "forbidden_exact": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 175,
+        "completion_tokens": 284,
+        "cost_usd": 0.001595
+      }
+    },
+    {
+      "id": "peval-practical-editing-024",
+      "track": "practical_editing",
+      "prompt_hash": "fc503624e9fa0d45",
+      "prediction": "خوشحال شدم که شما را دیدم.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_exact": true,
+          "forbidden_exact": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 174,
+        "completion_tokens": 862,
+        "cost_usd": 0.004484
+      }
+    },
+    {
+      "id": "peval-practical-editing-025",
+      "track": "practical_editing",
+      "prompt_hash": "0176f2a9f1ca7f73",
+      "prediction": "پیام‌ها را خوانده‌ام و به‌زودی پاسخ می‌دهم.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_exact": true,
+          "forbidden_exact": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 184,
+        "completion_tokens": 459,
+        "cost_usd": 0.002479
+      }
+    },
+    {
+      "id": "peval-practical-numbers-001",
+      "track": "practical_numbers",
+      "prompt_hash": "41c084b1150c003d",
+      "prediction": "۷ اکتبر ۲۰۲۶",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "7 اکتبر 2026",
+          "7 October 2026",
+          "October 7, 2026",
+          "2026-10-07",
+          "2026/10/07"
+        ],
+        "normalized_prediction": "7 اکتبر 2026",
+        "scored_candidate": "۷ اکتبر ۲۰۲۶",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 234,
+        "completion_tokens": 720,
+        "cost_usd": 0.003834
+      }
+    },
+    {
+      "id": "peval-practical-numbers-002",
+      "track": "practical_numbers",
+      "prompt_hash": "9dadc567738e4c10",
+      "prediction": "۱۱ فوریه ۲۰۲۶",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "11 فوریه 2026",
+          "11 February 2026",
+          "February 11, 2026",
+          "2026-02-11",
+          "2026/02/11"
+        ],
+        "normalized_prediction": "11 فوریه 2026",
+        "scored_candidate": "۱۱ فوریه ۲۰۲۶",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 235,
+        "completion_tokens": 678,
+        "cost_usd": 0.003625
+      }
+    },
+    {
+      "id": "peval-practical-numbers-003",
+      "track": "practical_numbers",
+      "prompt_hash": "4308af4ee6f63a96",
+      "prediction": "۲۰ مارس ۲۰۲۵",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "20 مارس 2025",
+          "20 March 2025",
+          "March 20, 2025",
+          "2025-03-20",
+          "2025/03/20"
+        ],
+        "normalized_prediction": "20 مارس 2025",
+        "scored_candidate": "۲۰ مارس ۲۰۲۵",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 235,
+        "completion_tokens": 438,
+        "cost_usd": 0.002425
+      }
+    },
+    {
+      "id": "peval-practical-numbers-004",
+      "track": "practical_numbers",
+      "prompt_hash": "62528202cb4a670f",
+      "prediction": "۲۲ دسامبر ۲۰۲۶",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "22 دسامبر 2026",
+          "22 December 2026",
+          "December 22, 2026",
+          "2026-12-22",
+          "2026/12/22"
+        ],
+        "normalized_prediction": "22 دسامبر 2026",
+        "scored_candidate": "۲۲ دسامبر ۲۰۲۶",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 231,
+        "completion_tokens": 1023,
+        "cost_usd": 0.005346
+      }
+    },
+    {
+      "id": "peval-practical-numbers-005",
+      "track": "practical_numbers",
+      "prompt_hash": "80e6663bb4ed42d8",
+      "prediction": "۴ دی ۱۴۰۵",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "4 دی 1405",
+          "1405/10/04",
+          "1405/10/4"
+        ],
+        "normalized_prediction": "4 دی 1405",
+        "scored_candidate": "۴ دی ۱۴۰۵",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 238,
+        "completion_tokens": 521,
+        "cost_usd": 0.002843
+      }
+    },
+    {
+      "id": "peval-practical-numbers-006",
+      "track": "practical_numbers",
+      "prompt_hash": "cfca45d766f13687",
+      "prediction": "۱۱ دی ۱۴۰۵",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "11 دی 1405",
+          "1405/10/11"
+        ],
+        "normalized_prediction": "11 دی 1405",
+        "scored_candidate": "۱۱ دی ۱۴۰۵",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 236,
+        "completion_tokens": 658,
+        "cost_usd": 0.003526
+      }
+    },
+    {
+      "id": "peval-practical-numbers-007",
+      "track": "practical_numbers",
+      "prompt_hash": "2ac9a118c174a92a",
+      "prediction": "۴ فروردین ۱۴۰۵",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "4 فروردین 1405",
+          "1405/01/04",
+          "1405/1/4"
+        ],
+        "normalized_prediction": "4 فروردین 1405",
+        "scored_candidate": "۴ فروردین ۱۴۰۵",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 223,
+        "completion_tokens": 737,
+        "cost_usd": 0.003908
+      }
+    },
+    {
+      "id": "peval-practical-numbers-008",
+      "track": "practical_numbers",
+      "prompt_hash": "5dfcbb684a627436",
+      "prediction": "۵ فروردین ۱۴۰۴",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "5 فروردین 1404",
+          "1404/01/05",
+          "1404/1/5"
+        ],
+        "normalized_prediction": "5 فروردین 1404",
+        "scored_candidate": "۵ فروردین ۱۴۰۴",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 225,
+        "completion_tokens": 228,
+        "cost_usd": 0.001365
+      }
+    },
+    {
+      "id": "peval-practical-numbers-009",
+      "track": "practical_numbers",
+      "prompt_hash": "ae0346cae3637328",
+      "prediction": "۴ آبان ۱۴۰۵",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "4 آبان 1405",
+          "1405/08/04",
+          "1405/8/4"
+        ],
+        "normalized_prediction": "4 آبان 1405",
+        "scored_candidate": "۴ آبان ۱۴۰۵",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 225,
+        "completion_tokens": 239,
+        "cost_usd": 0.00142
+      }
+    },
+    {
+      "id": "peval-practical-numbers-010",
+      "track": "practical_numbers",
+      "prompt_hash": "238d3ffa5a9b8698",
+      "prediction": "چهارشنبه",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "چهارشنبه",
+          "چهار‌شنبه"
+        ],
+        "normalized_prediction": "چهارشنبه",
+        "scored_candidate": "چهارشنبه",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 171,
+        "completion_tokens": 895,
+        "cost_usd": 0.004646
+      }
+    },
+    {
+      "id": "peval-practical-numbers-011",
+      "track": "practical_numbers",
+      "prompt_hash": "1e29526383756c7a",
+      "prediction": "یکشنبه",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "یکشنبه",
+          "یک‌شنبه"
+        ],
+        "normalized_prediction": "یکشنبه",
+        "scored_candidate": "یکشنبه",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 170,
+        "completion_tokens": 985,
+        "cost_usd": 0.005095
+      }
+    },
+    {
+      "id": "peval-practical-numbers-012",
+      "track": "practical_numbers",
+      "prompt_hash": "13d18cf1dd9cae5f",
+      "prediction": "۲۶",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "26"
+        ],
+        "normalized_prediction": "26",
+        "scored_candidate": "۲۶",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 207,
+        "completion_tokens": 253,
+        "cost_usd": 0.001472
+      }
+    },
+    {
+      "id": "peval-practical-numbers-013",
+      "track": "practical_numbers",
+      "prompt_hash": "9dea48e7d4d252ed",
+      "prediction": "یک میلیون و دویست و پنجاه هزار",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "یک میلیون و دویست و پنجاه هزار"
+        ],
+        "normalized_prediction": "یک میلیون و دویست و پنجاه هزار",
+        "scored_candidate": "یک میلیون و دویست و پنجاه هزار",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 194,
+        "completion_tokens": 294,
+        "cost_usd": 0.001664
+      }
+    },
+    {
+      "id": "peval-practical-numbers-014",
+      "track": "practical_numbers",
+      "prompt_hash": "425ad1937475ee70",
+      "prediction": "سیصد و هفت هزار و پانصد",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "سیصد و هفت هزار و پانصد"
+        ],
+        "normalized_prediction": "سیصد و هفت هزار و پانصد",
+        "scored_candidate": "سیصد و هفت هزار و پانصد",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 190,
+        "completion_tokens": 312,
+        "cost_usd": 0.00175
+      }
+    },
+    {
+      "id": "peval-practical-numbers-015",
+      "track": "practical_numbers",
+      "prompt_hash": "a81e9366888c6416",
+      "prediction": "دو میلیارد و چهل و هشت میلیون",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "دو میلیارد و چهل و هشت میلیون"
+        ],
+        "normalized_prediction": "دو میلیارد و چهل و هشت میلیون",
+        "scored_candidate": "دو میلیارد و چهل و هشت میلیون",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 202,
+        "completion_tokens": 323,
+        "cost_usd": 0.001817
+      }
+    },
+    {
+      "id": "peval-practical-numbers-016",
+      "track": "practical_numbers",
+      "prompt_hash": "60ee1f473eac1ab3",
+      "prediction": "هجده هزار و هجده",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "هجده هزار و هجده",
+          "هیجده هزار و هیجده"
+        ],
+        "normalized_prediction": "هجده هزار و هجده",
+        "scored_candidate": "هجده هزار و هجده",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 188,
+        "completion_tokens": 396,
+        "cost_usd": 0.002168
+      }
+    },
+    {
+      "id": "peval-practical-numbers-017",
+      "track": "practical_numbers",
+      "prompt_hash": "511cdd1af4766574",
+      "prediction": "۶۷۵۴۰۲",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "675402"
+        ],
+        "normalized_prediction": "675402",
+        "scored_candidate": "۶۷۵۴۰۲",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 168,
+        "completion_tokens": 238,
+        "cost_usd": 0.001358
+      }
+    },
+    {
+      "id": "peval-practical-numbers-018",
+      "track": "practical_numbers",
+      "prompt_hash": "d2a03c280c32cd57",
+      "prediction": "۳۰۴۰۰۰۹",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "3040009"
+        ],
+        "normalized_prediction": "3040009",
+        "scored_candidate": "۳۰۴۰۰۰۹",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 158,
+        "completion_tokens": 106,
+        "cost_usd": 0.000688
+      }
+    },
+    {
+      "id": "peval-practical-numbers-019",
+      "track": "practical_numbers",
+      "prompt_hash": "504290a3d52300e7",
+      "prediction": "۴۸٬۵۰۰",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "48500"
+        ],
+        "normalized_prediction": "48500",
+        "scored_candidate": "۴۸٬۵۰۰",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 184,
+        "completion_tokens": 70,
+        "cost_usd": 0.000534
+      }
+    },
+    {
+      "id": "peval-practical-numbers-020",
+      "track": "practical_numbers",
+      "prompt_hash": "704694fea3aa496f",
+      "prediction": "۲٬۵۰۰٬۰۰۰",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "2500000"
+        ],
+        "normalized_prediction": "2500000",
+        "scored_candidate": "۲٬۵۰۰٬۰۰۰",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 161,
+        "completion_tokens": 334,
+        "cost_usd": 0.001831
+      }
+    },
+    {
+      "id": "peval-practical-numbers-021",
+      "track": "practical_numbers",
+      "prompt_hash": "f9834b0b080b78bb",
+      "prediction": "۲٬۰۴۰٬۰۰۰",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "2040000"
+        ],
+        "normalized_prediction": "2040000",
+        "scored_candidate": "۲٬۰۴۰٬۰۰۰",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 211,
+        "completion_tokens": 103,
+        "cost_usd": 0.000726
+      }
+    },
+    {
+      "id": "peval-practical-numbers-022",
+      "track": "practical_numbers",
+      "prompt_hash": "ed98bed97c67e354",
+      "prediction": "۹۳۵٬۰۰۰",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "935000"
+        ],
+        "normalized_prediction": "935000",
+        "scored_candidate": "۹۳۵٬۰۰۰",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 234,
+        "completion_tokens": 63,
+        "cost_usd": 0.000549
+      }
+    },
+    {
+      "id": "peval-practical-numbers-023",
+      "track": "practical_numbers",
+      "prompt_hash": "e7e3642cf5f79c5d",
+      "prediction": "۱۴۰٬۰۰۰",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "140000"
+        ],
+        "normalized_prediction": "140000",
+        "scored_candidate": "۱۴۰٬۰۰۰",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 260,
+        "completion_tokens": 208,
+        "cost_usd": 0.0013
+      }
+    },
+    {
+      "id": "peval-practical-numbers-024",
+      "track": "practical_numbers",
+      "prompt_hash": "50cea32c4342c264",
+      "prediction": "۴٬۰۰۰٬۰۰۰",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "4000000",
+          "4 میلیون",
+          "چهار میلیون"
+        ],
+        "normalized_prediction": "4000000",
+        "scored_candidate": "۴٬۰۰۰٬۰۰۰",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 239,
+        "completion_tokens": 192,
+        "cost_usd": 0.001199
+      }
+    },
+    {
+      "id": "peval-practical-numbers-025",
+      "track": "practical_numbers",
+      "prompt_hash": "645e2cad07e1e3e8",
+      "prediction": "۱۸۶",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "186"
+        ],
+        "normalized_prediction": "186",
+        "scored_candidate": "۱۸۶",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 204,
+        "completion_tokens": 200,
+        "cost_usd": 0.001204
+      }
+    },
+    {
+      "id": "peval-practical-extraction-001",
+      "track": "practical_extraction",
+      "prompt_hash": "1c52fc9398fd86b2",
+      "prediction": "{\"city\": \"تهران\", \"neighbourhood\": \"سعادت‌آباد\", \"area_m2\": 85, \"bedrooms\": 2, \"floor\": 3, \"elevator\": true, \"parking\": null, \"price_toman\": 8500000000}",
+      "score": 1.0,
+      "details": {
+        "parsed": true,
+        "fields": {
+          "city": true,
+          "neighbourhood": true,
+          "area_m2": true,
+          "bedrooms": true,
+          "floor": true,
+          "elevator": true,
+          "parking": true,
+          "price_toman": true
+        },
+        "field_accuracy": 1.0,
+        "extra_keys": []
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 386,
+        "completion_tokens": 276,
+        "cost_usd": 0.001766
+      }
+    },
+    {
+      "id": "peval-practical-extraction-002",
+      "track": "practical_extraction",
+      "prompt_hash": "34cfed0b5b818352",
+      "prediction": "{\"city\": \"اصفهان\", \"area_m2\": 60, \"bedrooms\": 1, \"deposit_toman\": 300000000, \"monthly_rent_toman\": 12000000, \"parking\": false, \"elevator\": null}",
+      "score": 1.0,
+      "details": {
+        "parsed": true,
+        "fields": {
+          "city": true,
+          "area_m2": true,
+          "bedrooms": true,
+          "deposit_toman": true,
+          "monthly_rent_toman": true,
+          "parking": true,
+          "elevator": true
+        },
+        "field_accuracy": 1.0,
+        "extra_keys": []
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 388,
+        "completion_tokens": 484,
+        "cost_usd": 0.002808
+      }
+    },
+    {
+      "id": "peval-practical-extraction-003",
+      "track": "practical_extraction",
+      "prompt_hash": "7781bf831d6e286e",
+      "prediction": "{\"brand\": \"پژو\", \"model\": \"206 تیپ 5\", \"model_year\": 1399, \"color\": \"سفید\", \"mileage_km\": 85000, \"price_toman\": 620000000}",
+      "score": 1.0,
+      "details": {
+        "parsed": true,
+        "fields": {
+          "brand": true,
+          "model": true,
+          "model_year": true,
+          "color": true,
+          "mileage_km": true,
+          "price_toman": true
+        },
+        "field_accuracy": 1.0,
+        "extra_keys": []
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 362,
+        "completion_tokens": 618,
+        "cost_usd": 0.003452
+      }
+    },
+    {
+      "id": "peval-practical-extraction-004",
+      "track": "practical_extraction",
+      "prompt_hash": "9421a1463ac5d4ec",
+      "prediction": "{\"type\": \"برداشت\", \"amount_rial\": 1250000, \"balance_rial\": 34800000, \"date\": \"1405/07/03\", \"time\": \"18:24\"}",
+      "score": 1.0,
+      "details": {
+        "parsed": true,
+        "fields": {
+          "type": true,
+          "amount_rial": true,
+          "balance_rial": true,
+          "date": true,
+          "time": true
+        },
+        "field_accuracy": 1.0,
+        "extra_keys": []
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 385,
+        "completion_tokens": 296,
+        "cost_usd": 0.001865
+      }
+    },
+    {
+      "id": "peval-practical-extraction-005",
+      "track": "practical_extraction",
+      "prompt_hash": "e0cdcbb4832440c2",
+      "prediction": "{\"type\":\"واریز\",\"amount_toman\":4500000,\"balance_toman\":5230000,\"date\":\"1405/06/31\"}",
+      "score": 1.0,
+      "details": {
+        "parsed": true,
+        "fields": {
+          "type": true,
+          "amount_toman": true,
+          "balance_toman": true,
+          "date": true
+        },
+        "field_accuracy": 1.0,
+        "extra_keys": []
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 382,
+        "completion_tokens": 439,
+        "cost_usd": 0.002577
+      }
+    },
+    {
+      "id": "peval-practical-extraction-006",
+      "track": "practical_extraction",
+      "prompt_hash": "e646f0348955557c",
+      "prediction": "{\"title\": \"برنامه‌نویس پایتون (سطح میانی)\", \"city\": \"شیراز\", \"min_experience_years\": 3, \"salary_min_toman\": 40000000, \"salary_max_toman\": 55000000, \"remote\": false, \"insurance\": null}",
+      "score": 1.0,
+      "details": {
+        "parsed": true,
+        "fields": {
+          "title": true,
+          "city": true,
+          "min_experience_years": true,
+          "salary_min_toman": true,
+          "salary_max_toman": true,
+          "remote": true,
+          "insurance": true
+        },
+        "field_accuracy": 1.0,
+        "extra_keys": []
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 375,
+        "completion_tokens": 574,
+        "cost_usd": 0.003245
+      }
+    },
+    {
+      "id": "peval-practical-extraction-007",
+      "track": "practical_extraction",
+      "prompt_hash": "a55a89c7f9a87031",
+      "prediction": "{\"origin\": \"مشهد\", \"destination\": \"کیش\", \"date\": \"1405/07/21\", \"departure_time\": \"06:45\", \"flight_number\": \"5621\", \"seat\": \"14C\"}",
+      "score": 1.0,
+      "details": {
+        "parsed": true,
+        "fields": {
+          "origin": true,
+          "destination": true,
+          "date": true,
+          "departure_time": true,
+          "flight_number": true,
+          "seat": true
+        },
+        "field_accuracy": 1.0,
+        "extra_keys": []
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 371,
+        "completion_tokens": 790,
+        "cost_usd": 0.004321
+      }
+    },
+    {
+      "id": "peval-practical-extraction-008",
+      "track": "practical_extraction",
+      "prompt_hash": "bfeebde6bcda605d",
+      "prediction": "{\"origin\": \"تهران\", \"destination\": \"مشهد\", \"wagon\": 4, \"seat\": 12, \"price_toman\": 890000, \"departure_time\": \"21:30\"}",
+      "score": 1.0,
+      "details": {
+        "parsed": true,
+        "fields": {
+          "origin": true,
+          "destination": true,
+          "wagon": true,
+          "seat": true,
+          "price_toman": true,
+          "departure_time": true
+        },
+        "field_accuracy": 1.0,
+        "extra_keys": []
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 360,
+        "completion_tokens": 130,
+        "cost_usd": 0.00101
+      }
+    },
+    {
+      "id": "peval-practical-extraction-009",
+      "track": "practical_extraction",
+      "prompt_hash": "9b3527316d597197",
+      "prediction": "{\"item_count\": 6, \"subtotal_toman\": 1155000, \"service_percent\": 10, \"total_toman\": 1270500}",
+      "score": 1.0,
+      "details": {
+        "parsed": true,
+        "fields": {
+          "item_count": true,
+          "subtotal_toman": true,
+          "service_percent": true,
+          "total_toman": true
+        },
+        "field_accuracy": 1.0,
+        "extra_keys": []
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 465,
+        "completion_tokens": 223,
+        "cost_usd": 0.00158
+      }
+    },
+    {
+      "id": "peval-practical-extraction-010",
+      "track": "practical_extraction",
+      "prompt_hash": "f847052da2bb1f2e",
+      "prediction": "{\"quantity\": 3, \"subtotal_toman\": 8400000, \"vat_toman\": 840000, \"total_toman\": 9240000}",
+      "score": 1.0,
+      "details": {
+        "parsed": true,
+        "fields": {
+          "quantity": true,
+          "subtotal_toman": true,
+          "vat_toman": true,
+          "total_toman": true
+        },
+        "field_accuracy": 1.0,
+        "extra_keys": []
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 381,
+        "completion_tokens": 170,
+        "cost_usd": 0.001231
+      }
+    },
+    {
+      "id": "peval-practical-extraction-011",
+      "track": "practical_extraction",
+      "prompt_hash": "634cfdd23f93b3d7",
+      "prediction": "{\"doctor_name\": \"سپیده کاظمی\", \"specialty\": \"پوست\", \"date\": \"1405/07/23\", \"time\": \"17:00\", \"arrive_minutes_early\": 15, \"fee_toman\": null}",
+      "score": 1.0,
+      "details": {
+        "parsed": true,
+        "fields": {
+          "doctor_name": true,
+          "specialty": true,
+          "date": true,
+          "time": true,
+          "arrive_minutes_early": true,
+          "fee_toman": true
+        },
+        "field_accuracy": 1.0,
+        "extra_keys": []
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 409,
+        "completion_tokens": 903,
+        "cost_usd": 0.004924
+      }
+    },
+    {
+      "id": "peval-practical-extraction-012",
+      "track": "practical_extraction",
+      "prompt_hash": "2ed7543302fa09e1",
+      "prediction": "{\"event\": \"جشن فارغ‌التحصیلی دانشکده‌ی مهندسی\", \"date\": \"1405/08/08\", \"time\": \"16:00\", \"venue\": \"تالار مولوی\", \"guests_allowed\": true}",
+      "score": 1.0,
+      "details": {
+        "parsed": true,
+        "fields": {
+          "event": true,
+          "date": true,
+          "time": true,
+          "venue": true,
+          "guests_allowed": true
+        },
+        "field_accuracy": 1.0,
+        "extra_keys": []
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 367,
+        "completion_tokens": 966,
+        "cost_usd": 0.005197
+      }
+    },
+    {
+      "id": "peval-practical-extraction-013",
+      "track": "practical_extraction",
+      "prompt_hash": "4fab305ae4345f79",
+      "prediction": "{\"brand\": \"سامسونگ\", \"model\": \"گلکسی A56\", \"storage_gb\": 256, \"ram_gb\": 8, \"color\": \"مشکی\", \"warranty_months\": 18}",
+      "score": 1.0,
+      "details": {
+        "parsed": true,
+        "fields": {
+          "brand": true,
+          "model": true,
+          "storage_gb": true,
+          "ram_gb": true,
+          "color": true,
+          "warranty_months": true
+        },
+        "field_accuracy": 1.0,
+        "extra_keys": []
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 347,
+        "completion_tokens": 405,
+        "cost_usd": 0.002372
+      }
+    },
+    {
+      "id": "peval-practical-extraction-014",
+      "track": "practical_extraction",
+      "prompt_hash": "22bdec6570be8afd",
+      "prediction": "{\"name\": \"آرش نیک‌نام\", \"job_title\": \"مدیر فنی\", \"company\": \"شرکت داده‌پردازان پارس\", \"city\": \"تبریز\", \"email\": null}",
+      "score": 1.0,
+      "details": {
+        "parsed": true,
+        "fields": {
+          "name": true,
+          "job_title": true,
+          "company": true,
+          "city": true,
+          "email": true
+        },
+        "field_accuracy": 1.0,
+        "extra_keys": []
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 322,
+        "completion_tokens": 551,
+        "cost_usd": 0.003077
+      }
+    },
+    {
+      "id": "peval-practical-extraction-015",
+      "track": "practical_extraction",
+      "prompt_hash": "a4288c448731ff56",
+      "prediction": "{\"drug\": \"آموکسی‌سیلین\", \"dose_mg\": 500, \"doses_per_day\": 3, \"days\": 7, \"total_capsules\": 21}",
+      "score": 1.0,
+      "details": {
+        "parsed": true,
+        "fields": {
+          "drug": true,
+          "dose_mg": true,
+          "doses_per_day": true,
+          "days": true,
+          "total_capsules": true
+        },
+        "field_accuracy": 1.0,
+        "extra_keys": []
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 340,
+        "completion_tokens": 383,
+        "cost_usd": 0.002255
+      }
+    },
+    {
+      "id": "peval-practical-extraction-016",
+      "track": "practical_extraction",
+      "prompt_hash": "5dfbb85d61d35f2b",
+      "prediction": "{\"city\": \"رشت\", \"condition\": \"بارانی\", \"min_temp_c\": 14, \"max_temp_c\": 21, \"rain_chance_percent\": 80, \"wind_kmh\": null}",
+      "score": 1.0,
+      "details": {
+        "parsed": true,
+        "fields": {
+          "city": true,
+          "condition": true,
+          "min_temp_c": true,
+          "max_temp_c": true,
+          "rain_chance_percent": true,
+          "wind_kmh": true
+        },
+        "field_accuracy": 1.0,
+        "extra_keys": []
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 374,
+        "completion_tokens": 337,
+        "cost_usd": 0.002059
+      }
+    },
+    {
+      "id": "peval-practical-extraction-017",
+      "track": "practical_extraction",
+      "prompt_hash": "39da43ccfd00a0b1",
+      "prediction": "{\"tracking_code\": \"7240193381\", \"origin_center\": \"مرکز پردازش تهران\", \"delivery_deadline\": \"1405/07/12\", \"recipient_name\": null}",
+      "score": 1.0,
+      "details": {
+        "parsed": true,
+        "fields": {
+          "tracking_code": true,
+          "origin_center": true,
+          "delivery_deadline": true,
+          "recipient_name": true
+        },
+        "field_accuracy": 1.0,
+        "extra_keys": []
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 370,
+        "completion_tokens": 440,
+        "cost_usd": 0.00257
+      }
+    },
+    {
+      "id": "peval-practical-extraction-018",
+      "track": "practical_extraction",
+      "prompt_hash": "2bd3a7774583030e",
+      "prediction": "{\"period\": \"شهریور\", \"consumption_kwh\": 385, \"amount_toman\": 412000, \"due_date\": \"1405/07/10\"}",
+      "score": 1.0,
+      "details": {
+        "parsed": true,
+        "fields": {
+          "period": true,
+          "consumption_kwh": true,
+          "amount_toman": true,
+          "due_date": true
+        },
+        "field_accuracy": 1.0,
+        "extra_keys": []
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 387,
+        "completion_tokens": 488,
+        "cost_usd": 0.002827
+      }
+    },
+    {
+      "id": "peval-practical-extraction-019",
+      "track": "practical_extraction",
+      "prompt_hash": "180a09ebca85f6de",
+      "prediction": "{\"course\": \"مقدمه‌ای بر یادگیری ماشین\", \"instructor\": \"دکتر نرگس صدری\", \"sessions\": 8, \"start_date\": \"1405/07/19\", \"fee_toman\": 3200000, \"student_fee_toman\": 2560000}",
+      "score": 1.0,
+      "details": {
+        "parsed": true,
+        "fields": {
+          "course": true,
+          "instructor": true,
+          "sessions": true,
+          "start_date": true,
+          "fee_toman": true,
+          "student_fee_toman": true
+        },
+        "field_accuracy": 1.0,
+        "extra_keys": []
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 449,
+        "completion_tokens": 996,
+        "cost_usd": 0.005429
+      }
+    },
+    {
+      "id": "peval-practical-extraction-020",
+      "track": "practical_extraction",
+      "prompt_hash": "92c239c9ed321cfd",
+      "prediction": "{\"hotel\": \"نگین\", \"city\": \"اصفهان\", \"check_in\": \"1405/08/10\", \"nights\": 3, \"check_out\": \"1405/08/13\", \"adults\": 2, \"breakfast_included\": true}",
+      "score": 1.0,
+      "details": {
+        "parsed": true,
+        "fields": {
+          "hotel": true,
+          "city": true,
+          "check_in": true,
+          "nights": true,
+          "check_out": true,
+          "adults": true,
+          "breakfast_included": true
+        },
+        "field_accuracy": 1.0,
+        "extra_keys": []
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 389,
+        "completion_tokens": 1781,
+        "cost_usd": 0.009294
+      }
+    },
+    {
+      "id": "peval-practical-extraction-021",
+      "track": "practical_extraction",
+      "prompt_hash": "967c2fbf4f10126c",
+      "prediction": "{\"brand\": \"لنوو\", \"ram_gb\": 16, \"ssd_gb\": 512, \"price_toman\": 48000000, \"negotiable\": false}",
+      "score": 1.0,
+      "details": {
+        "parsed": true,
+        "fields": {
+          "brand": true,
+          "ram_gb": true,
+          "ssd_gb": true,
+          "price_toman": true,
+          "negotiable": true
+        },
+        "field_accuracy": 1.0,
+        "extra_keys": []
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 400,
+        "completion_tokens": 417,
+        "cost_usd": 0.002485
+      }
+    },
+    {
+      "id": "peval-practical-extraction-022",
+      "track": "practical_extraction",
+      "prompt_hash": "1879afcf71720592",
+      "prediction": "{\"city\": \"خوی\", \"province\": \"آذربایجان غربی\", \"magnitude\": 4.6, \"casualties_reported\": false, \"depth_km\": null}",
+      "score": 1.0,
+      "details": {
+        "parsed": true,
+        "fields": {
+          "city": true,
+          "province": true,
+          "magnitude": true,
+          "casualties_reported": true,
+          "depth_km": true
+        },
+        "field_accuracy": 1.0,
+        "extra_keys": []
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 352,
+        "completion_tokens": 362,
+        "cost_usd": 0.002162
+      }
+    },
+    {
+      "id": "peval-practical-extraction-023",
+      "track": "practical_extraction",
+      "prompt_hash": "1b93f22cef24befe",
+      "prediction": "{\"grade\": 8, \"destination\": \"باغ‌وحش ارم\", \"date\": \"1405/08/06\", \"departure_time\": \"07:30\", \"cost_toman\": 450000, \"lunch_included\": null}",
+      "score": 1.0,
+      "details": {
+        "parsed": true,
+        "fields": {
+          "grade": true,
+          "destination": true,
+          "date": true,
+          "departure_time": true,
+          "cost_toman": true,
+          "lunch_included": true
+        },
+        "field_accuracy": 1.0,
+        "extra_keys": []
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 412,
+        "completion_tokens": 818,
+        "cost_usd": 0.004502
+      }
+    },
+    {
+      "id": "peval-practical-extraction-024",
+      "track": "practical_extraction",
+      "prompt_hash": "06b65fb113be9304",
+      "prediction": "{\"base_salary_toman\": 28000000, \"overtime_toman\": 4500000, \"deductions_toman\": 3700000, \"net_toman\": null}",
+      "score": 1.0,
+      "details": {
+        "parsed": true,
+        "fields": {
+          "base_salary_toman": true,
+          "overtime_toman": true,
+          "deductions_toman": true,
+          "net_toman": true
+        },
+        "field_accuracy": 1.0,
+        "extra_keys": []
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 391,
+        "completion_tokens": 568,
+        "cost_usd": 0.003231
+      }
+    },
+    {
+      "id": "peval-practical-extraction-025",
+      "track": "practical_extraction",
+      "prompt_hash": "1687b0e9078a536f",
+      "prediction": "{\"home_team\": \"استقلال\", \"away_team\": \"سپاهان\", \"home_goals\": 1, \"away_goals\": 2, \"winner\": \"سپاهان\", \"stadium\": \"آزادی\"}",
+      "score": 1.0,
+      "details": {
+        "parsed": true,
+        "fields": {
+          "home_team": true,
+          "away_team": true,
+          "home_goals": true,
+          "away_goals": true,
+          "winner": true,
+          "stadium": true
+        },
+        "field_accuracy": 1.0,
+        "extra_keys": []
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 354,
+        "completion_tokens": 211,
+        "cost_usd": 0.001409
+      }
+    },
+    {
+      "id": "peval-practical-pragmatics-001",
+      "track": "practical_pragmatics",
+      "prompt_hash": "b1f1ef9b3e7c2962",
+      "prediction": "ب",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 1,
+        "answer_index": 1,
+        "scored_candidate": "ب"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 225,
+        "completion_tokens": 160,
+        "cost_usd": 0.001025
+      }
+    },
+    {
+      "id": "peval-practical-pragmatics-002",
+      "track": "practical_pragmatics",
+      "prompt_hash": "4af3ab84704a44cc",
+      "prediction": "ت",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 3,
+        "answer_index": 3,
+        "scored_candidate": "ت"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 203,
+        "completion_tokens": 156,
+        "cost_usd": 0.000983
+      }
+    },
+    {
+      "id": "peval-practical-pragmatics-003",
+      "track": "practical_pragmatics",
+      "prompt_hash": "212c39d1372eed37",
+      "prediction": "الف",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 0,
+        "answer_index": 0,
+        "scored_candidate": "الف"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 217,
+        "completion_tokens": 161,
+        "cost_usd": 0.001022
+      }
+    },
+    {
+      "id": "peval-practical-pragmatics-004",
+      "track": "practical_pragmatics",
+      "prompt_hash": "6974f5477416af9e",
+      "prediction": "پ",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 2,
+        "answer_index": 2,
+        "scored_candidate": "پ"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 206,
+        "completion_tokens": 181,
+        "cost_usd": 0.001111
+      }
+    },
+    {
+      "id": "peval-practical-pragmatics-005",
+      "track": "practical_pragmatics",
+      "prompt_hash": "e991ac576896f8d0",
+      "prediction": "پ",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 2,
+        "answer_index": 2,
+        "scored_candidate": "پ"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 271,
+        "completion_tokens": 151,
+        "cost_usd": 0.001026
+      }
+    },
+    {
+      "id": "peval-practical-pragmatics-006",
+      "track": "practical_pragmatics",
+      "prompt_hash": "7afaa5e91da6a239",
+      "prediction": "الف",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 0,
+        "answer_index": 0,
+        "scored_candidate": "الف"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 198,
+        "completion_tokens": 193,
+        "cost_usd": 0.001163
+      }
+    },
+    {
+      "id": "peval-practical-pragmatics-007",
+      "track": "practical_pragmatics",
+      "prompt_hash": "82b86835c98fd991",
+      "prediction": "ت",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 3,
+        "answer_index": 3,
+        "scored_candidate": "ت"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 206,
+        "completion_tokens": 209,
+        "cost_usd": 0.001251
+      }
+    },
+    {
+      "id": "peval-practical-pragmatics-008",
+      "track": "practical_pragmatics",
+      "prompt_hash": "9c8a1337e92ea86b",
+      "prediction": "ب",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 1,
+        "answer_index": 1,
+        "scored_candidate": "ب"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 218,
+        "completion_tokens": 251,
+        "cost_usd": 0.001473
+      }
+    },
+    {
+      "id": "peval-practical-pragmatics-009",
+      "track": "practical_pragmatics",
+      "prompt_hash": "993058819e29ecde",
+      "prediction": "الف",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 0,
+        "answer_index": 0,
+        "scored_candidate": "الف"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 205,
+        "completion_tokens": 173,
+        "cost_usd": 0.00107
+      }
+    },
+    {
+      "id": "peval-practical-pragmatics-010",
+      "track": "practical_pragmatics",
+      "prompt_hash": "f4fe8595cc25d1cf",
+      "prediction": "ب",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 1,
+        "answer_index": 1,
+        "scored_candidate": "ب"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 199,
+        "completion_tokens": 164,
+        "cost_usd": 0.001019
+      }
+    },
+    {
+      "id": "peval-practical-pragmatics-011",
+      "track": "practical_pragmatics",
+      "prompt_hash": "a53d6e33abb5d147",
+      "prediction": "ت",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 3,
+        "answer_index": 3,
+        "scored_candidate": "ت"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 204,
+        "completion_tokens": 211,
+        "cost_usd": 0.001259
+      }
+    },
+    {
+      "id": "peval-practical-pragmatics-012",
+      "track": "practical_pragmatics",
+      "prompt_hash": "06c6ee4f244b2fbc",
+      "prediction": "پ",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 2,
+        "answer_index": 2,
+        "scored_candidate": "پ"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 211,
+        "completion_tokens": 188,
+        "cost_usd": 0.001151
+      }
+    },
+    {
+      "id": "peval-practical-pragmatics-013",
+      "track": "practical_pragmatics",
+      "prompt_hash": "53d743c95bd81cc7",
+      "prediction": "ب",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 1,
+        "answer_index": 1,
+        "scored_candidate": "ب"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 210,
+        "completion_tokens": 213,
+        "cost_usd": 0.001275
+      }
+    },
+    {
+      "id": "peval-practical-pragmatics-014",
+      "track": "practical_pragmatics",
+      "prompt_hash": "f503eb549a80ce90",
+      "prediction": "ت",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 3,
+        "answer_index": 3,
+        "scored_candidate": "ت"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 198,
+        "completion_tokens": 164,
+        "cost_usd": 0.001018
+      }
+    },
+    {
+      "id": "peval-practical-pragmatics-015",
+      "track": "practical_pragmatics",
+      "prompt_hash": "dc3c6fe7ad99b317",
+      "prediction": "الف",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 0,
+        "answer_index": 0,
+        "scored_candidate": "الف"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 228,
+        "completion_tokens": 101,
+        "cost_usd": 0.000733
+      }
+    },
+    {
+      "id": "peval-practical-pragmatics-016",
+      "track": "practical_pragmatics",
+      "prompt_hash": "c8cf4ea380c3cdbc",
+      "prediction": "پ",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 2,
+        "answer_index": 2,
+        "scored_candidate": "پ"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 196,
+        "completion_tokens": 160,
+        "cost_usd": 0.000996
+      }
+    },
+    {
+      "id": "peval-practical-pragmatics-017",
+      "track": "practical_pragmatics",
+      "prompt_hash": "010947a59840fadd",
+      "prediction": "پ",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 2,
+        "answer_index": 2,
+        "scored_candidate": "پ"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 234,
+        "completion_tokens": 173,
+        "cost_usd": 0.001099
+      }
+    },
+    {
+      "id": "peval-practical-pragmatics-018",
+      "track": "practical_pragmatics",
+      "prompt_hash": "275e91756ac3a583",
+      "prediction": "الف",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 0,
+        "answer_index": 0,
+        "scored_candidate": "الف"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 255,
+        "completion_tokens": 152,
+        "cost_usd": 0.001015
+      }
+    },
+    {
+      "id": "peval-practical-pragmatics-019",
+      "track": "practical_pragmatics",
+      "prompt_hash": "4888485a386d97ee",
+      "prediction": "ت",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 3,
+        "answer_index": 3,
+        "scored_candidate": "ت"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 233,
+        "completion_tokens": 255,
+        "cost_usd": 0.001508
+      }
+    },
+    {
+      "id": "peval-practical-pragmatics-020",
+      "track": "practical_pragmatics",
+      "prompt_hash": "e2ea7d721af78310",
+      "prediction": "ب",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 1,
+        "answer_index": 1,
+        "scored_candidate": "ب"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 204,
+        "completion_tokens": 183,
+        "cost_usd": 0.001119
+      }
+    },
+    {
+      "id": "peval-practical-pragmatics-021",
+      "track": "practical_pragmatics",
+      "prompt_hash": "45f28891d986e7ab",
+      "prediction": "الف",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 0,
+        "answer_index": 0,
+        "scored_candidate": "الف"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 243,
+        "completion_tokens": 115,
+        "cost_usd": 0.000818
+      }
+    },
+    {
+      "id": "peval-practical-pragmatics-022",
+      "track": "practical_pragmatics",
+      "prompt_hash": "e837cdad648d56f2",
+      "prediction": "ب",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 1,
+        "answer_index": 1,
+        "scored_candidate": "ب"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 214,
+        "completion_tokens": 216,
+        "cost_usd": 0.001294
+      }
+    },
+    {
+      "id": "peval-practical-pragmatics-023",
+      "track": "practical_pragmatics",
+      "prompt_hash": "a7f20f6ad7226bc5",
+      "prediction": "ت",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 3,
+        "answer_index": 3,
+        "scored_candidate": "ت"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 190,
+        "completion_tokens": 144,
+        "cost_usd": 0.00091
+      }
+    },
+    {
+      "id": "peval-practical-pragmatics-024",
+      "track": "practical_pragmatics",
+      "prompt_hash": "fdeb03f6b5c7d315",
+      "prediction": "پ",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 2,
+        "answer_index": 2,
+        "scored_candidate": "پ"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 176,
+        "completion_tokens": 210,
+        "cost_usd": 0.001226
+      }
+    },
+    {
+      "id": "peval-practical-pragmatics-025",
+      "track": "practical_pragmatics",
+      "prompt_hash": "00c483fae1ada09d",
+      "prediction": "ب",
+      "score": 1.0,
+      "details": {
+        "predicted_index": 1,
+        "answer_index": 1,
+        "scored_candidate": "ب"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 173,
+        "completion_tokens": 180,
+        "cost_usd": 0.001073
+      }
+    },
+    {
+      "id": "peval-practical-creative-001",
+      "track": "practical_creative",
+      "prompt_hash": "326ac8581aad57ab",
+      "prediction": "مادرم، نام تو آرام‌ترین پناه دل من است.\nهر بار که از دنیا خسته می‌شوم، آغوشت دوباره به من جان می‌بخشد.\nروشنی نگاهت تا همیشه چراغ راه زندگی‌ام خواهد ماند.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_any": true,
+          "line_count": true,
+          "line_initials": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 153,
+        "completion_tokens": 914,
+        "cost_usd": 0.004723
+      }
+    },
+    {
+      "id": "peval-practical-creative-002",
+      "track": "practical_creative",
+      "prompt_hash": "f408f3a109eca9ef",
+      "prediction": "ای وطن، خاک تو آغوش گرمی است که ریشه‌های من در آن جان گرفته است.\n\nیاد کوه‌های استوار و دشت‌های پهناورت همیشه در دلم زنده است.\n\nرودهایت قصه‌ی هزاران سال پایداری و امید را زمزمه می‌کنند.\n\nاز خزر تا خلیج فارس، هر گوشه‌ات بوی مهر و آشنایی می‌دهد.\n\nنام تو را با افتخار بر زبان می‌آورم و برای آبادی‌ات می‌کوشم.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "line_count": true,
+          "line_initials": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 154,
+        "completion_tokens": 1892,
+        "cost_usd": 0.009614
+      }
+    },
+    {
+      "id": "peval-practical-creative-003",
+      "track": "practical_creative",
+      "prompt_hash": "30bd4b79cc1b0030",
+      "prediction": "بادِ خنک، برگ‌های زرد و نارنجی را آرام از شاخه‌ها جدا می‌کند.\nابرهای خاکستری، آسمان شهر را در آغوش می‌گیرند.\nرهگذران با شنیدن خش‌خش برگ‌ها، خاطرات قدیمی را مرور می‌کنند.\nانارهای سرخ، سفره‌ی خانه‌ها را رنگین می‌کنند.\nنم‌نم باران، بوی خاک را به پشت پنجره‌ها می‌آورد.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_any": true,
+          "line_count": true,
+          "line_initials": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 154,
+        "completion_tokens": 1450,
+        "cost_usd": 0.007404
+      }
+    },
+    {
+      "id": "peval-practical-creative-004",
+      "track": "practical_creative",
+      "prompt_hash": "2b1f5e3f889d1a4b",
+      "prediction": "دوستی چراغی است که تاریک‌ترین شب‌های زندگی را روشن می‌کند.\nوقتی دلت می‌گیرد، دوست خوب حتی سکوتت را هم می‌فهمد.\nسال‌ها می‌گذرند، اما رفاقت صادقانه هرگز کهنه نمی‌شود.\nتا همدلی در کنارت باشد، هیچ راهی آن‌قدرها دشوار نیست.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "line_count": true,
+          "line_initials": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 155,
+        "completion_tokens": 1639,
+        "cost_usd": 0.00835
+      }
+    },
+    {
+      "id": "peval-practical-creative-005",
+      "track": "practical_creative",
+      "prompt_hash": "4b8d2a227960da31",
+      "prediction": "پس از زمستان، زمین جامه‌ای سبز به تن می‌کند و شکوفه‌ها باز می‌شوند.\nنسیم ملایم با بوی خوش گل‌ها می‌وزد و به دل‌ها جان تازه می‌دهد.\nبلبل‌ها میان باغ‌ها آواز می‌خوانند و همه از دیدن این‌همه زیبایی شاد می‌شوند.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "min_words": true,
+          "required_any": true,
+          "forbidden_chars": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 171,
+        "completion_tokens": 3408,
+        "cost_usd": 0.017211
+      }
+    },
+    {
+      "id": "peval-practical-creative-006",
+      "track": "practical_creative",
+      "prompt_hash": "1caa69cbe7badec0",
+      "prediction": "سفره‌ی صبح پارسی‌ها پر است از لواش و بربری داغ، کره، سرشیر، عسل، مربای آلبالو، گردو، خیار، گوجه و چای خوش‌عطر سماور.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "min_words": true,
+          "required_any": true,
+          "forbidden_chars": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 168,
+        "completion_tokens": 2574,
+        "cost_usd": 0.013038
+      }
+    },
+    {
+      "id": "peval-practical-creative-007",
+      "track": "practical_creative",
+      "prompt_hash": "a8af7729f693806e",
+      "prediction": "وقت غروب، موج نیلگون بحر، نرم و سبک به صخره می‌خورد.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "min_words": true,
+          "required_any": true,
+          "forbidden_chars": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 148,
+        "completion_tokens": 2269,
+        "cost_usd": 0.011493
+      }
+    },
+    {
+      "id": "peval-practical-creative-008",
+      "track": "practical_creative",
+      "prompt_hash": "8d46fa6b39a2f938",
+      "prediction": "مدرسه محل آموختن علم و ادب و دوست شدن با همسالان است.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "min_words": true,
+          "forbidden_chars": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 125,
+        "completion_tokens": 1782,
+        "cost_usd": 0.009035
+      }
+    },
+    {
+      "id": "peval-practical-creative-009",
+      "track": "practical_creative",
+      "prompt_hash": "0535d4f5716ff979",
+      "prediction": "فصلِ پاییز است و می‌خندد لبِ سرخِ انار  \nبرگ می‌ریزد به آرامی ز دستانِ چنار",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "line_count": true,
+          "lines_end_with": true,
+          "distinct_line_endings": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 156,
+        "completion_tokens": 4182,
+        "cost_usd": 0.021066
+      }
+    },
+    {
+      "id": "peval-practical-creative-010",
+      "track": "practical_creative",
+      "prompt_hash": "bc5d5293b17437eb",
+      "prediction": "شب آرام است و مه در آسمان است\nجهان خواب است و اختر پاسبان است",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "line_count": true,
+          "lines_end_with": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 148,
+        "completion_tokens": 3190,
+        "cost_usd": 0.016098
+      }
+    },
+    {
+      "id": "peval-practical-creative-011",
+      "track": "practical_creative",
+      "prompt_hash": "04393472ca5a6962",
+      "prediction": "دلم خوش است به لبخندِ مهربانیِ دوست\nکه در هجومِ غم و غصه، سرپناهم اوست",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "line_count": true,
+          "lines_end_with": true,
+          "distinct_line_endings": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 137,
+        "completion_tokens": 4017,
+        "cost_usd": 0.020222
+      }
+    },
+    {
+      "id": "peval-practical-creative-012",
+      "track": "practical_creative",
+      "prompt_hash": "ead94d6c95e16957",
+      "prediction": "سارا سحرگاه سرودی ساده سرود.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "min_words": true,
+          "max_words": true,
+          "word_initial": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 122,
+        "completion_tokens": 764,
+        "cost_usd": 0.003942
+      }
+    },
+    {
+      "id": "peval-practical-creative-013",
+      "track": "practical_creative",
+      "prompt_hash": "ff25cb76b0ae566c",
+      "prediction": "**بابک با برادرش به بازار برگشت.**",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "min_words": true,
+          "max_words": true,
+          "word_initial": true
+        },
+        "constraint_score": 1.0,
+        "scored_text": "بابک با برادرش به بازار برگشت."
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 122,
+        "completion_tokens": 510,
+        "cost_usd": 0.002672
+      }
+    },
+    {
+      "id": "peval-practical-creative-014",
+      "track": "practical_creative",
+      "prompt_hash": "f0dc274e39c70fcd",
+      "prediction": "بهار",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "بهار"
+        ],
+        "normalized_prediction": "بهار",
+        "scored_candidate": "بهار",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 173,
+        "completion_tokens": 153,
+        "cost_usd": 0.000938
+      }
+    },
+    {
+      "id": "peval-practical-creative-015",
+      "track": "practical_creative",
+      "prompt_hash": "814b8657d36caa79",
+      "prediction": "شیراز",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "شیراز"
+        ],
+        "normalized_prediction": "شیراز",
+        "scored_candidate": "شیراز",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 177,
+        "completion_tokens": 161,
+        "cost_usd": 0.000982
+      }
+    },
+    {
+      "id": "peval-practical-creative-016",
+      "track": "practical_creative",
+      "prompt_hash": "a3e409ea63dd1f4c",
+      "prediction": "ایران",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "ایران"
+        ],
+        "normalized_prediction": "ایران",
+        "scored_candidate": "ایران",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 170,
+        "completion_tokens": 124,
+        "cost_usd": 0.00079
+      }
+    },
+    {
+      "id": "peval-practical-creative-017",
+      "track": "practical_creative",
+      "prompt_hash": "8f73c22ae28b84d4",
+      "prediction": "انار",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "انار"
+        ],
+        "normalized_prediction": "انار",
+        "scored_candidate": "انار",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 167,
+        "completion_tokens": 173,
+        "cost_usd": 0.001032
+      }
+    },
+    {
+      "id": "peval-practical-creative-018",
+      "track": "practical_creative",
+      "prompt_hash": "a8111f3745e5b8fd",
+      "prediction": "اسفنج",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "اسفنج",
+          "ابر"
+        ],
+        "normalized_prediction": "اسفنج",
+        "scored_candidate": "اسفنج",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 172,
+        "completion_tokens": 122,
+        "cost_usd": 0.000782
+      }
+    },
+    {
+      "id": "peval-practical-creative-019",
+      "track": "practical_creative",
+      "prompt_hash": "e68eca6f41d7adea",
+      "prediction": "حوله",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "حوله"
+        ],
+        "normalized_prediction": "حوله",
+        "scored_candidate": "حوله",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 173,
+        "completion_tokens": 149,
+        "cost_usd": 0.000918
+      }
+    },
+    {
+      "id": "peval-practical-creative-020",
+      "track": "practical_creative",
+      "prompt_hash": "36af7c76d3457665",
+      "prediction": "گودال",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "چاله",
+          "گودال",
+          "سوراخ",
+          "حفره"
+        ],
+        "normalized_prediction": "گودال",
+        "scored_candidate": "گودال",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 169,
+        "completion_tokens": 135,
+        "cost_usd": 0.000844
+      }
+    },
+    {
+      "id": "peval-practical-creative-021",
+      "track": "practical_creative",
+      "prompt_hash": "a3b13ff94dde036f",
+      "prediction": "۴۷۰",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "470"
+        ],
+        "normalized_prediction": "470",
+        "scored_candidate": "۴۷۰",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 184,
+        "completion_tokens": 375,
+        "cost_usd": 0.002059
+      }
+    },
+    {
+      "id": "peval-practical-creative-022",
+      "track": "practical_creative",
+      "prompt_hash": "a1ebd769461dbd6b",
+      "prediction": "۴۵",
+      "score": 1.0,
+      "details": {
+        "accepted": [
+          "45"
+        ],
+        "normalized_prediction": "45",
+        "scored_candidate": "۴۵",
+        "match_kind": "exact"
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 185,
+        "completion_tokens": 279,
+        "cost_usd": 0.00158
+      }
+    },
+    {
+      "id": "peval-practical-creative-023",
+      "track": "practical_creative",
+      "prompt_hash": "a8fbda953f4a8a9b",
+      "prediction": "یعنی خیلی زحمت بکشی برای کاری که هیچ فایده‌ای ندارد.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "forbidden": true,
+          "max_words": true,
+          "required_any": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 172,
+        "completion_tokens": 779,
+        "cost_usd": 0.004067
+      }
+    },
+    {
+      "id": "peval-practical-creative-024",
+      "track": "practical_creative",
+      "prompt_hash": "748f7281446a30b7",
+      "prediction": "دیگر خیلی دیر شده و هیچ راهی برای جبران یا جلوگیری نمانده است.",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "forbidden": true,
+          "max_words": true,
+          "required_any": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 148,
+        "completion_tokens": 797,
+        "cost_usd": 0.004133
+      }
+    },
+    {
+      "id": "peval-practical-creative-025",
+      "track": "practical_creative",
+      "prompt_hash": "296233d5ed85266e",
+      "prediction": "ترافیک تهران ثبت ملی شد؛ نوبت یونسکوست؟",
+      "score": 1.0,
+      "details": {
+        "checks": {
+          "required_keywords": true,
+          "max_words": true,
+          "required_suffix": true
+        },
+        "constraint_score": 1.0
+      },
+      "meta": {
+        "served_model": "claude-sonnet-5-6",
+        "finish_reason": "end_turn",
+        "prompt_tokens": 145,
+        "completion_tokens": 732,
+        "cost_usd": 0.003805
+      }
+    }
+  ]
+}
